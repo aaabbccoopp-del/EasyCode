@@ -1,0 +1,158 @@
+{
+  "track_id": "js_bootcamp",
+  "track_name": "معسكر الجافاسكريبت: العقل المدبر",
+  "total_xp": 8930,
+  "description": "هنا هنسيب اللعب ونخش في الجد. الجافاسكريبت هي الوحش اللي بيتحكم في كل حاجة. لو فهمتها صح، هتبني أي لوجيك في خيالك من غير ما تحتاج فريم ورك يمشيك على مزاجه.",
+  "chapters": [
+    {
+      "chapter_id": "ch1_basics",
+      "chapter_name": "الفصل الأول: الأساسيات اللي هتخليك تفهم أي كود",
+      "lessons": [
+        {
+          "lesson_id": "ch1_l1_variables",
+          "title": "المتغيرات: ليه 'var' دي جريمة في حق الكود؟",
+          "content": "يا هلا بيك في أول صدمة واقع! زمان، كانوا بيستخدموا 'var' عشان يعملوا متغيرات. بس دي كانت بتعمل بلاوي سودا في الكود، زي إنها بتتسرب بره الـ scope بتاعها وتعمل مشاكل أنت في غنى عنها. دلوقتي بقينا نستخدم 'let' و'const'. 'let' لو المتغير هيتغير، و'const' لو ثابت ومش هيتغير. هندسة بيور يا معلم!",
+          "code_snippet": "var oldSchool = \"أنا var وممكن أعملك مشاكل\";\nlet modern = \"أنا let وبتغير عادي\";\nconst constant = \"أنا const ومبتغيرش أبداً\";\n\nconsole.log(oldSchool); // أنا var وممكن أعملك مشاكل\nconsole.log(modern);    // أنا let وبتغير عادي\nconsole.log(constant);  // أنا const ومبتغيرش أبداً",
+          "pro_tip": "نصيحة أخوية: لو لقيت 'var' في كود، اعرف إن اللي كتبه لسه عايش في 2010. ارميها في الزبالة واستخدم 'let' أو 'const' على طول. ده مش هزار، دي قواعد اللعبة الجديدة.",
+          "xp_reward": 200
+        },
+        {
+          "lesson_id": "ch1_l2_datatypes",
+          "title": "أنواع البيانات: هو الرقم ده نص ولا رقم بجد؟",
+          "content": "الجافاسكريبت دي بنت حلال وبتفهم لوحدها نوع البيانات اللي بتدخلها. عندك أرقام (numbers)، نصوص (strings)، قيم منطقية (booleans)، وحاجات تانية زي الـ 'null' والـ 'undefined'. بس خلي بالك، إنك تفهم الفرق بينهم هيحميك من كوارث كتير. مثلاً، لو جمعت رقم على نص، هيطلعلك نص كبير مش رقم!",
+          "code_snippet": "let age = 30; // Number\nlet name = \"أحمد\"; // String\nlet isStudent = true; // Boolean\nlet car = null; // Null\nlet job; // Undefined\n\nconsole.log(typeof age);       // number\nconsole.log(typeof name);      // string\nconsole.log(typeof isStudent); // boolean\nconsole.log(typeof car);       // object (دي صدمة واقع تانية، بس سيبها دلوقتي)\nconsole.log(typeof job);       // undefined\n\nconsole.log(\"10\" + 5); // هيطلع \"105\" مش 15! صدمة صح؟",
+          "pro_tip": "استخدم 'typeof' عشان تعرف نوع أي حاجة. دي هتنقذك من مشاكل كتير لما تكون بتتعامل مع بيانات جاية من بره ومتعرفش نوعها إيه. الوقاية خير من العلاج يا هندسة.",
+          "xp_reward": 250
+        },
+        {
+          "lesson_id": "ch1_l3_conditionals",
+          "title": "الشروط: ازاي تخلي الكود بتاعك ياخد قرارات زي البني آدمين؟",
+          "content": "الكود بتاعك مش روبوت أهبل، لازم ياخد قرارات بناءً على شروط معينة. هنا بيجي دور الـ 'if/else' والـ 'switch'. لو الشرط ده صح، اعمل كذا، لو غلط، اعمل كذا. بسيطة صح؟ بس فيها تريكات كتير لو متعملتش صح ممكن الكود بتاعك يتوه.",
+          "code_snippet": "let temperature = 25;\n\nif (temperature > 30) {\n  console.log(\"الجو حر موت!\");\n} else if (temperature > 20) {\n  console.log(\"الجو لطيف.\");\n} else {\n  console.log(\"الجو برد.\");\n}\n\nlet day = \"Sunday\";\nswitch (day) {\n  case \"Saturday\":\n  case \"Sunday\":\n    console.log(\"إجازة يا معلم!\");\n    break;\n  default:\n    console.log(\"شغل يا بطل.\");\n}",
+          "pro_tip": "فيه حاجة اسمها Ternary Operator، دي اختصار للـ 'if/else' البسيطة. بتخلي الكود بتاعك أنضف وأسهل في القراءة لو الشرط بسيط. استخدمها صح عشان تبين إنك سينير مش جونيور.",
+          "xp_reward": 300
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch2_functions_scope",
+      "chapter_name": "الفصل الثاني: الدوال ونطاق التشغيل - عشان الكود بتاعك يبقى منظم",
+      "lessons": [
+        {
+          "lesson_id": "ch2_l1_functions",
+          "title": "الدوال: ازاي تعمل كود يتكرر من غير ما تكرر نفسك؟",
+          "content": "الدوال هي قلب أي برنامج محترم. بدل ما تكتب نفس الكود 100 مرة، بتحطه جوه دالة وتنادي عليها وقت ما تحتاجها. ده بيخلي الكود بتاعك أنضف، أسهل في الصيانة، وأقل عرضة للأخطاء. هندسة بيور يعني.",
+          "code_snippet": "function greet(name) {\n  return \"أهلاً يا \" + name + \"!\";\n}\n\nconst sayHello = function(name) {\n  return \"مرحباً يا \" + name + \"!\";\n};\n\nconsole.log(greet(\"علي\"));\nconsole.log(sayHello(\"فاطمة\"));",
+          "pro_tip": "فيه فرق بين Function Declaration و Function Expression. الأولى ممكن تنادي عليها قبل ما تعرفها (Hoisting)، التانية لأ. اعرف الفرق ده عشان متقعش في مشاكل غريبة.",
+          "xp_reward": 350
+        },
+        {
+          "lesson_id": "ch2_l2_arrow_functions",
+          "title": "الـ Arrow Functions: اختصار يخلي الكود بتاعك روش!",
+          "content": "الـ Arrow Functions دي زي ما تكون الجيل الجديد من الدوال. شكلها أنضف وأقصر، وبتخلي الكود بتاعك مقروء أكتر. بس خلي بالك، ليها تريكة في التعامل مع الـ 'this' keyword، ودي اللي بتوقع الجونيورز كلهم. ركز معايا عشان متتخبطش.",
+          "code_snippet": "const add = (a, b) => a + b;\nconsole.log(add(5, 3)); // 8\n\nconst multiply = (a, b) => {\n  console.log(\"بضرب الرقمين\");\n  return a * b;\n};\nconsole.log(multiply(4, 2)); // 8",
+          "pro_tip": "أكبر فرق بين الـ Arrow Functions والدوال العادية هو طريقة تعاملهم مع الـ 'this'. الـ Arrow Functions بتاخد الـ 'this' من الـ scope اللي اتعرفت فيه (Lexical 'this'). دي معلومة سينيرز بحتة، خليها في بالك.",
+          "xp_reward": 400
+        },
+        {
+          "lesson_id": "ch2_l3_scope",
+          "title": "نطاق التشغيل (Scope): فين الكود بتاعك شايف إيه؟",
+          "content": "الـ Scope ده عامل زي الحدود اللي بتحدد المتغيرات والدوال بتاعتك متشافة فين. عندك Global Scope (أي حاجة متشافة في أي حتة)، Function Scope (المتغيرات جوه الدالة بس)، و Block Scope (بتاعة 'let' و'const' جوه الـ if أو الـ loop). فهمك للـ Scope هيخليك تتجنب مشاكل كتير وتكتب كود نضيف.",
+          "code_snippet": "let globalVar = \"أنا متشاف في كل حتة\";\n\nfunction myFunction() {\n  let functionVar = \"أنا متشاف جوه الدالة بس\";\n  console.log(globalVar);\n  console.log(functionVar);\n  if (true) {\n    let blockVar = \"أنا متشاف جوه الـ block بس\";\n    console.log(blockVar);\n  }\n  // console.log(blockVar); // هنا هيطلع خطأ!\n}\n\nmyFunction();\n// console.log(functionVar); // هنا هيطلع خطأ!",
+          "pro_tip": "دايماً حاول تخلي الـ Scope بتاع المتغيرات بتاعتك أصغر ما يمكن. ده بيقلل فرص حدوث الأخطاء وبيخلي الكود بتاعك أسهل في الفهم والصيانة. دي من أساسيات الـ Clean Code يا معلم.",
+          "xp_reward": 450
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch3_dom_events",
+      "chapter_name": "الفصل الثالث: السيطرة على المتصفح - خلي الويب سايت بتاعك يتكلم!",
+      "lessons": [
+        {
+          "lesson_id": "ch3_l1_dom_manipulation",
+          "title": "التحكم في الـ DOM: ازاي تخلي صفحة الويب بتاعتك تتفاعل؟",
+          "content": "الـ DOM (Document Object Model) ده هو الشجرة اللي بتمثل صفحة الويب بتاعتك. الجافاسكريبت بتخليك تتحكم في كل ورقة في الشجرة دي: تغير نصوص، ألوان، تضيف عناصر، تشيل عناصر. دي القوة الحقيقية للجافاسكريبت في المتصفح. انسى jQuery، احنا بنعمل هندسة بيور هنا!",
+          "code_snippet": "// جيب العنصر اللي الـ ID بتاعه \"myElement\"\nconst myElement = document.getElementById(\"myElement\");\n\n// غير النص اللي جواه\nmyElement.textContent = \"النص الجديد يا معلم!\";\n\n// غير الـ CSS بتاعه\nmyElement.style.color = \"blue\";\nmyElement.style.backgroundColor = \"yellow\";\n\n// اعمل عنصر جديد وضيفه للصفحة\nconst newDiv = document.createElement(\"div\");\nnewDiv.textContent = \"أنا عنصر جديد!\";\ndocument.body.appendChild(newDiv);",
+          "pro_tip": "استخدم 'querySelector' و'querySelectorAll' عشان تجيب العناصر بطريقة مرنة زي الـ CSS بالظبط. دول أقوى بكتير من 'getElementById' لو عايز تجيب عناصر معقدة. متنساش إن الأداء مهم، فمتعملش تغييرات كتير على الـ DOM مرة واحدة.",
+          "xp_reward": 500
+        },
+        {
+          "lesson_id": "ch3_l2_events",
+          "title": "الأحداث (Events): خلي المستخدم يتفاعل مع موقعك!",
+          "content": "صفحة الويب مش مجرد صورة ثابتة، لازم تتفاعل مع المستخدم. لما يدوس على زرار، لما يكتب حاجة، لما يحرك الماوس. كل دي أحداث (Events) الجافاسكريبت بتسمعها وبتتصرف بناءً عليها. ده اللي بيخلي المواقع حية وتفاعلية.",
+          "code_snippet": "const myButton = document.getElementById(\"myButton\");\n\nmyButton.addEventListener(\"click\", function() {\n  alert(\"دوست عليا يا بطل!\");\n});\n\nconst myInput = document.getElementById(\"myInput\");\nmyInput.addEventListener(\"input\", (event) => {\n  console.log(\"أنت بتكتب: \" + event.target.value);\n});",
+          "pro_tip": "فيه أنواع كتير من الـ Events، زي 'click', 'mouseover', 'keydown', 'submit'. اعرف أشهرهم وازاي تستخدم 'addEventListener' صح. ومتنساش 'event.preventDefault()' عشان توقف السلوك الافتراضي للمتصفح لو مش عايزه.",
+          "xp_reward": 550
+        },
+        {
+          "lesson_id": "ch3_l3_no_libraries",
+          "title": "استغنى عن المكتبات: ليه Vanilla JS أقوى من أي jQuery؟",
+          "content": "زمان، كانت jQuery هي الحل السحري لأي حاجة في الـ DOM. بس دلوقتي، الجافاسكريبت نفسها بقت قوية لدرجة إنك مش محتاج أي مكتبات عشان تعمل معظم الحاجات. ده بيخلي الكود بتاعك أخف، أسرع، وأنت بتفهم كل تفصيلة فيه. دي هندسة بيور يا معلم، مش مجرد استخدام أدوات جاهزة.",
+          "code_snippet": "// بدل ما كنت بتعمل كده بـ jQuery:\n// $(\"#myElement\").addClass(\"active\");\n\n// دلوقتي بـ Vanilla JS:\ndocument.getElementById(\"myElement\").classList.add(\"active\");\n\n// بدل ما كنت بتعمل كده بـ jQuery:\n// $(\".myClass\").each(function() {\n//   console.log($(this).text());\n// });\n\n// دلوقتي بـ Vanilla JS:\ndocument.querySelectorAll(\".myClass\").forEach(element => {\n  console.log(element.textContent);\n});",
+          "pro_tip": "فهمك للـ Vanilla JS هيخليك أقوى بكتير من أي حد بيعتمد على المكتبات بس. لما تفهم الأساس، هتقدر تستخدم أي مكتبة أو فريم وورك بكفاءة أعلى، أو حتى تعمل واحد خاص بيك. دي عقلية السينيرز.",
+          "xp_reward": 600
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch4_async_reality",
+      "chapter_name": "الفصل الرابع: صدمة الواقع والبرمجة غير المتزامنة - لما الكود بتاعك ميبقاش ماشي بالترتيب",
+      "lessons": [
+        {
+          "lesson_id": "ch4_l1_callbacks",
+          "title": "الـ Callbacks: بداية الرحلة في عالم الـ Async",
+          "content": "في عالم الويب، مش كل حاجة بتحصل بالترتيب. ممكن تكون بتجيب بيانات من سيرفر، وده بياخد وقت. هنا بيجي دور الـ Callbacks. دي دوال بتديها لدالة تانية عشان تنادي عليها لما تخلص شغلها. بس خلي بالك، ممكن تدخل في حاجة اسمها Callback Hell، ودي كابوس لأي مبرمج.",
+          "code_snippet": "function fetchData(callback) {\n  setTimeout(() => {\n    const data = \"البيانات اللي جبتها من السيرفر\";\n    callback(data);\n  }, 2000); // simulate network request\n}\n\nfetchData(function(data) {\n  console.log(data); // هيتنفذ بعد ثانيتين\n});\nconsole.log(\"أنا هتنفذ الأول!\");",
+          "pro_tip": "الـ Callback Hell بتحصل لما يبقى عندك Callbacks كتير متداخلة جوه بعض. الكود بيبقى صعب القراءة والصيانة. دي أول صدمة واقع في عالم الـ Async، بس متقلقش، فيه حلول أحسن بكتير.",
+          "xp_reward": 700
+        },
+        {
+          "lesson_id": "ch4_l2_promises",
+          "title": "الـ Promises: وداعاً للـ Callback Hell!",
+          "content": "الـ Promises دي هي الحل السحري لمشكلة الـ Callback Hell. بتخليك تتعامل مع العمليات غير المتزامنة بطريقة أنضف وأسهل في القراءة. يا إما الـ Promise دي هتنجح (resolve) وتديك نتيجة، يا إما هتفشل (reject) وتديك خطأ. هندسة بيور في التعامل مع الـ Async.",
+          "code_snippet": "function fetchDataPromise() {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      const success = true; // simulate success or failure\n      if (success) {\n        resolve(\"البيانات وصلت بنجاح!\");\n      } else {\n        reject(\"حصل خطأ في جلب البيانات.\");\n      }\n    }, 2000);\n  });\n}\n\nfetchDataPromise()\n  .then(data => {\n    console.log(data);\n  })\n  .catch(error => {\n    console.error(error);\n  });",
+          "pro_tip": "الـ Promises بتخليك تعمل Chaining، يعني تنفذ عمليات ورا بعضها بشكل منظم. دي من أهم مميزات الـ Promises اللي هتخلي الكود بتاعك مقروء ومفهوم أكتر بكتير من الـ Callbacks.",
+          "xp_reward": 800
+        },
+        {
+          "lesson_id": "ch4_l3_async_await_fetch",
+          "title": "الـ Async/Await والـ Fetch API: مستقبل الـ Async في الجافاسكريبت",
+          "content": "الـ Async/Await دي أحدث وأقوى طريقة للتعامل مع الـ Promises. بتخلي الكود بتاعك كأنه Synchronous (ماشي بالترتيب) وهو في الحقيقة Asynchronous. ومعاها الـ Fetch API، اللي هي البديل الحديث للـ XMLHttpRequest عشان تجيب بيانات من السيرفر. كده أنت بقيت سينير بجد في التعامل مع الـ Async.",
+          "code_snippet": "async function getUserData(userId) {\n  try {\n    const response = await fetch(`https://api.example.com/users/${userId}`);\n    if (!response.ok) {\n      throw new Error(`HTTP error! status: ${response.status}`);\n    }\n    const data = await response.json();\n    console.log(data);\n  } catch (error) {\n    console.error(\"حصل خطأ: \", error);\n  }\n}\n\ngetUserData(1);",
+          "pro_tip": "استخدم الـ 'try...catch' مع الـ Async/Await عشان تتعامل مع الأخطاء بشكل أنيق. ده بيخلي الكود بتاعك Robust ومبيضربش في وش المستخدم. دي من أساسيات هندسة البرمجيات النظيفة.",
+          "xp_reward": 900
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch5_senior_secrets",
+      "chapter_name": "الفصل الخامس: أسرار السينيرز - الحاجات اللي محدش بيقولك عليها!",
+      "lessons": [
+        {
+          "lesson_id": "ch5_l1_closures",
+          "title": "الـ Closures: السر ورا الدوال اللي بتفتكر حاجات!",
+          "content": "الـ Closures دي من أعقد وأقوى المفاهيم في الجافاسكريبت، وهي اللي بتفرق بين الجونيور والسينير. ببساطة، الدالة بتفتكر الـ Scope اللي اتعرفت فيه حتى لو اتنادت من مكان تاني خالص. دي اللي بتخليك تعمل حاجات زي الـ Private Variables والـ Currying. لو فهمتها، أنت كده عديت مرحلة الخطر.",
+          "code_snippet": "function makeCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter1 = makeCounter();\nconsole.log(counter1()); // 1\nconsole.log(counter1()); // 2\n\nconst counter2 = makeCounter();\nconsole.log(counter2()); // 1 (عداد جديد ومستقل)",
+          "pro_tip": "الـ Closures بتستخدم في حاجات كتير زي الـ Module Pattern والـ Memoization. فهمك ليها هيفتحلك أبواب كتير في تصميم الـ Architectures المعقدة. دي هندسة بيور يا معلم.",
+          "xp_reward": 950
+        },
+        {
+          "lesson_id": "ch5_l2_this_keyword",
+          "title": "الـ 'this' keyword: مين أنا دلوقتي؟",
+          "content": "الـ 'this' keyword دي كابوس الجونيورز الأول. قيمتها بتتغير حسب سياق التنفيذ (Execution Context). ممكن تكون بتشاور على الـ Global Object، أو على Object معين، أو حتى تكون undefined. فهمك ليها هيخليك تتجنب أخطاء غريبة وتكتب كود صح.",
+          "code_snippet": "const person = {\n  name: \"أحمد\",\n  greet: function() {\n    console.log(`أهلاً يا ${this.name}`);\n  },\n  farewell: () => {\n    console.log(`مع السلامة يا ${this.name}`); // هنا this هتشاور على الـ global object (window في المتصفح) مش على person! صدمة صح؟\n  }\n};\n\nperson.greet();    // أهلاً يا أحمد\nperson.farewell(); // مع السلامة يا undefined (أو اسم الـ window لو موجود)",
+          "pro_tip": "فيه 4 قواعد أساسية بتحدد قيمة الـ 'this': Default Binding, Implicit Binding, Explicit Binding (call, apply, bind), و New Binding. لو فهمت الأربعة دول، أنت كده بقيت أستاذ في الـ 'this'.",
+          "xp_reward": 980
+        },
+        {
+          "lesson_id": "ch5_l3_prototypes_event_loop",
+          "title": "الـ Prototypes والـ Event Loop: ازاي الجافاسكريبت بتشتغل من جوه؟",
+          "content": "الـ Prototypes دي هي طريقة الجافاسكريبت في الوراثة (Inheritance). كل Object ليه Prototype بيورث منه خصائص ودوال. أما الـ Event Loop، فدي هي الميكانيكية اللي بتخلي الجافاسكريبت تتعامل مع الـ Async رغم إنها Single-threaded. فهمك للحاجتين دول هيخليك تفهم الجافاسكريبت على مستوى عميق جداً، وهتبقى سينير بجد.",
+          "code_snippet": "// الـ Prototypes\nfunction Person(name) {\n  this.name = name;\n}\n\nPerson.prototype.greet = function() {\n  console.log(`أهلاً، أنا ${this.name}`);\n};\n\nconst ahmed = new Person(\"أحمد\");\nahmed.greet(); // أهلاً، أنا أحمد\n\n// الـ Event Loop (مثال بسيط)\nconsole.log(\"Start\");\n\nsetTimeout(() => {\n  console.log(\"Timeout Callback\");\n}, 0);\n\nPromise.resolve().then(() => {\n  console.log(\"Promise Callback\");\n});\n\nconsole.log(\"End\");\n// الترتيب المتوقع: Start -> End -> Promise Callback -> Timeout Callback",
+          "pro_tip": "الـ Event Loop دي هي اللي بتخلي الجافاسكريبت قوية ومرنة في التعامل مع الـ Async. افهم الـ Call Stack والـ Callback Queue والـ Microtask Queue عشان تفهم الترتيب اللي الكود بيتنفذ بيه. دي من أعمق أسرار الجافاسكريبت.",
+          "xp_reward": 1000
+        }
+      ]
+    }
+  ]
+}

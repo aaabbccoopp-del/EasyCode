@@ -1,0 +1,112 @@
+{
+  "track_id": "nextjs_bootcamp",
+  "track_name": "معسكر Next.js: السيطرة على السيرفر والأداء",
+  "total_xp": 4500,
+  "description": "هنا هتعرف ليه المواقع الكبيرة بتطير في السرعة وبتظهر في أول نتايج جوجل. هنتعلم Next.js بالـ App Router عشان تبني تطبيقات إنتربرايز حقيقية.",
+  "chapters": [
+    {
+      "chapter_id": "chapter_1",
+      "chapter_title": "الفصل الأول: ثورة السيرفر... السيرفر هو الملك!",
+      "lessons": [
+        {
+          "lesson_id": "c1_l1_server_client_components",
+          "lesson_title": "Server vs Client Components: ليه الـ SEO في ريأكت العادي كان بيصيح؟",
+          "content": "يا صاحبي، زمان في عالم الريأكت العادي، كنا بنبني كل حاجة على الكلاينت سايد. يعني المتصفح بتاع اليوزر هو اللي بيقوم بكل الشغل عشان يعرض الصفحة. ده كان بيخلي تجربة المستخدم حلوة بعد ما الصفحة تحمل، بس قبلها؟ صدمة واقع! محركات البحث زي جوجل كانت بتشوف صفحة فاضية أو محتوى قليل جداً، فكان الـ SEO بيصيح ومحدش بيلاقي موقعك. مع Next.js والـ App Router، الموضوع اختلف تماماً. السيرفر بقى هو الملك، بيجهز الصفحة كاملة قبل ما توصل للمتصفح، فجوجل بتشوف محتوى غني وكامل، والـ SEO بيضحكلك!",
+          "code_snippet": "// app/page.js\n// ده Server Component بشكل افتراضي\nexport default function HomePage() {\n  return (\n    <div>\n      <h1>أهلاً بك في عالم السيرفر!</h1>\n      <p>المحتوى ده بيترندر على السيرفر، يعني جوجل شايفاه وزي الفل.</p>\n    </div>\n  );\n}\n\n// لو عايز حاجة تشتغل على الكلاينت، لازم تحدد كده\n// app/components/ClientCounter.js\n'use client';\nimport { useState } from 'react';\n\nexport default function ClientCounter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <p>العداد ده شغال على الكلاينت: {count}</p>\n      <button onClick={() => setCount(count + 1)}>زود</button>\n    </div>\n  );\n}",
+          "pro_tip": "الـ Server Components مش بس للـ SEO، دي كمان بتخلي الأداء سرعة طلقة عشان بتقلل الـ JavaScript اللي بيتبعت للمتصفح. فكر دايماً: هل الجزء ده محتاج تفاعل من اليوزر؟ لو لأ، خليه Server Component ووفر على نفسك وعلى اليوزر!",
+          "xp_reward": 400
+        },
+        {
+          "lesson_id": "c1_l2_server_is_king",
+          "lesson_title": "هندسة بيور: السيرفر هو الملك، والباقي تفاصيل!",
+          "content": "فكرة إن السيرفر هو اللي بيقوم بمعظم الشغل مش مجرد رفاهية، دي هندسة بيور. لما السيرفر بيجيب الداتا ويرندر الـ UI، ده بيقلل الحمل على جهاز اليوزر وبيخلي التطبيق أسرع وأكثر استجابة. ده غير إنك بتقدر تعمل حاجات كتير على السيرفر كانت مستحيلة أو صعبة جداً على الكلاينت، زي التعامل مع قواعد البيانات بشكل مباشر أو الـ API Keys الحساسة. السيرفر هنا مش مجرد خادم، ده هو العقل المدبر اللي بيضمنلك تجربة مستخدم خرافية وأداء مفيش بعده.",
+          "code_snippet": "// app/dashboard/page.js\n// مثال على جلب بيانات حساسة من السيرفر\nimport { auth } from '@/lib/auth'; // تخيل دي مكتبة مصادقة\nimport { getUserData } from '@/lib/db'; // تخيل دي دالة بتجيب بيانات من قاعدة البيانات\n\nexport default async function DashboardPage() {\n  const session = await auth();\n  if (!session) {\n    return <p>لازم تسجل دخول يا بطل!</p>;\n  }\n  const userData = await getUserData(session.user.id);\n\n  return (\n    <div>\n      <h1>أهلاً بك يا {userData.name} في لوحة التحكم!</h1>\n      <p>دي بياناتك السرية اللي محدش يقدر يشوفها غيرك.</p>\n    </div>\n  );\n}",
+          "pro_tip": "استغل قوة السيرفر في كل حاجة ممكنة. فكر في الـ Security، الـ Performance، والـ Scalability. كل ما شغلك كان على السيرفر أكتر، كل ما تطبيقك كان أقوى وأكثر احترافية. ده اللي بيكسر صدمة الواقع وبيخليك مهندس برمجيات حقيقي!",
+          "xp_reward": 550
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_2",
+      "chapter_title": "الفصل الثاني: الـ Routing السحري... فولدراتك هي مساراتك!",
+      "lessons": [
+        {
+          "lesson_id": "c2_l1_file_system_routing",
+          "lesson_title": "الملفات والفولدرات في الـ App Router: سحر التنظيم!",
+          "content": "في Next.js App Router، مفيش داعي تكتب أكواد راوتينج معقدة. فولدراتك هي مساراتك! كل فولدر بتعمله جوه الـ `app` دايركتوري بيمثل مسار في الـ URL. يعني لو عملت فولدر اسمه `products` وجواه ملف `page.js`، يبقى عندك مسار `/products`. ده بيخلي الكود منظم وسهل الفهم، ومفيش مجال للغلط. هندسة بيور في أبسط صورها!",
+          "code_snippet": "// app/dashboard/settings/page.js\n// المسار ده هيكون /dashboard/settings\nexport default function SettingsPage() {\n  return <h1>إعدادات لوحة التحكم</h1>;\n}\n\n// app/blog/page.js\n// المسار ده هيكون /blog\nexport default function BlogPage() {\n  return <h1>أحدث المقالات</h1>;\n}",
+          "pro_tip": "استخدم الـ file-system routing بحكمة. خلي أسماء الفولدرات واضحة ومعبرة عن المحتوى اللي جواها. ده بيسهل عليك وعلى أي حد تاني يشتغل على المشروع إنه يفهم الـ Structure بسرعة. التنظيم هو مفتاح السرعة والإنتاجية.",
+          "xp_reward": 600
+        },
+        {
+          "lesson_id": "c2_l2_dynamic_routes",
+          "lesson_title": "الـ Dynamic Routes `[id]`: لكل منتج صفحته!",
+          "content": "مش معقول هتعمل صفحة لكل منتج أو مقال عندك، صح؟ هنا بيجي دور الـ Dynamic Routes. بتستخدم أقواس مربعة `[]` عشان تحدد جزء متغير في المسار. مثلاً، `[productId]` في فولدر `products` هيخليك تقدر توصل لـ `/products/1` أو `/products/تيشيرت-أحمر`. ده بيخلي تطبيقك مرن جداً ويقدر يتعامل مع أي عدد من البيانات بدون ما تكتب كود لكل واحدة. هندسة بيور في التعامل مع البيانات المتغيرة.",
+          "code_snippet": "// app/products/[productId]/page.js\nexport default function ProductDetailPage({ params }) {\n  const { productId } = params;\n  return (\n    <div>\n      <h1>تفاصيل المنتج رقم: {productId}</h1>\n      <p>هنا ممكن تجيب بيانات المنتج ده من الـ API.</p>\n    </div>\n  );\n}\n\n// app/blog/[slug]/page.js\nexport default function BlogPostPage({ params }) {\n  const { slug } = params;\n  return (\n    <div>\n      <h1>مقال بعنوان: {slug}</h1>\n      <p>محتوى المقال هيظهر هنا.</p>\n    </div>\n  );\n}",
+          "pro_tip": "لما تستخدم Dynamic Routes، فكر في الـ Data Fetching اللي هتحتاجه جوه الصفحة دي. غالباً هتحتاج تجيب بيانات بناءً على الـ `productId` أو الـ `slug`. استغل الـ Server Components هنا عشان تجيب الداتا دي على السيرفر قبل ما الصفحة تترندر.",
+          "xp_reward": 750
+        },
+        {
+          "lesson_id": "c2_l3_integrated_layouts",
+          "lesson_title": "الـ Layouts المدمجة: مرة واحدة تكفي!",
+          "content": "تخيل إنك عايز تعمل Header و Footer يظهروا في كل صفحات موقعك، أو في مجموعة معينة من الصفحات. زمان كنت ممكن تكرر الكود ده في كل صفحة، وده كان كابوس. مع الـ Layouts في Next.js App Router، بتكتب الـ Layout مرة واحدة بس، وهو بيطبق على كل الصفحات اللي جواه. ده بيوفر عليك وقت ومجهود وبيخلي الكود أنضف وأسهل في الصيانة. هندسة بيور في إعادة استخدام الكود.",
+          "code_snippet": "// app/dashboard/layout.js\nexport default function DashboardLayout({ children }) {\n  return (\n    <section>\n      <nav>دي نافيجيشن خاصة بالداشبورد</nav>\n      {children}\n      <footer>ده فوتر الداشبورد</footer>\n    </section>\n  );\n}\n\n// app/layout.js (الـ Root Layout)\nexport default function RootLayout({ children }) {\n  return (\n    <html lang=\"ar\">\n      <body>\n        <header>ده الهيدر الرئيسي للموقع</header>\n        {children}\n        <footer>ده الفوتر الرئيسي للموقع</footer>\n      </body>\n    </html>\n  );\n}",
+          "pro_tip": "الـ Layouts بتترندر من بره لجوه. يعني الـ Root Layout بيترندر الأول، وبعدين الـ Layouts الفرعية، وأخيراً الـ Page Component. ده بيديك تحكم كامل في الـ UI بتاعك وبيخليك تبني صفحات معقدة بسهولة. استغلها صح عشان تبني تجربة مستخدم متكاملة.",
+          "xp_reward": 800
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_3",
+      "chapter_title": "الفصل الثالث: جلب البيانات... وداعاً لكابوس الـ API!",
+      "lessons": [
+        {
+          "lesson_id": "c3_l1_data_fetching",
+          "lesson_title": "جلب البيانات (Data Fetching): الداتا في إيدك على السيرفر!",
+          "content": "أكبر ميزة في الـ Server Components هي إنك تقدر تجيب الداتا مباشرة من السيرفر، بدون ما تحتاج تعمل `useEffect` أو `useState` عشان تجيبها من API خارجي. يعني الكود أنضف، أسرع، وأكثر أماناً. تقدر تتعامل مع قواعد البيانات أو أي مصدر بيانات تاني مباشرة جوه الـ Component بتاعك. ده بيخليك تنسى كابوس الـ Loading States والـ Error Handling اللي كان بيحصل على الكلاينت سايد. الداتا في إيدك، والسيرفر هو اللي بيجيبها!",
+          "code_snippet": "// app/posts/page.js\nasync function getPosts() {\n  // تخيل دي دالة بتجيب البوستات من قاعدة بيانات أو API داخلي\n  const res = await fetch('https://jsonplaceholder.typicode.com/posts');\n  if (!res.ok) {\n    throw new Error('فشل في جلب البوستات يا معلم!');\n  }\n  return res.json();\n}\n\nexport default async function PostsPage() {\n  const posts = await getPosts();\n\n  return (\n    <div>\n      <h1>كل البوستات</h1>\n      <ul>\n        {posts.map((post) => (\n          <li key={post.id}>{post.title}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
+          "pro_tip": "استغل الـ `async/await` مباشرة في الـ Server Components عشان تجيب الداتا. ده بيخلي الكود مقروء جداً وسهل الفهم. ومتقلقش من الـ Caching، Next.js بيعملها بشكل ذكي عشان يضمنلك أداء سرعة طلقة. ركز على إنك تجيب الداتا اللي محتاجها بالظبط، والسيرفر هيتولى الباقي.",
+          "xp_reward": 850
+        },
+        {
+          "lesson_id": "c3_l2_server_actions",
+          "lesson_title": "الـ Server Actions: وداعاً لكابوس عمل API كامل عشان تعدل كلمة!",
+          "content": "فاكر لما كنت بتحتاج تعمل API كامل بـ Endpoint مخصوص عشان تعمل عملية بسيطة زي تحديث اسم مستخدم أو إضافة تعليق؟ كابوس! مع الـ Server Actions، تقدر تعمل دوال تتنفذ على السيرفر مباشرة من الكلاينت سايد، بدون ما تحتاج تكتب API منفصل. ده بيوفر عليك وقت ومجهود خرافي وبيخلي الكود أنضف وأسهل في الصيانة. هندسة بيور في التفاعل بين الكلاينت والسيرفر.",
+          "code_snippet": "// app/profile/page.js\nimport { revalidatePath } from 'next/cache';\n\nasync function updateUsername(formData) {\n  'use server'; // لازم تحدد إن دي Server Action\n  const username = formData.get('username');\n  // تخيل هنا بتعمل تحديث لاسم المستخدم في قاعدة البيانات\n  console.log(`تحديث اسم المستخدم إلى: ${username}`);\n  // بعد التحديث، ممكن تعمل revalidate عشان الداتا تتحدث في الـ UI\n  revalidatePath('/profile');\n  return { success: true };\n}\n\nexport default function ProfilePage() {\n  return (\n    <form action={updateUsername}>\n      <input type=\"text\" name=\"username\" defaultValue=\"اسم المستخدم الحالي\" />\n      <button type=\"submit\">تحديث الاسم</button>\n    </form>\n  );\n}",
+          "pro_tip": "الـ Server Actions بتغير قواعد اللعبة في التعامل مع الـ Forms والـ Mutations. استغلها عشان تبسط الكود بتاعك وتخلي التفاعل مع السيرفر سلس جداً. دي خطوة احترافية هتكسر صدمة الواقع وتخليك تبني تطبيقات سريعة وفعالة.",
+          "xp_reward": 950
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_4",
+      "chapter_title": "الفصل الرابع: الـ Optimization والتسليم... سرعة طلقة!",
+      "lessons": [
+        {
+          "lesson_id": "c4_l1_image_component",
+          "lesson_title": "الـ Image Component: صورك هتطير!",
+          "content": "الصور ممكن تكون أثقل حاجة في موقعك وتخليه بطيء زي السلحفاة. بس مع الـ Image Component في Next.js، صورك هتطير! الـ Component ده بيعمل Optimization للصور بشكل تلقائي: بيغير حجمها، بيضغطها، وبيستخدم صيغ حديثة زي WebP، وكمان بيعمل Lazy Loading. يعني الصورة مش بتحمل إلا لما اليوزر يقرب منها. كل ده بيخلي موقعك سرعة طلقة وتجربة المستخدم خرافية. هندسة بيور في تحسين الأداء البصري.",
+          "code_snippet": "// app/page.js\nimport Image from 'next/image';\nimport myImage from '@/public/my-awesome-image.jpg'; // تخيل ده مسار الصورة\n\nexport default function HomePage() {\n  return (\n    <div>\n      <h1>مرحباً بك في موقعنا السريع!</h1>\n      <Image\n        src={myImage}\n        alt=\"صورة رائعة\"\n        width={500}\n        height={300}\n        priority // لو الصورة دي مهمة وتظهر في أول الشاشة\n      />\n      <p>الموقع ده بيحمل الصور بسرعة الصاروخ!</p>\n    </div>\n  );\n}",
+          "pro_tip": "استخدم الـ Image Component لكل الصور في موقعك. متفكرش مرتين. ده مش بس بيحسن الأداء، ده كمان بيوفر عليك Bandwidth. ولو عندك صور مهمة جداً وبتظهر في أول الشاشة، استخدم الـ `priority` prop عشان تضمن إنها تحمل بسرعة البرق.",
+          "xp_reward": 900
+        },
+        {
+          "lesson_id": "c4_l2_seo_metadata",
+          "lesson_title": "الـ SEO MetaData: جوجل هيحبك!",
+          "content": "عشان جوجل يحب موقعك ويظهره في أول نتايج البحث، لازم تهتم بالـ SEO MetaData. في Next.js App Router، تقدر تتحكم في الـ MetaData لكل صفحة بسهولة جداً. يعني تقدر تحدد الـ Title، الـ Description، والـ Open Graph Tags اللي بتظهر لما تشارك الصفحة على السوشيال ميديا. ده بيخلي موقعك احترافي جداً وبيكسر صدمة الواقع في الظهور على محركات البحث. السيرفر هو الملك في الـ SEO!",
+          "code_snippet": "// app/blog/[slug]/page.js\nexport async function generateMetadata({ params }) {\n  const { slug } = params;\n  // تخيل هنا بتجيب بيانات المقال عشان تحطها في الـ MetaData\n  const post = await getBlogPostBySlug(slug);\n\n  return {\n    title: post.title + ' | مدونة إيزي كود',\n    description: post.description,\n    openGraph: {\n      title: post.title,\n      description: post.description,\n      images: [post.imageUrl],\n    },\n  };\n}\n\n// دالة افتراضية للصفحة\nexport default function BlogPostPage({ params }) {\n  // ... محتوى الصفحة ...\n  return <h1>{params.slug}</h1>;\n}",
+          "pro_tip": "استخدم الـ `generateMetadata` function في كل صفحة محتاجة MetaData خاصة بيها. دي بتشتغل على السيرفر، يعني جوجل بيشوفها قبل ما الصفحة تترندر. متنساش الـ Open Graph Tags عشان موقعك يظهر بشكل احترافي على السوشيال ميديا. دي تفاصيل صغيرة بتفرق كتير في الاحترافية.",
+          "xp_reward": 1000
+        },
+        {
+          "lesson_id": "c4_l3_deploy_vercel",
+          "lesson_title": "إزاي تعمل Deploy على Vercel في ثانية: موقعك لايف!",
+          "content": "بعد ما بنيت تحفتك الفنية بـ Next.js، أكيد عايز تشوفها لايف على الإنترنت. Vercel هي المنصة الأمثل لـ Next.js. تقدر تعمل Deploy لموقعك في ثواني معدودة، حرفياً! مجرد ما تربط حسابك على GitHub بـ Vercel، أي Push بتعمله على الـ Main Branch بيعمل Deploy تلقائي. ده بيخلي عملية التسليم سهلة وسريعة جداً، ومفيش أي صدمة واقع في نشر تطبيقك. موقعك لايف، سرعة طلقة، وفي ثانية!",
+          "code_snippet": "# خطوات الـ Deploy على Vercel (مفيش كود هنا، دي خطوات)\n# 1. اربط حسابك على GitHub بـ Vercel.\n# 2. اعمل Push للكود بتاعك على GitHub.\n# 3. Vercel هيتعرف على مشروعك كـ Next.js وهيعمله Deploy تلقائي.\n# 4. مبروك، موقعك بقى لايف!\n\n# لو عايز تعمل Deploy يدوي من الـ CLI:\n# npm install -g vercel\n# vercel deploy",
+          "pro_tip": "Vercel مش بس للـ Deploy، دي كمان بتوفرلك حاجات كتير زي الـ CDN، الـ Serverless Functions، والـ Analytics. استغل كل إمكانياتها عشان تخلي موقعك مش بس لايف، لأ ده كمان أداءه خرافي. دي الخطوة الأخيرة اللي بتكمل الصورة الاحترافية لمشروعك.",
+          "xp_reward": 1000
+        }
+      ]
+    }
+  ]
+}

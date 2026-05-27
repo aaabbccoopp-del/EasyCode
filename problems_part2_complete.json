@@ -1,0 +1,362 @@
+[
+  {
+    "id": 21,
+    "title": "عكس سلسلة نصية (Reverse a String)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخل وتعيد السلسلة معكوسة. على سبيل المثال، إذا كانت المدخلات 'hello'، يجب أن تكون المخرجات 'olleh'.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function reverseString(str){let reversedStr = '';for(let i = str.length - 1; i >= 0; i--){reversedStr += str[i];}return reversedStr;}",
+      "explanation": "هذا الحل يستخدم حلقة تكرارية بسيطة للتنقل عبر السلسلة من النهاية إلى البداية وإضافة كل حرف إلى سلسلة جديدة. عيبه الرئيسي هو الأداء مع السلاسل الطويلة."
+    },
+    "junior_mindset": {
+      "code": "function reverseString(str){return str.split('').reverse().join('');}",
+      "explanation": "يستخدم الدوال المدمجة split و reverse و join لتحويل السلسلة لمصفوفة وعكسها ثم دمجها، وهو حل أنيق وسريع."
+    },
+    "senior_mindset": {
+      "code": "function reverseString(str){if(typeof str !== 'string') return ''; return [...str].reverse().join('');}",
+      "explanation": "يستخدم spread operator للتعامل الصحيح مع الـ Unicode ويضيف تحققات أمان للمدخلات لضمان عدم حدوث أخطاء."
+    }
+  },
+  {
+    "id": 22,
+    "title": "التحقق من الكلمة المتطابقة (Check for Palindrome)",
+    "problem_description": "اكتب دالة تتحقق مما إذا كانت الكلمة تُقرأ بنفس الطريقة من الأمام والخلف، مع تجاهل الرموز وحالة الأحرف.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function isPalindrome(str){let clean = str.toLowerCase().replace(/[^a-z0-9]/g, ''); let rev = clean.split('').reverse().join(''); return clean === rev;}",
+      "explanation": "حل بسيط يعتمد على عكس السلسلة ومقارنتها بالأصلية بعد التنظيف."
+    },
+    "junior_mindset": {
+      "code": "function isPalindrome(str){const clean = str.toLowerCase().replace(/[^a-z0-9]/g, ''); for(let i=0; i<clean.length/2; i++){if(clean[i] !== clean[clean.length-1-i]) return false;} return true;}",
+      "explanation": "تحسين الأداء عبر المقارنة حتى منتصف السلسلة فقط بدلاً من عكسها بالكامل."
+    },
+    "senior_mindset": {
+      "code": "function isPalindrome(str){if(typeof str !== 'string') return false; const clean = str.toLowerCase().replace(/[^a-z0-9]/g, ''); let left = 0, right = clean.length - 1; while(left < right){if(clean[left++] !== clean[right--]) return false;} return true;}",
+      "explanation": "استخدام Two Pointers هو الأفضل من حيث استهلاك الذاكرة والأداء، مع إضافة حماية لنوع البيانات."
+    }
+  },
+  {
+    "id": 23,
+    "title": "إيجاد أكبر رقم (Find Largest Number)",
+    "problem_description": "اكتب دالة تعيد أكبر رقم في مصفوفة أرقام.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function findMax(arr){let max = arr[0]; for(let i=1; i<arr.length; i++){if(arr[i] > max) max = arr[i];} return max;}",
+      "explanation": "استخدام حلقة تكرارية يدوية للمقارنة، وهو حل بدائي ومطول."
+    },
+    "junior_mindset": {
+      "code": "function findMax(arr){return Math.max(...arr);}",
+      "explanation": "استخدام Math.max مع Spread Operator هو حل سريع ومباشر في JavaScript."
+    },
+    "senior_mindset": {
+      "code": "function findMax(arr){if(!Array.isArray(arr) || !arr.length) return null; return arr.reduce((max, cur) => cur > max ? cur : max, arr[0]);}",
+      "explanation": "استخدام reduce أكثر أماناً للمصفوفات الضخمة ويتعامل مع الحالات الفارغة والتحقق من نوع المصفوفة."
+    }
+  },
+  {
+    "id": 24,
+    "title": "مجموع عناصر المصفوفة (Sum Array Elements)",
+    "problem_description": "احسب مجموع كل الأرقام داخل مصفوفة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function sum(arr){let total = 0; for(let i=0; i<arr.length; i++){total += arr[i];} return total;}",
+      "explanation": "حلقة for كلاسيكية، حل صحيح لكنه يفتقر للاختصار."
+    },
+    "junior_mindset": {
+      "code": "function sum(arr){return arr.reduce((a, b) => a + b, 0);}",
+      "explanation": "استخدام reduce هو المعيار الاحترافي للتعامل مع العمليات التراكمية في المصفوفات."
+    },
+    "senior_mindset": {
+      "code": "function sum(arr){return Array.isArray(arr) ? arr.reduce((a, b) => a + (Number(b) || 0), 0) : 0;}",
+      "explanation": "إضافة حماية للتأكد من أن كل عنصر هو رقم فعلي (Type Casting) لضمان عدم حدوث NaN."
+    }
+  },
+  {
+    "id": 25,
+    "title": "إيجاد أصغر رقم (Find Smallest Number)",
+    "problem_description": "اكتب دالة تعيد أصغر رقم في مصفوفة أرقام.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function findMin(arr){let min = arr[0]; for(let i=1; i<arr.length; i++){if(arr[i] < min) min = arr[i];} return min;}",
+      "explanation": "مقارنة يدوية بدائية عبر المرور على كل العناصر."
+    },
+    "junior_mindset": {
+      "code": "function findMin(arr){return Math.min(...arr);}",
+      "explanation": "استخدام Math.min مع Spread Operator للوصول للنتيجة بسطر واحد."
+    },
+    "senior_mindset": {
+      "code": "function findMin(arr){if(!Array.isArray(arr) || !arr.length) return undefined; return Math.min(...arr);}",
+      "explanation": "إضافة تحققات Edge Cases لضمان عدم تمرير مصفوفة فارغة أو بيانات غير صالحة."
+    }
+  },
+  {
+    "id": 26,
+    "title": "إزالة التكرار (Remove Duplicates)",
+    "problem_description": "قم بإزالة كافة العناصر المكررة من المصفوفة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function removeDup(arr){let unique = []; for(let i=0; i<arr.length; i++){if(unique.indexOf(arr[i]) === -1) unique.push(arr[i]);} return unique;}",
+      "explanation": "استخدام indexOf داخل حلقة يجعل الأداء O(n^2)، وهو بطيء جداً مع المصفوفات الكبيرة."
+    },
+    "junior_mindset": {
+      "code": "function removeDup(arr){return [...new Set(arr)];}",
+      "explanation": "استخدام Set هو الطريقة الأذكى والأسرع لإزالة التكرار في JS الحديثة."
+    },
+    "senior_mindset": {
+      "code": "function removeDup(arr){return Array.isArray(arr) ? Array.from(new Set(arr)) : [];}",
+      "explanation": "استخدام Array.from مع Set يضمن الوضوح والحماية من المدخلات غير الصالحة."
+    }
+  },
+  {
+    "id": 27,
+    "title": "عد الأحرف (Count Characters)",
+    "problem_description": "عد عدد مرات تكرار كل حرف في سلسلة نصية.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function count(str){let obj = {}; for(let i=0; i<str.length; i++){let c = str[i]; if(obj[c]) obj[c]++; else obj[c]=1;} return obj;}",
+      "explanation": "استخدام كائن عادي للتخزين مع شرط يدوي للتحقق من وجود المفتاح."
+    },
+    "junior_mindset": {
+      "code": "function count(str){return [...str].reduce((acc, char) => {acc[char] = (acc[char] || 0) + 1; return acc;}, {});}",
+      "explanation": "استخدام reduce مع التقييم القصير (Short-circuit) يجعل الكود أكثر احترافية."
+    },
+    "senior_mindset": {
+      "code": "function count(str){if(typeof str !== 'string') return {}; const counts = new Map(); for(const char of str){counts.set(char, (counts.get(char) || 0) + 1);} return Object.fromEntries(counts);}",
+      "explanation": "استخدام Map يوفر أداءً أفضل في عمليات الإضافة والبحث المتكررة، مع تحويل نهائي لكائن لسهولة الاستخدام."
+    }
+  },
+  {
+    "id": 28,
+    "title": "تحويل مئوي لفهرنهايت (Celsius to Fahrenheit)",
+    "problem_description": "حول درجة الحرارة من مئوية إلى فهرنهايت.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function convert(c){return (c * 9/5) + 32;}",
+      "explanation": "تطبيق المعادلة الرياضية مباشرة بدون أي احتياطات."
+    },
+    "junior_mindset": {
+      "code": "function convert(c){return Number((c * 1.8 + 32).toFixed(2));}",
+      "explanation": "تحسين الدقة عبر تقريب النتيجة لمنزلتين عشريتين لضمان شكل المخرجات."
+    },
+    "senior_mindset": {
+      "code": "function convert(c){if(isNaN(c)) return null; return parseFloat((c * 9/5 + 32).toFixed(2));}",
+      "explanation": "التحقق من أن المدخل رقمي فعلياً والتعامل مع الكسور بدقة عالية."
+    }
+  },
+  {
+    "id": 29,
+    "title": "العامل المشترك الأكبر (GCD)",
+    "problem_description": "أوجد أكبر قاسم مشترك بين رقمين.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function gcd(a, b){let low = Math.min(a, b); for(let i=low; i>1; i--){if(a%i===0 && b%i===0) return i;} return 1;}",
+      "explanation": "البحث التنازلي بطيء جداً ويستهلك موارد المعالج بلا داعٍ."
+    },
+    "junior_mindset": {
+      "code": "function gcd(a, b){while(b){a %= b; [a, b] = [b, a];} return a;}",
+      "explanation": "استخدام خوارزمية إقليدس مع التبديل السريع للقيم، حل رياضي ذكي."
+    },
+    "senior_mindset": {
+      "code": "function gcd(a, b){const _gcd = (x, y) => (!y ? x : _gcd(y, x % y)); return _gcd(Math.abs(a), Math.abs(b));}",
+      "explanation": "حل تكراري (Recursive) نظيف جداً مع معالجة الأرقام السالبة لضمان نتيجة صحيحة دائماً."
+    }
+  },
+  {
+    "id": 30,
+    "title": "تحويل لأحرف كبيرة (Title Case)",
+    "problem_description": "حول أول حرف من كل كلمة في الجملة إلى حرف كبير.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function title(str){let words = str.split(' '); for(let i=0; i<words.length; i++){words[i] = words[i][0].toUpperCase() + words[i].substring(1);} return words.join(' ');}",
+      "explanation": "تعديل المصفوفة يدوياً، حل قد ينهار إذا كانت هناك مسافات زائدة."
+    },
+    "junior_mindset": {
+      "code": "function title(str){return str.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');}",
+      "explanation": "استخدام map و slice يجعل الكود مقروءاً ومنظماً بشكل أفضل."
+    },
+    "senior_mindset": {
+      "code": "function title(str){if(!str) return ''; return str.replace(/\\b\\w/g, l => l.toUpperCase());}",
+      "explanation": "استخدام Regular Expressions مع replace هو الحل الأسرع والأكثر احترافية للتعامل مع النصوص المعقدة."
+    }
+  },
+  {
+    "id": 31,
+    "title": "أطول كلمة (Longest Word)",
+    "problem_description": "ابحث عن أطول كلمة في الجملة وأعد طولها أو الكلمة نفسها.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function longest(s){let w = s.split(' '); let max = ''; for(let i=0; i<w.length; i++){if(w[i].length > max.length) max = w[i];} return max;}",
+      "explanation": "تقسيم الجملة والبحث اليدوي عن الأطول، حل تقليدي."
+    },
+    "junior_mindset": {
+      "code": "function longest(s){return s.split(' ').sort((a, b) => b.length - a.length)[0];}",
+      "explanation": "استخدام الترتيب (Sort) للوصول لأطول كلمة، حل ذكي لكنه يستهلك موارد أكثر في المصفوفات الكبيرة."
+    },
+    "senior_mindset": {
+      "code": "function longest(s){return s.split(' ').reduce((a, b) => b.length > a.length ? b : a, '');}",
+      "explanation": "استخدام reduce هو الأفضل أداءً (O(n)) ولا يتطلب إعادة ترتيب الذاكرة."
+    }
+  },
+  {
+    "id": 32,
+    "title": "تكرار النص (Repeat String)",
+    "problem_description": "كرر نصاً معيناً لعدد محدد من المرات.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function repeat(s, n){let res = ''; for(let i=0; i<n; i++){res += s;} return res;}",
+      "explanation": "استخدام حلقة تكرارية، حل قديم وبطيء في عمليات دمج النصوص الكبيرة."
+    },
+    "junior_mindset": {
+      "code": "function repeat(s, n){return s.repeat(n);}",
+      "explanation": "استخدام الدالة المدمجة repeat المتوفرة في ES6، حل مباشر ومثالي."
+    },
+    "senior_mindset": {
+      "code": "function repeat(s, n){if(n < 0) return ''; return new Array(n + 1).join(s);}",
+      "explanation": "طريقة بديلة ذكية تستخدم الذاكرة بكفاءة عالية وتضمن التوافق مع المتصفحات القديمة جداً."
+    }
+  },
+  {
+    "id": 33,
+    "title": "اقتطاع النص (Truncate String)",
+    "problem_description": "اقطع النص إذا زاد عن طول معين وأضف '...' في النهاية.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function truncate(s, l){if(s.length > l) return s.substring(0, l) + '...'; return s;}",
+      "explanation": "استخدام substring ودمج نصي يدوي بسيط."
+    },
+    "junior_mindset": {
+      "code": "function truncate(s, l){return s.length > l ? s.slice(0, l).concat('...') : s;}",
+      "explanation": "استخدام slice و concat لضمان أداء أفضل قليلاً ووضوح في الكود."
+    },
+    "senior_mindset": {
+      "code": "function truncate(s, l){return s.length <= l ? s : `${s.substring(0, l)}...`;}",
+      "explanation": "استخدام Template Literals والتحقق المسبق يجعل الكود نظيفاً وسريع التنفيذ."
+    }
+  },
+  {
+    "id": 34,
+    "title": "البحث عن عنصر (Find Element)",
+    "problem_description": "ابحث عن أول عنصر يحقق شرطاً معيناً في المصفوفة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function find(arr, func){for(let i=0; i<arr.length; i++){if(func(arr[i])) return arr[i];} return undefined;}",
+      "explanation": "استخدام حلقة for للبحث اليدوي عن أول مطابقة."
+    },
+    "junior_mindset": {
+      "code": "function find(arr, func){return arr.filter(func)[0];}",
+      "explanation": "استخدام filter يفي بالغرض لكنه غير فعال لأنه يكمل البحث في كل المصفوفة حتى بعد إيجاد العنصر."
+    },
+    "senior_mindset": {
+      "code": "function find(arr, func){return arr.find(func);}",
+      "explanation": "استخدام find هو الحل الأمثل لأنه يتوقف فور إيجاد العنصر، مما يوفر وقت المعالجة."
+    }
+  },
+  {
+    "id": 35,
+    "title": "التحقق من النوع (Check Boolean)",
+    "problem_description": "تحقق مما إذا كانت القيمة هي Boolean (true/false) فعلياً.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function isBool(v){if(v === true || v === false) return true; return false;}",
+      "explanation": "مقارنة يدوية مباشرة للقيمتين فقط."
+    },
+    "junior_mindset": {
+      "code": "function isBool(v){return typeof v === 'boolean';}",
+      "explanation": "استخدام typeof هو الطريقة الصحيحة والقياسية للتحقق من أنواع البيانات البدائية."
+    },
+    "senior_mindset": {
+      "code": "function isBool(v){return v === !!v && typeof v === 'boolean';}",
+      "explanation": "تحقق مزدوج يضمن عدم وجود تلاعب بالأنواع أو كائنات الـ Boolean المعقدة."
+    }
+  },
+  {
+    "id": 36,
+    "title": "دمج المصفوفات (Falsy Bouncer)",
+    "problem_description": "أزل كافة القيم الخاطئة (Falsy values) من المصفوفة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function bounce(arr){let res = []; for(let i=0; i<arr.length; i++){if(arr[i]) res.push(arr[i]);} return res;}",
+      "explanation": "استخدام حلقة وشرط يدوي لتصفية المصفوفة."
+    },
+    "junior_mindset": {
+      "code": "function bounce(arr){return arr.filter(v => !!v);}",
+      "explanation": "استخدام filter مع تحويل القيمة لـ Boolean، حل مختصر وجميل."
+    },
+    "senior_mindset": {
+      "code": "function bounce(arr){return arr.filter(Boolean);}",
+      "explanation": "تمرير constructor الـ Boolean مباشرة لـ filter هو الحل الأكثر ذكاءً واختصاراً في JS."
+    }
+  },
+  {
+    "id": 37,
+    "title": "الترتيب الأبجدي (Alphabetical Order)",
+    "problem_description": "رتب أحرف الكلمة أبجدياً.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function sortStr(s){return s.split('').sort().join('');}",
+      "explanation": "تحويل لمصفوفة وترتيبها ثم دمجها، حل قياسي."
+    },
+    "junior_mindset": {
+      "code": "function sortStr(s){return [...s].sort((a, b) => a.localeCompare(b)).join('');}",
+      "explanation": "استخدام localeCompare يضمن ترتيباً صحيحاً حتى مع اللغات المختلفة والأحرف الخاصة."
+    },
+    "senior_mindset": {
+      "code": "function sortStr(s){if(typeof s !== 'string') return ''; return [...s.toLowerCase()].sort().join('');}",
+      "explanation": "توحيد حالة الأحرف والتحقق من النوع قبل الترتيب لضمان اتساق النتائج."
+    }
+  },
+  {
+    "id": 38,
+    "title": "إيجاد الفارق (Diff Two Arrays)",
+    "problem_description": "أوجد العناصر الموجودة في مصفوفة واحدة فقط من المصفوفتين.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function diff(a1, a2){let res = []; for(let i=0; i<a1.length; i++){if(a2.indexOf(a1[i]) === -1) res.push(a1[i]);} return res;}",
+      "explanation": "بحث يدوي متداخل يؤدي لأداء ضعيف O(n*m)."
+    },
+    "junior_mindset": {
+      "code": "function diff(a1, a2){return a1.filter(v => !a2.includes(v)).concat(a2.filter(v => !a1.includes(v)));}",
+      "explanation": "استخدام filter مع includes يجعل الكود أوضح بكثير لكن الأداء لا يزال متوسطاً."
+    },
+    "senior_mindset": {
+      "code": "function diff(a1, a2){const s1 = new Set(a1), s2 = new Set(a2); return [...a1.filter(v => !s2.has(v)), ...a2.filter(v => !s1.has(v))];}",
+      "explanation": "استخدام Set يحول وقت البحث من O(n) إلى O(1)، مما يجعل الحل خارق السرعة مع البيانات الضخمة."
+    }
+  },
+  {
+    "id": 39,
+    "title": "تحويل الأرقام (Sum All in Range)",
+    "problem_description": "أوجد مجموع كافة الأرقام بين رقمين (شاملاً الرقمين).",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function sumAll(arr){let max = Math.max(...arr), min = Math.min(...arr), total = 0; for(let i=min; i<=max; i++){total += i;} return total;}",
+      "explanation": "استخدام حلقة تكرارية لجمع الأرقام واحداً تلو الآخر."
+    },
+    "junior_mindset": {
+      "code": "function sumAll(arr){const n = Math.abs(arr[0] - arr[1]) + 1; return (n * (arr[0] + arr[1])) / 2;}",
+      "explanation": "استخدام المتسلسلة الحسابية (قانون غاوس)، حل رياضي عبقري يوفر المعالجة."
+    },
+    "senior_mindset": {
+      "code": "function sumAll([a, b]){return (Math.abs(a - b) + 1) * (a + b) / 2;}",
+      "explanation": "استخدام Destructuring مع القانون الرياضي المباشر، حل نظيف جداً وعالي الأداء."
+    }
+  },
+  {
+    "id": 40,
+    "title": "توليد مصفوفة (Seek and Destroy)",
+    "problem_description": "أزل عناصر محددة من المصفوفة يتم تمريرها كمعاملات إضافية.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function destroy(arr){let args = Array.prototype.slice.call(arguments, 1); return arr.filter(v => args.indexOf(v) === -1);}",
+      "explanation": "استخدام arguments القديم و indexOf، حل كلاسيكي متعب."
+    },
+    "junior_mindset": {
+      "code": "function destroy(arr, ...toRemove){return arr.filter(v => !toRemove.includes(v));}",
+      "explanation": "استخدام Rest Parameters و includes يجعل الكود حديثاً ومقروءاً."
+    },
+    "senior_mindset": {
+      "code": "function destroy(arr, ...toRemove){const removeSet = new Set(toRemove); return arr.filter(v => !removeSet.has(v));}",
+      "explanation": "استخدام Set للبحث السريع يجعل التصفية فورية حتى لو كان عدد العناصر المطلوب حذفها كبيراً."
+    }
+  }
+]

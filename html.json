@@ -1,0 +1,90 @@
+{
+  "track_id": "html_bootcamp",
+  "track_name": "معسكر HTML5 من الصفر للاحتراف",
+  "total_xp": 1000,
+  "description": "هنا هتبني الهيكل العظمي لأي موقع في العالم، بس بطريقة السينيرز مش الهواة. استعد لصدمة الواقع اللي هتخليك تحب الكود أكتر!",
+  "chapters": [
+    {
+      "chapter_id": "ch_1",
+      "chapter_title": "الأساسيات والمفهوم الحقيقي",
+      "lessons": [
+        {
+          "lesson_id": "html_les_1",
+          "title": "يعني إيه ويب وإيه دور HTML؟",
+          "content": "سيبك من كلام الكتب.. الـ HTML مش لغة برمجة، دي الهيكل العظمي للموقع. من غيرها موقعك عبارة عن هوا. المتصفح بيقرأ الـ Tags دي ويرسمها للمستخدم، يعني هي اللي بتدي شكل للموقع بتاعك. لو عايز موقعك يقف على رجليه، لازم تبدأ صح.",
+          "code_snippet": "<!DOCTYPE html>\n<html>\n<head>\n  <title>موقع حاتم الأسطوري</title>\n</head>\n<body>\n  <h1>أهلاً بيك في عالم الكود</h1>\n</body>\n</html>",
+          "pro_tip": "اوعى تنسى الـ <!DOCTYPE html> في أول الملف، دي اللي بتقول للمتصفح \"أنا شغال بأحدث تكنولوجيا وعاملي حسابي\" عشان ميرجعش يقرأ كودك كأنه في سنة 1998! دي أول خطوة عشان متتفاجئش بإن موقعك شكله غريب.",
+          "xp_reward": 100
+        },
+        {
+          "lesson_id": "html_les_2",
+          "title": "أول Tag ليك: الـ Paragraph والـ Heading",
+          "content": "بعد ما عرفت يعني إيه HTML، يلا بينا نخش في الجد. أول حاجة هتعملها هي إنك تكتب كلام وتخليه يظهر على الشاشة. الـ Paragraph (<p>) عشان تكتب فقرة عادية، والـ Heading (<h1> لـ <h6>) عشان تعمل عناوين. سهلة؟ اه سهلة، بس متستهونش بيها، دي أساس أي محتوى.",
+          "code_snippet": "<h1>عنوان كبير ومهم</h1>\n<h2>عنوان فرعي</h2>\n<p>دي فقرة عادية جداً، بس مهمة عشان تتعلم بيها أساسيات الـ HTML.</p>\n<p>ممكن تحط فقرة تانية هنا عشان تشوف الفرق.</p>",
+          "pro_tip": "متستخدمش الـ Heading Tags عشان تكبر الخط وبس! كل Tag ليه معنى ودور. الـ H1 ده أهم عنوان في الصفحة، مينفعش يبقى عندك أكتر من واحد. ركز في الـ Semantics من دلوقتي عشان متتعبش بعدين.",
+          "xp_reward": 120
+        },
+        {
+          "lesson_id": "html_les_3",
+          "title": "الروابط والصور: موقعك مش جزيرة منعزلة",
+          "content": "موقعك مش هيكون مجرد كلام وبس، لازم يتفاعل مع العالم الخارجي. الروابط (<a>) هي اللي هتوصلك بمواقع تانية أو صفحات جوه موقعك. والصور (<img>) هي اللي هتدي لموقعك روح وشكل حلو. بس اوعى تنسى الـ alt attribute عشان لو الصورة مظهرتش، المستخدم يعرف إيه اللي كان هنا.",
+          "code_snippet": "<a href=\"https://www.google.com\">روح لجوجل</a>\n<br>\n<img src=\"https://via.placeholder.com/150\" alt=\"صورة توضيحية\" width=\"150\" height=\"150\">",
+          "pro_tip": "الـ `alt` attribute في الصورة مش رفاهية، ده أساسي للـ Accessibility ولـ SEO. لو مفيش إنترنت أو الصورة مظهرتش، المستخدم هيعرف إيه اللي كان موجود. متكسلش تكتب وصف كويس للصورة، دي بتفرق كتير.",
+          "xp_reward": 130
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_2",
+      "chapter_title": "عناصر الـ Semantic: عشان موقعك يبقى له معنى",
+      "lessons": [
+        {
+          "lesson_id": "html_les_4",
+          "title": "الـ Header والـ Footer والـ Nav: موقعك مش حتة واحدة",
+          "content": "زمان كنا بنستخدم الـ `div` لكل حاجة، بس دلوقتي الـ HTML5 جابتلنا عناصر ليها معنى (Semantic Elements). الـ `<header>` عشان تحط فيه اللوجو والعنوان، والـ `<footer>` عشان حقوق النشر ومعلومات التواصل، والـ `<nav>` عشان تحط فيه روابط التنقل. ده بيخلي الكود بتاعك منظم ومفهوم أكتر للمتصفحات ومحركات البحث.",
+          "code_snippet": "<header>\n  <h1>لوجو موقعي</h1>\n  <nav>\n    <a href=\"#\">الرئيسية</a>\n    <a href=\"#\">عنا</a>\n    <a href=\"#\">تواصل معنا</a>\n  </nav>\n</header>\n\n<footer>\n  <p>&copy; 2026 كل الحقوق محفوظة لـ Easy Code</p>\n</footer>",
+          "pro_tip": "استخدام الـ Semantic Elements مش بس عشان الكود يبقى شكله حلو، ده بيساعد محركات البحث تفهم محتوى موقعك بشكل أفضل، وده معناه إن موقعك هيظهر أكتر للناس. متفكرش إنها رفاهية، دي ضرورة.",
+          "xp_reward": 150
+        },
+        {
+          "lesson_id": "html_les_5",
+          "title": "الـ Section والـ Article والـ Aside: تنظيم المحتوى صح",
+          "content": "عشان موقعك ميبقاش عبارة عن كتلة واحدة من المعلومات، لازم تقسمه صح. الـ `<section>` عشان تجمع محتوى له علاقة ببعضه، الـ `<article>` عشان تحط فيه محتوى مستقل بذاته زي مقال أو بوست، والـ `<aside>` عشان تحط فيه محتوى جانبي زي إعلانات أو روابط ذات صلة. كل واحد ليه دوره، ومتلخبطش بينهم.",
+          "code_snippet": "<main>\n  <section>\n    <h2>أحدث المقالات</h2>\n    <article>\n      <h3>عنوان المقال الأول</h3>\n      <p>محتوى المقال الأول...</p>\n    </article>\n    <article>\n      <h3>عنوان المقال الثاني</h3>\n      <p>محتوى المقال الثاني...</p>\n    </article>\n  </section>\n\n  <aside>\n    <h3>إعلانات</h3>\n    <p>اشترك في كورس الـ CSS بتاعنا!</p>\n  </aside>\n</main>",
+          "pro_tip": "الفرق بين الـ `section` والـ `article` ممكن يكون محير شوية في الأول. افتكر إن الـ `article` ممكن يتقري لوحده وميبقاش محتاج سياق من باقي الصفحة، لكن الـ `section` جزء من سياق أكبر. متقلقش، مع الممارسة هتفهم الفرق كويس.",
+          "xp_reward": 170
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_3",
+      "chapter_title": "الـ Forms: عشان تتفاعل مع المستخدم",
+      "lessons": [
+        {
+          "lesson_id": "html_les_6",
+          "title": "بناء أول Form ليك: الـ Input والـ Label",
+          "content": "عشان موقعك ميبقاش مجرد عرض معلومات، لازم تتفاعل مع المستخدم. الـ Forms هي الحل! هتبدأ بالـ `<form>` Tag، وجواه هتحط الـ `<input>` عشان المستخدم يدخل بيانات، والـ `<label>` عشان توضح للمستخدم إيه المطلوب منه يدخله. متنساش الـ `for` attribute في الـ `label` والـ `id` في الـ `input` عشان تربطهم ببعض.",
+          "code_snippet": "<form>\n  <label for=\"username\">اسم المستخدم:</label>\n  <input type=\"text\" id=\"username\" name=\"username\">\n  <br>\n  <label for=\"password\">كلمة المرور:</label>\n  <input type=\"password\" id=\"password\" name=\"password\">\n  <br>\n  <input type=\"submit\" value=\"تسجيل الدخول\">\n</form>",
+          "pro_tip": "الـ `label` مش مجرد كلام جنب الـ `input`، ده بيحسن تجربة المستخدم بشكل كبير، خصوصاً للي بيستخدموا قارئات الشاشة. لما بتدوس على الـ `label`، الـ `input` المقابل ليه بيتعمله Focus. دي تفاصيل صغيرة بتفرق في موقع السينيرز.",
+          "xp_reward": 180
+        },
+        {
+          "lesson_id": "html_les_7",
+          "title": "أنواع الـ Input المختلفة: مش كله Text!",
+          "content": "الـ `<input>` مش بس للـ Text والـ Password، فيه أنواع كتير جداً وكل نوع ليه استخدامه. عندك الـ `email`، الـ `number`، الـ `date`، الـ `checkbox`، الـ `radio`، وغيرهم كتير. كل نوع بيساعد المتصفح إنه يفهم نوع البيانات اللي المستخدم هيدخلها، وده بيحسن تجربة المستخدم وبيقلل الأخطاء.",
+          "code_snippet": "<form>\n  <label for=\"email\">البريد الإلكتروني:</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n  <br>\n  <label for=\"age\">العمر:</label>\n  <input type=\"number\" id=\"age\" name=\"age\" min=\"18\" max=\"99\">\n  <br>\n  <label>هل توافق على الشروط؟</label>\n  <input type=\"checkbox\" id=\"terms\" name=\"terms\">\n  <br>\n  <label>الجنس:</label>\n  <input type=\"radio\" id=\"male\" name=\"gender\" value=\"male\">\n  <label for=\"male\">ذكر</label>\n  <input type=\"radio\" id=\"female\" name=\"gender\" value=\"female\">\n  <label for=\"female\">أنثى</label>\n  <br>\n  <input type=\"submit\" value=\"إرسال\">\n</form>",
+          "pro_tip": "استخدم الـ `type` المناسب لكل `input`، ده مش بس بيخلي شكل الـ Form أحسن، ده كمان بيخلي المتصفح يعمل Validation مبدئي للبيانات. يعني لو المستخدم دخل نص في حقل `email`، المتصفح هيقوله إن فيه غلط. دي بتوفر عليك شغل كتير في الـ Backend.",
+          "xp_reward": 200
+        },
+        {
+          "lesson_id": "html_les_8",
+          "title": "الـ Textarea والـ Select: لما الـ Input ميكفيش",
+          "content": "أحياناً الـ `<input>` العادي ميكفيش، زي لما تكون عايز المستخدم يكتب رسالة طويلة أو يختار من قائمة كبيرة. هنا بيجي دور الـ `<textarea>` عشان تكتب نصوص متعددة الأسطر، والـ `<select>` عشان تعمل قائمة منسدلة يختار منها المستخدم. دول أدوات قوية هتخلي الـ Forms بتاعتك أكتر مرونة.",
+          "code_snippet": "<form>\n  <label for=\"message\">رسالتك:</label>\n  <textarea id=\"message\" name=\"message\" rows=\"5\" cols=\"30\"></textarea>\n  <br>\n  <label for=\"country\">الدولة:</label>\n  <select id=\"country\" name=\"country\">\n    <option value=\"eg\">مصر</option>\n    <option value=\"sa\">السعودية</option>\n    <option value=\"ae\">الإمارات</option>\n  </select>\n  <br>\n  <input type=\"submit\" value=\"إرسال\">\n</form>",
+          "pro_tip": "الـ `<option>` اللي بتتحط جوه الـ `<select>` لازم يكون ليها `value`، وده اللي بيتبعت للسيرفر مش النص اللي بيظهر للمستخدم. خلي بالك من النقطة دي عشان متقعش في فخ إنك تبعت النص الظاهر بدل القيمة الحقيقية.",
+          "xp_reward": 250
+        }
+      ]
+    }
+  ]
+}

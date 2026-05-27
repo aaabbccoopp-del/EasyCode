@@ -1,0 +1,100 @@
+{
+  "track_id": "react_bootcamp",
+  "track_name": "معسكر React: عصر المكونات الذكية",
+  "total_xp": 4000,
+  "description": "هنا هتبطّل تلف ورا الـ DOM. هنتعلم إزاي نفكر بطريقة الـ Components ونبني واجهات سريعة، تفاعلية، ومنظمة كأنها مكعبات ليجو.",
+  "chapters": [
+    {
+      "chapter_id": "chapter_1",
+      "chapter_name": "الفصل الأول: وداعاً Vanilla JS",
+      "description": "انسى عذاب الـ DOM manipulation! هنا هنكتشف عالم الـ Components السحري، والـ JSX اللي هيخلي كودك أحلى من الجاتوه، وهنعرف إزاي نقسم موقعنا لقطع ليجو سهلة التركيب.",
+      "lessons": [
+        {
+          "lesson_id": "lesson_1_1",
+          "title": "مقدمة: صدمة الواقع... ليه React؟",
+          "content": "فاكر لما كنت بتصحى الصبح عشان تعمل `document.getElementById` ألف مرة؟ وتغير الـ `innerHTML` وتضيف `eventListeners` لكل زرار؟ وتلاقي الدنيا دخلت في بعضها لما الموقع كبر شوية؟ أهلاً بيك في عالم الـ Vanilla JS، عالم مليان عذاب DOM manipulation! \n\nبس خلاص، زمن العذاب ده انتهى! React جاي ينقذك من الكابوس ده. تخيل إنك بتبني موقعك بمكعبات ليجو، كل مكعب بيعمل حاجة معينة ومستقل بذاته. ده بالظبط اللي بتعمله الـ Components في React. هتنسى خالص فكرة إنك بتعدل الـ DOM بنفسك، React هيعمل كل ده بدالك وبذكاء غير عادي. جاهز للثورة؟",
+          "xp_reward": 300,
+          "pro_tip": "نصيحة من أخوك الكبير: أول ما تبدأ تفكر في React، انسى طريقة تفكير الـ Vanilla JS. هنا بنفكر في \"إيه اللي المفروض يظهر على الشاشة\" مش \"إزاي أغير اللي ظاهر على الشاشة\". ده الفرق بين السما والأرض يا معلم!",
+          "code_snippet": ""
+        },
+        {
+          "lesson_id": "lesson_1_2",
+          "title": "الـ Components والـ JSX: سحر جديد في عالم الويب",
+          "content": "طيب يا هندسة، إيه هي الـ Components دي؟ ببساطة، هي وحدات بناء مستقلة وقابلة لإعادة الاستخدام. يعني بدل ما تكتب كود صفحة كاملة في ملف واحد، هتقسمها لأجزاء صغيرة، كل جزء مسؤول عن حتة معينة في الصفحة. زرار، ناف بار، كارد منتج... كل دول ممكن يكونوا Component لوحدهم.\n\nأما الـ JSX، ده بقى اللي هيخليك تحب الكود. تخيل إنك بتكتب HTML جوه ملف JavaScript! أيوه زي ما سمعت كده. الـ JSX بيسمحلك تكتب Markup شبه الـ HTML بالظبط جوه ملفات الـ JavaScript بتاعتك. ده بيخلي الكود بتاعك مقروء أكتر، ومنظم أكتر، وبيخليك تشوف شكل الـ UI بتاعك وانت بتكتب الكود. بس خلي بالك، ده مش HTML حقيقي، ده سكر على الـ JavaScript، وReact بيحوله لـ JavaScript عادي عشان المتصفح يفهمه.",
+          "xp_reward": 350,
+          "pro_tip": "الـ JSX مش مجرد شكل حلو، ده بيخليك تربط الـ UI بالـ Logic بتاعه في مكان واحد. يعني الـ Component بتاعك بيبقى عارف هو شكله إيه وبيعمل إيه. دي هندسة بيور يا صاحبي!",
+          "code_snippet": "import React from \"react\";\n\nfunction WelcomeMessage() {\n  const userName = \"Easy Coder\";\n  return (\n    <div className=\"welcome-card\">\n      <h1>أهلاً بيك يا {userName} في عالم React!</h1>\n      <p>هنا الكود بيتكلم عن نفسه.</p>\n    </div>\n  );\n}\n\nexport default WelcomeMessage;"
+        },
+        {
+          "lesson_id": "lesson_1_3",
+          "title": "الـ Props: إزاي الـ Components بتتكلم مع بعضها؟",
+          "content": "دلوقتي عرفنا إيه هي الـ Components وإزاي نكتبها بالـ JSX. بس إزاي الـ Components دي هتتواصل مع بعضها؟ يعني لو عندي Component بيعرض اسم مستخدم، وعايز أغير الاسم ده من Component تاني، أعمل إيه؟ هنا يجي دور الـ Props يا بطل!\n\nالـ Props (اختصار لـ Properties) هي طريقة إنك تبعت بيانات من Component أب (Parent) لـ Component ابن (Child). تخيل إنك بتدي أوامر أو معلومات لمكعب الليجو بتاعك عشان يتصرف بناءً عليها. الـ Props دي بتكون Read-Only، يعني الـ Component الابن ما يقدرش يغيرها، بس يقدر يستخدمها عشان يعرض معلومات أو يتصرف بطريقة معينة. دي طريقة منظمة جداً للتواصل وبتمنع الفوضى في الكود.",
+          "xp_reward": 400,
+          "pro_tip": "الـ Props بتخلي الـ Components بتاعتك قابلة لإعادة الاستخدام بشكل خرافي. بدل ما تكتب نفس الكود كذا مرة، بتعمل Component واحد وتغير الـ Props بتاعته عشان يعرض حاجات مختلفة. ده توفير وقت ومجهود يا معلم!",
+          "code_snippet": "import React from \"react\";\n\nfunction UserCard(props) {\n  return (\n    <div className=\"user-card\">\n      <h2>الاسم: {props.name}</h2>\n      <p>العمر: {props.age}</p>\n      <p>المدينة: {props.city}</p>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <div>\n      <UserCard name=\"أحمد\" age={30} city=\"القاهرة\" />\n      <UserCard name=\"منى\" age={25} city=\"الإسكندرية\" />\n    </div>\n  );\n}\n\nexport default App;"
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_2",
+      "chapter_name": "الفصل الثاني: الـ Hooks الأساسية",
+      "description": "هنا هندخل في قلب React النابض! الـ Hooks هي اللي هتخلي الـ Components بتاعتك ذكية وتفاعلية. هنشوف إزاي الـ useState بيتحكم في حياة الـ Component، وإزاي الـ useEffect بيمنعك من فخ التكرار اللانهائي.",
+      "lessons": [
+        {
+          "lesson_id": "lesson_2_1",
+          "title": "الـ useState: نبض الـ Component الحي",
+          "content": "فاكر لما كنت بتعمل متغيرات عادية في الـ Vanilla JS وتغير قيمتها، بس الـ UI ما بيتغيرش معاها؟ كنت لازم ترجع تعمل DOM manipulation تاني عشان تشوف التغيير. ده كان عذاب! مع React والـ useState، الموضوع اختلف تماماً.\n\nالـ useState هو Hook بيخلي الـ Component بتاعك عنده \"حالة\" (State) يقدر يحتفظ بيها ويغيرها. وأول ما الـ State دي تتغير، React بيعرف لوحده إن الـ Component ده محتاج يتعمله \"إعادة ريندر\" (Re-render) عشان يعرض أحدث البيانات. يعني أنت بتغير الـ State، وReact بيتصرف! ده بيوفر عليك مجهود خرافي وبيخلي الـ UI بتاعك دايماً متزامن مع البيانات. كأنك بتدي الـ Component روح يا صاحبي!",
+          "xp_reward": 450,
+          "pro_tip": "الـ useState بيرجعلك حاجتين: قيمة الـ State الحالية، ودالة (Function) عشان تغير الـ State دي. دايماً استخدم الدالة دي عشان تغير الـ State، أوعى تغيرها مباشرة، وإلا React مش هيعرف إن فيه تغيير حصل ومش هيعمل Re-render!",
+          "code_snippet": "import React, { useState } from \"react\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n\n  const increment = () => {\n    setCount(count + 1);\n  };\n\n  const decrement = () => {\n    setCount(count - 1);\n  };\n\n  return (\n    <div>\n      <p>العداد: {count}</p>\n      <button onClick={increment}>زود</button>\n      <button onClick={decrement}>نقص</button>\n    </div>\n  );\n}\n\nexport default Counter;"
+        },
+        {
+          "lesson_id": "lesson_2_2",
+          "title": "الـ useEffect: لما الـ Component يعمل حاجة بعد ما يظهر",
+          "content": "طيب يا هندسة، ساعات بنحتاج الـ Component يعمل حاجة معينة بعد ما يظهر على الشاشة، أو لما حاجة معينة تتغير فيه. زي مثلاً إنه يجيب بيانات من سيرفر، أو يضيف event listener، أو حتى يغير عنوان الصفحة. في الـ Vanilla JS، كنت بتعمل ده في أماكن كتير وممكن تتلخبط. لكن مع الـ useEffect، الموضوع بقى منظم وواضح.\n\nالـ useEffect هو Hook بيسمحلك تنفذ \"تأثيرات جانبية\" (Side Effects) في الـ Functional Components. يعني إيه تأثيرات جانبية؟ يعني أي حاجة بتحصل بره نطاق الـ Component نفسه، زي التعامل مع الـ API، أو الـ DOM مباشرة (لو اضطريت)، أو الـ Timers. الـ useEffect بيشتغل بعد كل Re-render للـ Component، بس ممكن تتحكم فيه عشان يشتغل بس لما حاجات معينة تتغير، أو يشتغل مرة واحدة بس لما الـ Component يظهر لأول مرة. ده بيمنع فخ التكرار اللانهائي وبيخلي الـ Component بتاعك ذكي في التعامل مع الأحداث الخارجية.",
+          "xp_reward": 500,
+          "pro_tip": "الـ useEffect بياخد دالتين: الأولى هي الـ Effect اللي عايز تنفذه، والتانية هي مصفوفة الـ Dependencies. لو المصفوفة دي فاضية، الـ Effect هيشتغل مرة واحدة بس لما الـ Component يظهر. لو فيها متغيرات، هيشتغل كل ما المتغيرات دي تتغير. ولو ما حطيتش مصفوفة خالص، هيشتغل بعد كل Re-render. اختار صح عشان ما تدخلش في حلقة مفرغة!",
+          "code_snippet": "import React, { useState, useEffect } from \"react\";\n\nfunction DataFetcher() {\n  const [data, setData] = useState(null);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    // ده هيشتغل مرة واحدة بس لما الـ Component يظهر\n    console.log(\"Component ظهر لأول مرة!\");\n    fetch(\"https://jsonplaceholder.typicode.com/todos/1\")\n      .then(response => response.json())\n      .then(json => {\n        setData(json);\n        setLoading(false);\n      });\n  }, []); // مصفوفة فاضية يعني هيشتغل مرة واحدة بس\n\n  if (loading) {\n    return <p>جاري تحميل البيانات يا بطل...</p>;\n  }\n\n  return (\n    <div>\n      <h3>البيانات اللي جبناها:</h3>\n      <p>العنوان: {data.title}</p>\n      <p>مكتمل: {data.completed ? \"أيوة\" : \"لأ\"}</p>\n    </div>\n  );\n}\n\nexport default DataFetcher;"
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_3",
+      "chapter_name": "الفصل الثالث: التعامل مع الداتا والـ Forms",
+      "description": "هنا هنتعلم إزاي نتعامل مع الـ Forms في React بذكاء، وإزاي نجيب البيانات من السيرفر ونعرضها بشكل احترافي من غير ما ندخل في متاهات الـ Lifecycle القديمة.",
+      "lessons": [
+        {
+          "lesson_id": "lesson_3_1",
+          "title": "الـ Controlled Components: إزاي الـ Forms بتبقى تحت سيطرتك",
+          "content": "فاكر لما كنت بتعمل `input` في الـ Vanilla JS وتضطر تجيب قيمته كل شوية من الـ DOM؟ وتعمل `event.preventDefault()` عشان الفورم ما تعملش ريفريش؟ كان فيلم! في React، عندنا مفهوم اسمه الـ Controlled Components، وده بيخليك تتحكم في قيمة الـ `input` عن طريق الـ State بتاعت الـ Component.\n\nيعني إيه Controlled Component؟ يعني الـ `input` بتاعك قيمته بتيجي من الـ State، وأي تغيير بيحصل في الـ `input` بيروح يغير الـ State. كده الـ State بتاعتك هي المصدر الوحيد للحقيقة (Single Source of Truth) لقيمة الـ `input`. ده بيخلي التعامل مع الـ Forms أسهل بكتير، وبيخليك تقدر تعمل Validation بسهولة، وتتحكم في سلوك الـ Form بشكل كامل. كأنك ماسك ريموت كنترول في إيدك لكل `input`!",
+          "xp_reward": 550,
+          "pro_tip": "دايماً خلي الـ `value` بتاعت الـ `input` مربوطة بالـ State، والـ `onChange` بتاعت الـ `input` بتحدث الـ State. دي القاعدة الذهبية للـ Controlled Components. هتريحك كتير قدام يا معلم!",
+          "code_snippet": "import React, { useState } from \"react\";\n\nfunction LoginForm() {\n  const [username, setUsername] = useState(\"\");\n  const [password, setPassword] = useState(\"\");\n\n  const handleSubmit = (event) => {\n    event.preventDefault();\n    console.log(\"Username:\", username, \"Password:\", password);\n    alert(`أهلاً بيك يا ${username}!`);\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <div>\n        <label>اسم المستخدم:\n          <input\n            type=\"text\"\n            value={username}\n            onChange={(e) => setUsername(e.target.value)}\n          />\n        </label>\n      </div>\n      <div>\n        <label>كلمة المرور:\n          <input\n            type=\"password\"\n            value={password}\n            onChange={(e) => setPassword(e.target.value)}\n          />\n        </label>\n      </div>\n      <button type=\"submit\">تسجيل الدخول</button>\n    </form>\n  );\n}\n\nexport default LoginForm;"
+        },
+        {
+          "lesson_id": "lesson_3_2",
+          "title": "Fetching Data: رحلة البيانات من السيرفر للـ Component",
+          "content": "طيب يا هندسة، أي تطبيق ويب محترم لازم يجيب بيانات من سيرفر. فاكر لما كنت بتعمل `XMLHttpRequest` أو `fetch` في الـ Vanilla JS وتضطر تتعامل مع الـ Promises والـ Callbacks بنفسك؟ كان ممكن الدنيا تدخل في بعضها بسرعة. في React، بنستخدم الـ `useEffect` عشان نجيب البيانات دي بشكل منظم.\n\nالـ `useEffect` هو المكان المثالي لعمليات الـ Data Fetching. بنحط الـ `fetch` request جوه الـ `useEffect`، وبنحدد الـ Dependencies بتاعته عشان نضمن إنه يشتغل في الوقت الصح. يعني لو عايز تجيب بيانات أول ما الـ Component يظهر، هتخلي الـ Dependencies array فاضية. ولو عايز تجيب بيانات لما حاجة معينة تتغير (زي مثلاً ID بتاع منتج)، هتحط الـ ID ده في الـ Dependencies array. كده الـ Component بتاعك بيعرف يجيب البيانات اللي محتاجها في الوقت المناسب، وبيعمل Re-render لما البيانات تيجي عشان يعرضها. ده بيخلي الـ UI بتاعك دايماً محدث بأحدث البيانات من السيرفر. كأن الـ Component بتاعك عنده خط مباشر مع السيرفر!",
+          "xp_reward": 600,
+          "pro_tip": "دايماً استخدم الـ `useEffect` لعمليات الـ Data Fetching. وماتنساش تعمل Cleanup Function لو بتعمل حاجات زي الـ Subscriptions أو الـ Timers عشان تتجنب الـ Memory Leaks. دي نصيحة غالية يا بطل!",
+          "code_snippet": "import React, { useState, useEffect } from \"react\";\n\nfunction PostList() {\n  const [posts, setPosts] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState(null);\n\n  useEffect(() => {\n    fetch(\"https://jsonplaceholder.typicode.com/posts\")\n      .then(response => {\n        if (!response.ok) {\n          throw new Error(`HTTP error! status: ${response.status}`);\n        }\n        return response.json();\n      })\n      .then(data => {\n        setPosts(data);\n        setLoading(false);\n      })\n      .catch(error => {\n        setError(error);\n        setLoading(false);\n      });\n  }, []);\n\n  if (loading) return <p>جاري تحميل المنشورات...</p>;\n  if (error) return <p>حصل خطأ: {error.message}</p>;\n\n  return (\n    <div>\n      <h1>قائمة المنشورات</h1>\n      <ul>\n        {posts.map(post => (\n          <li key={post.id}>\n            <h2>{post.title}</h2>\n            <p>{post.body}</p>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nexport default PostList;"
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_4",
+      "chapter_name": "الفصل الرابع: إدارة الحالة المتقدمة",
+      "description": "هنا هندخل في أعماق إدارة الحالة في React. هنكتشف إزاي الـ Context API بيحل مشكلة الـ Props Drilling وبيخليك تدير الحالة على مستوى التطبيق كله بذكاء.",
+      "lessons": [
+        {
+          "lesson_id": "lesson_4_1",
+          "title": "Context API: الهروب الكبير من جحيم الـ Props Drilling",
+          "content": "فاكر لما كنت بتعدي الـ Props من Component لـ Component، ومن أب لابن، ومن ابن لحفيده، وهكذا؟ وكنت بتلاقي نفسك بتعدي نفس الـ Prop في عشرين Component في النص وهما أصلاً مش بيستخدموها؟ ده اسمه الـ Props Drilling، وده جحيم يا صاحبي! بيخلي الكود صعب القراءة والصيانة.\n\nهنا يجي دور الـ Context API عشان ينقذك من الجحيم ده. الـ Context API بيسمحلك تعمل بيانات (State) متاحة لأي Component في شجرة الـ Components بتاعتك من غير ما تضطر تعديها كـ Props. كأنك بتعمل خزان مياه مركزي، وأي Component عايز يشرب منه بيشرب على طول من غير ما تحتاج توصل له الماية بخرطوم طويل. ده بيخلي الكود بتاعك أنضف بكتير، وبيسهل إدارة الحالة على مستوى التطبيق كله. دي ثورة في إدارة الحالة يا بطل!",
+          "xp_reward": 700,
+          "pro_tip": "الـ Context API ممتاز للبيانات اللي بتستخدمها في أماكن كتير في التطبيق، زي الـ Theme بتاع التطبيق، أو معلومات المستخدم اللي عامل Login. بس خلي بالك، لو الـ Context بيتغير كتير، ممكن يعمل Re-renders كتير. استخدمه بحكمة يا هندسة!",
+          "code_snippet": "import React, { createContext, useContext, useState } from \"react\";\n\n// 1. إنشاء الـ Context\nconst ThemeContext = createContext(null);\n\n// 2. الـ Provider اللي هيوفر الـ Value للـ Context\nfunction ThemeProvider({ children }) {\n  const [theme, setTheme] = useState(\"light\");\n\n  const toggleTheme = () => {\n    setTheme((prevTheme) => (prevTheme === \"light\" ? \"dark\" : \"light\"));\n  };\n\n  return (\n    <ThemeContext.Provider value={{ theme, toggleTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  );\n}\n\n// 3. الـ Component اللي هيستخدم الـ Context\nfunction ThemeSwitcher() {\n  const { theme, toggleTheme } = useContext(ThemeContext);\n\n  return (\n    <button onClick={toggleTheme} style={{\n      background: theme === \"light\" ? \"#fff\" : \"#333\",\n      color: theme === \"light\" ? \"#333\" : \"#fff\",\n      border: \"1px solid #ccc\",\n      padding: \"10px\",\n      cursor: \"pointer\"\n    }}>\n      الوضع الحالي: {theme === \"light\" ? \"فاتح\" : \"داكن\"}\n    </button>\n  );\n}\n\nfunction App() {\n  return (\n    <ThemeProvider>\n      <div style={{ padding: \"20px\" }}>\n        <h1>تطبيق تغيير الثيم</h1>\n        <ThemeSwitcher />\n        <p>هنا أي Component جوه الـ ThemeProvider يقدر يوصل للـ Theme.</p>\n      </div>\n    </ThemeProvider>\n  );\n}\n\nexport default App;"
+        }
+      ]
+    }
+  ]
+}

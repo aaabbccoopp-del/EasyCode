@@ -1,0 +1,1402 @@
+[
+  {
+    "id": 1,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 5;\nlet y = x++;\nconsole.log(x, y);\n```",
+    "code": "let x = 5;\nlet y = x++;\nconsole.log(x, y);",
+    "options": [
+      "5 5",
+      "6 5",
+      "5 6",
+      "6 6"
+    ],
+    "answer": "6 5",
+    "xp": 50
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "question": "إذا كان لديك مصفوفة `arr = [1, 2, 3]`، ما هو الكود الذي سيضيف الرقم 4 إلى نهاية المصفوفة ويغيرها؟",
+    "code": "",
+    "options": [
+      "arr.push(4);",
+      "arr.add(4);",
+      "arr.concat(4);",
+      "arr = arr + 4;"
+    ],
+    "answer": "arr.push(4);",
+    "xp": 50
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "question": "ما هو نوع البيانات الناتج عن العملية التالية في JavaScript؟\n\n```javascript\nconsole.log(typeof (10 + \"5\"));\n```",
+    "code": "console.log(typeof (10 + \"5\"));",
+    "options": [
+      "number",
+      "string",
+      "boolean",
+      "undefined"
+    ],
+    "answer": "string",
+    "xp": 50
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "question": "أي من الحلقات التكرارية التالية ستطبع الأرقام من 0 إلى 4؟",
+    "code": "",
+    "options": [
+      "for (let i = 0; i < 5; i++) { console.log(i); }",
+      "for (let i = 1; i <= 5; i++) { console.log(i); }",
+      "for (let i = 0; i <= 5; i++) { console.log(i); }",
+      "for (let i = 0; i < 4; i++) { console.log(i); }"
+    ],
+    "answer": "for (let i = 0; i < 5; i++) { console.log(i); }",
+    "xp": 50
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = \"hello\";\nlet b = \"world\";\nlet c = a + \" \" + b;\nconsole.log(c);\n```",
+    "code": "let a = \"hello\";\nlet b = \"world\";\nlet c = a + \" \" + b;\nconsole.log(c);",
+    "options": [
+      "helloworld",
+      "hello world",
+      "hello+world",
+      "undefined"
+    ],
+    "answer": "hello world",
+    "xp": 50
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "question": "ما هي الكلمة المفتاحية المستخدمة لإعلان عن متغير يمكن إعادة تعيين قيمته في JavaScript؟",
+    "code": "",
+    "options": [
+      "const",
+      "let",
+      "var",
+      "static"
+    ],
+    "answer": "let",
+    "xp": 50
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "question": "إذا كانت لديك دالة `greet(name)`، كيف يمكنك استدعائها لتمرير القيمة \"Ali\"؟",
+    "code": "",
+    "options": [
+      "greet \"Ali\";",
+      "call greet(\"Ali\");",
+      "greet(\"Ali\");",
+      "greet = \"Ali\";"
+    ],
+    "answer": "greet(\"Ali\");",
+    "xp": 50
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet num = 10;\nif (num > 5) {\n  console.log(\"Greater\");\n} else {\n  console.log(\"Smaller\");\n}\n```",
+    "code": "let num = 10;\nif (num > 5) {\n  console.log(\"Greater\");\n} else {\n  console.log(\"Smaller\");\n}",
+    "options": [
+      "Greater",
+      "Smaller",
+      "Error",
+      "undefined"
+    ],
+    "answer": "Greater",
+    "xp": 50
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "question": "ما هي الطريقة الصحيحة لتعريف مصفوفة فارغة في JavaScript؟",
+    "code": "",
+    "options": [
+      "let arr = {};",
+      "let arr = ();",
+      "let arr = [];",
+      "let arr = new Array();"
+    ],
+    "answer": "let arr = [];",
+    "xp": 50
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfor (let i = 0; i < 3; i++) {\n  console.log(i);\n}\n```",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "options": [
+      "0 1 2",
+      "1 2 3",
+      "0 1 2 3",
+      "Error"
+    ],
+    "answer": "0 1 2",
+    "xp": 50
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet result = 5 == \"5\";\nconsole.log(result);\n```",
+    "code": "let result = 5 == \"5\";\nconsole.log(result);",
+    "options": [
+      "true",
+      "false",
+      "Error",
+      "undefined"
+    ],
+    "answer": "true",
+    "xp": 50
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "question": "أي من الكلمات المفتاحية التالية تستخدم لتعريف دالة في JavaScript؟",
+    "code": "",
+    "options": [
+      "func",
+      "function",
+      "def",
+      "method"
+    ],
+    "answer": "function",
+    "xp": 50
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [10, 20, 30];\nconsole.log(arr[1]);\n```",
+    "code": "let arr = [10, 20, 30];\nconsole.log(arr[1]);",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "undefined"
+    ],
+    "answer": "20",
+    "xp": 50
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "question": "ما هي الطريقة الصحيحة لتعريف متغير ثابت (لا يمكن إعادة تعيين قيمته) في JavaScript؟",
+    "code": "",
+    "options": [
+      "let x = 10;",
+      "var x = 10;",
+      "const x = 10;",
+      "static x = 10;"
+    ],
+    "answer": "const x = 10;",
+    "xp": 50
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet count = 0;\nwhile (count < 2) {\n  console.log(count);\n  count++;\n}\n```",
+    "code": "let count = 0;\nwhile (count < 2) {\n  console.log(count);\n  count++;\n}",
+    "options": [
+      "0 1",
+      "1 2",
+      "0 1 2",
+      "Error"
+    ],
+    "answer": "0 1",
+    "xp": 50
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));\n```",
+    "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+    "options": [
+      "5",
+      "23",
+      "Error",
+      "undefined"
+    ],
+    "answer": "5",
+    "xp": 50
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "question": "إذا كانت لديك مصفوفة `numbers = [5, 10, 15]`، كيف يمكنك الوصول إلى العنصر الأخير؟",
+    "code": "",
+    "options": [
+      "numbers[2]",
+      "numbers[numbers.length]",
+      "numbers[numbers.length - 1]",
+      "numbers.last()"
+    ],
+    "answer": "numbers[numbers.length - 1]",
+    "xp": 50
+  },
+  {
+    "id": 18,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 10;\nlet y = x--;\nconsole.log(x, y);\n```",
+    "code": "let x = 10;\nlet y = x--;\nconsole.log(x, y);",
+    "options": [
+      "9 10",
+      "10 9",
+      "9 9",
+      "10 10"
+    ],
+    "answer": "9 10",
+    "xp": 50
+  },
+  {
+    "id": 19,
+    "level": 1,
+    "question": "أي من العبارات التالية صحيحة حول `var` في JavaScript؟",
+    "code": "",
+    "options": [
+      "لها نطاق كتلي (block scope)",
+      "يمكن إعادة تعريفها وإعادة تعيين قيمتها",
+      "لا يمكن إعادة تعيين قيمتها",
+      "تستخدم لتعريف الثوابت"
+    ],
+    "answer": "يمكن إعادة تعريفها وإعادة تعيين قيمتها",
+    "xp": 50
+  },
+  {
+    "id": 20,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\narr.pop();\nconsole.log(arr);\n```",
+    "code": "let arr = [1, 2, 3];\narr.pop();\nconsole.log(arr);",
+    "options": [
+      "[1, 2, 3]",
+      "[1, 2]",
+      "[3]",
+      "[]"
+    ],
+    "answer": "[1, 2]",
+    "xp": 50
+  },
+  {
+    "id": 21,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(5 + \"5\");\n```",
+    "code": "console.log(5 + \"5\");",
+    "options": [
+      "10",
+      "55",
+      "Error",
+      "undefined"
+    ],
+    "answer": "55",
+    "xp": 50
+  },
+  {
+    "id": 22,
+    "level": 1,
+    "question": "كيف يمكنك التحقق مما إذا كانت قيمة متغير `x` أكبر من 10 وأقل من 20 في نفس الوقت؟",
+    "code": "",
+    "options": [
+      "if (x > 10 || x < 20)",
+      "if (x > 10 && x < 20)",
+      "if (x > 10 then x < 20)",
+      "if (x between 10 and 20)"
+    ],
+    "answer": "if (x > 10 && x < 20)",
+    "xp": 50
+  },
+  {
+    "id": 23,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet greeting = \"Hello\";\nfunction sayHi() {\n  greeting = \"Hi\";\n}\nsayHi();\nconsole.log(greeting);\n```",
+    "code": "let greeting = \"Hello\";\nfunction sayHi() {\n  greeting = \"Hi\";\n}\nsayHi();\nconsole.log(greeting);",
+    "options": [
+      "Hello",
+      "Hi",
+      "undefined",
+      "Error"
+    ],
+    "answer": "Hi",
+    "xp": 50
+  },
+  {
+    "id": 24,
+    "level": 1,
+    "question": "ما هي الخاصية المستخدمة للحصول على عدد العناصر في مصفوفة؟",
+    "code": "",
+    "options": [
+      "size",
+      "count",
+      "length",
+      "numElements"
+    ],
+    "answer": "length",
+    "xp": 50
+  },
+  {
+    "id": 25,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet i = 0;\ndo {\n  console.log(i);\n  i++;\n} while (i < 1);\n```",
+    "code": "let i = 0;\ndo {\n  console.log(i);\n  i++;\n} while (i < 1);",
+    "options": [
+      "0",
+      "1",
+      "0 1",
+      "Error"
+    ],
+    "answer": "0",
+    "xp": 50
+  },
+  {
+    "id": 26,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(10 / 2);\n```",
+    "code": "console.log(10 / 2);",
+    "options": [
+      "5",
+      "5.0",
+      "Error",
+      "undefined"
+    ],
+    "answer": "5",
+    "xp": 50
+  },
+  {
+    "id": 27,
+    "level": 1,
+    "question": "أي من العبارات التالية ستؤدي إلى خطأ في JavaScript؟",
+    "code": "",
+    "options": [
+      "const x = 10; x = 20;",
+      "let x = 10; x = 20;",
+      "var x = 10; var x = 20;",
+      "function test() {}"
+    ],
+    "answer": "const x = 10; x = 20;",
+    "xp": 50
+  },
+  {
+    "id": 28,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\narr.unshift(0);\nconsole.log(arr);\n```",
+    "code": "let arr = [1, 2, 3];\narr.unshift(0);\nconsole.log(arr);",
+    "options": [
+      "[1, 2, 3, 0]",
+      "[0, 1, 2, 3]",
+      "[2, 3]",
+      "[1, 2]"
+    ],
+    "answer": "[0, 1, 2, 3]",
+    "xp": 50
+  },
+  {
+    "id": 29,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction multiply(a, b) {\n  return a * b;\n}\nlet result = multiply(4, 5);\nconsole.log(result);\n```",
+    "code": "function multiply(a, b) {\n  return a * b;\n}\nlet result = multiply(4, 5);\nconsole.log(result);",
+    "options": [
+      "9",
+      "20",
+      "45",
+      "Error"
+    ],
+    "answer": "20",
+    "xp": 50
+  },
+  {
+    "id": 30,
+    "level": 1,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet isLogged = true;\nif (!isLogged) {\n  console.log(\"Not logged in\");\n} else {\n  console.log(\"Logged in\");\n}\n```",
+    "code": "let isLogged = true;\nif (!isLogged) {\n  console.log(\"Not logged in\");\n} else {\n  console.log(\"Logged in\");\n}",
+    "options": [
+      "Not logged in",
+      "Logged in",
+      "Error",
+      "undefined"
+    ],
+    "answer": "Logged in",
+    "xp": 50
+  },
+  {
+    "id": 31,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet newArr = arr.map(item => item * 2);\nconsole.log(newArr);\n```",
+    "code": "let arr = [1, 2, 3];\nlet newArr = arr.map(item => item * 2);\nconsole.log(newArr);",
+    "options": [
+      "[1, 2, 3]",
+      "[2, 4, 6]",
+      "[1, 4, 9]",
+      "Error"
+    ],
+    "answer": "[2, 4, 6]",
+    "xp": 100
+  },
+  {
+    "id": 32,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction outer() {\n  let x = 10;\n  function inner() {\n    return x;\n  }\n  return inner();\n}\nconsole.log(outer());\n```",
+    "code": "function outer() {\n  let x = 10;\n  function inner() {\n    return x;\n  }\n  return inner();\n}\nconsole.log(outer());",
+    "options": [
+      "10",
+      "undefined",
+      "Error",
+      "null"
+    ],
+    "answer": "10",
+    "xp": 100
+  },
+  {
+    "id": 33,
+    "level": 2,
+    "question": "إذا كان لديك مصفوفة `data = [10, 20, 30, 40]`، كيف يمكنك استخدام حلقة `for...of` لطباعة كل عنصر؟",
+    "code": "",
+    "options": [
+      "for (let i = 0; i < data.length; i++) { console.log(data[i]); }",
+      "for (let item in data) { console.log(item); }",
+      "for (let item of data) { console.log(item); }",
+      "data.forEach(item => console.log(item));"
+    ],
+    "answer": "for (let item of data) { console.log(item); }",
+    "xp": 100
+  },
+  {
+    "id": 34,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = 1;\nfunction func() {\n  console.log(a);\n  let a = 2;\n}\nfunc();\n```",
+    "code": "let a = 1;\nfunction func() {\n  console.log(a);\n  let a = 2;\n}\nfunc();",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "ReferenceError"
+    ],
+    "answer": "ReferenceError",
+    "xp": 100
+  },
+  {
+    "id": 35,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 0;\nfor (let i = 0; i < 3; i++) {\n  x += i;\n}\nconsole.log(x);\n```",
+    "code": "let x = 0;\nfor (let i = 0; i < 3; i++) {\n  x += i;\n}\nconsole.log(x);",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "6"
+    ],
+    "answer": "3",
+    "xp": 100
+  },
+  {
+    "id": 36,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3, 4, 5];\nlet filteredArr = arr.filter(item => item % 2 === 0);\nconsole.log(filteredArr);\n```",
+    "code": "let arr = [1, 2, 3, 4, 5];\nlet filteredArr = arr.filter(item => item % 2 === 0);\nconsole.log(filteredArr);",
+    "options": [
+      "[1, 3, 5]",
+      "[2, 4]",
+      "[1, 2, 3, 4, 5]",
+      "[]"
+    ],
+    "answer": "[2, 4]",
+    "xp": 100
+  },
+  {
+    "id": 37,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\nconst counter = createCounter();\nconsole.log(counter());\nconsole.log(counter());\n```",
+    "code": "function createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\nconst counter = createCounter();\nconsole.log(counter());\nconsole.log(counter());",
+    "options": [
+      "1 1",
+      "1 2",
+      "0 1",
+      "Error"
+    ],
+    "answer": "1 2",
+    "xp": 100
+  },
+  {
+    "id": 38,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet value = 10;\nif (value > 5 && value < 10) {\n  console.log(\"Between\");\n} else if (value === 10) {\n  console.log(\"Exactly 10\");\n} else {\n  console.log(\"Other\");\n}\n```",
+    "code": "let value = 10;\nif (value > 5 && value < 10) {\n  console.log(\"Between\");\n} else if (value === 10) {\n  console.log(\"Exactly 10\");\n} else {\n  console.log(\"Other\");\n}",
+    "options": [
+      "Between",
+      "Exactly 10",
+      "Other",
+      "Error"
+    ],
+    "answer": "Exactly 10",
+    "xp": 100
+  },
+  {
+    "id": 39,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet sum = arr.reduce((acc, curr) => acc + curr, 0);\nconsole.log(sum);\n```",
+    "code": "let arr = [1, 2, 3];\nlet sum = arr.reduce((acc, curr) => acc + curr, 0);\nconsole.log(sum);",
+    "options": [
+      "123",
+      "6",
+      "Error",
+      "undefined"
+    ],
+    "answer": "6",
+    "xp": 100
+  },
+  {
+    "id": 40,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction greet(name) {\n  if (name) {\n    return \"Hello, \" + name;\n  } else {\n    return \"Hello, Guest\";\n  }\n}\nconsole.log(greet());\n```",
+    "code": "function greet(name) {\n  if (name) {\n    return \"Hello, \" + name;\n  } else {\n    return \"Hello, Guest\";\n  }\n}\nconsole.log(greet());",
+    "options": [
+      "Hello, undefined",
+      "Hello, Guest",
+      "Hello, ",
+      "Error"
+    ],
+    "answer": "Hello, Guest",
+    "xp": 100
+  },
+  {
+    "id": 41,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet numbers = [1, 2, 3];\nnumbers.splice(1, 1);\nconsole.log(numbers);\n```",
+    "code": "let numbers = [1, 2, 3];\nnumbers.splice(1, 1);\nconsole.log(numbers);",
+    "options": [
+      "[1, 3]",
+      "[1, 2]",
+      "[2, 3]",
+      "[1, 2, 3]"
+    ],
+    "answer": "[1, 3]",
+    "xp": 100
+  },
+  {
+    "id": 42,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 10;\nfunction modifyX() {\n  x = 20;\n}\nmodifyX();\nconsole.log(x);\n```",
+    "code": "let x = 10;\nfunction modifyX() {\n  x = 20;\n}\nmodifyX();\nconsole.log(x);",
+    "options": [
+      "10",
+      "20",
+      "undefined",
+      "Error"
+    ],
+    "answer": "20",
+    "xp": 100
+  },
+  {
+    "id": 43,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet hasTwo = arr.includes(2);\nconsole.log(hasTwo);\n```",
+    "code": "let arr = [1, 2, 3];\nlet hasTwo = arr.includes(2);\nconsole.log(hasTwo);",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "answer": "true",
+    "xp": 100
+  },
+  {
+    "id": 44,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = 5;\nlet b = \"5\";\nconsole.log(a === b);\n```",
+    "code": "let a = 5;\nlet b = \"5\";\nconsole.log(a === b);",
+    "options": [
+      "true",
+      "false",
+      "Error",
+      "undefined"
+    ],
+    "answer": "false",
+    "xp": 100
+  },
+  {
+    "id": 45,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfor (let i = 0; i < 5; i++) {\n  if (i === 2) {\n    continue;\n  }\n  console.log(i);\n}\n```",
+    "code": "for (let i = 0; i < 5; i++) {\n  if (i === 2) {\n    continue;\n  }\n  console.log(i);\n}",
+    "options": [
+      "0 1 2 3 4",
+      "0 1 3 4",
+      "0 1",
+      "Error"
+    ],
+    "answer": "0 1 3 4",
+    "xp": 100
+  },
+  {
+    "id": 46,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction calculate(a, b, operation) {\n  if (operation === \"add\") {\n    return a + b;\n  } else if (operation === \"subtract\") {\n    return a - b;\n  } else {\n    return \"Invalid operation\";\n  }\n}\nconsole.log(calculate(10, 5, \"subtract\"));\n```",
+    "code": "function calculate(a, b, operation) {\n  if (operation === \"add\") {\n    return a + b;\n  } else if (operation === \"subtract\") {\n    return a - b;\n  } else {\n    return \"Invalid operation\";\n  }\n}\nconsole.log(calculate(10, 5, \"subtract\"));",
+    "options": [
+      "15",
+      "5",
+      "Invalid operation",
+      "Error"
+    ],
+    "answer": "5",
+    "xp": 100
+  },
+  {
+    "id": 47,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet numbers = [1, 2, 3];\nlet doubledNumbers = [];\nnumbers.forEach(num => {\n  doubledNumbers.push(num * 2);\n});\nconsole.log(doubledNumbers);\n```",
+    "code": "let numbers = [1, 2, 3];\nlet doubledNumbers = [];\nnumbers.forEach(num => {\n  doubledNumbers.push(num * 2);\n});\nconsole.log(doubledNumbers);",
+    "options": [
+      "[1, 2, 3]",
+      "[2, 4, 6]",
+      "[1, 4, 9]",
+      "[]"
+    ],
+    "answer": "[2, 4, 6]",
+    "xp": 100
+  },
+  {
+    "id": 48,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet count = 0;\nfor (let i = 0; i < 5; i++) {\n  if (i % 2 === 0) {\n    count++;\n  }\n}\nconsole.log(count);\n```",
+    "code": "let count = 0;\nfor (let i = 0; i < 5; i++) {\n  if (i % 2 === 0) {\n    count++;\n  }\n}\nconsole.log(count);",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "3",
+    "xp": 100
+  },
+  {
+    "id": 49,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction factorial(n) {\n  if (n === 0) {\n    return 1;\n  } else {\n    return n * factorial(n - 1);\n  }\n}\nconsole.log(factorial(3));\n```",
+    "code": "function factorial(n) {\n  if (n === 0) {\n    return 1;\n  } else {\n    return n * factorial(n - 1);\n  }\n}\nconsole.log(factorial(3));",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "Error"
+    ],
+    "answer": "6",
+    "xp": 100
+  },
+  {
+    "id": 50,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet data = [1, 2, 3];\nlet reversedData = data.reverse();\nconsole.log(reversedData);\n```",
+    "code": "let data = [1, 2, 3];\nlet reversedData = data.reverse();\nconsole.log(reversedData);",
+    "options": [
+      "[1, 2, 3]",
+      "[3, 2, 1]",
+      "[2, 1, 3]",
+      "Error"
+    ],
+    "answer": "[3, 2, 1]",
+    "xp": 100
+  },
+  {
+    "id": 51,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj = { a: 1, b: 2 };\nlet { a, c = 3 } = obj;\nconsole.log(a, c);\n```",
+    "code": "let obj = { a: 1, b: 2 };\nlet { a, c = 3 } = obj;\nconsole.log(a, c);",
+    "options": [
+      "1 2",
+      "1 3",
+      "undefined 3",
+      "Error"
+    ],
+    "answer": "1 3",
+    "xp": 100
+  },
+  {
+    "id": 52,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet [first, ...rest] = arr;\nconsole.log(first, rest);\n```",
+    "code": "let arr = [1, 2, 3];\nlet [first, ...rest] = arr;\nconsole.log(first, rest);",
+    "options": [
+      "1 [2, 3]",
+      "[1] [2, 3]",
+      "1 2 3",
+      "Error"
+    ],
+    "answer": "1 [2, 3]",
+    "xp": 100
+  },
+  {
+    "id": 53,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(typeof null);\n```",
+    "code": "console.log(typeof null);",
+    "options": [
+      "null",
+      "object",
+      "undefined",
+      "string"
+    ],
+    "answer": "object",
+    "xp": 100
+  },
+  {
+    "id": 54,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 10;\nsetTimeout(() => {\n  console.log(x);\n}, 0);\nx = 20;\n```",
+    "code": "let x = 10;\nsetTimeout(() => {\n  console.log(x);\n}, 0);\nx = 20;",
+    "options": [
+      "10",
+      "20",
+      "Error",
+      "undefined"
+    ],
+    "answer": "20",
+    "xp": 100
+  },
+  {
+    "id": 55,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet newArr = [...arr, 4, 5];\nconsole.log(newArr);\n```",
+    "code": "let arr = [1, 2, 3];\nlet newArr = [...arr, 4, 5];\nconsole.log(newArr);",
+    "options": [
+      "[1, 2, 3, 4, 5]",
+      "[4, 5, 1, 2, 3]",
+      "[1, 2, 3]",
+      "Error"
+    ],
+    "answer": "[1, 2, 3, 4, 5]",
+    "xp": 100
+  },
+  {
+    "id": 56,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction sum(a, b = 1) {\n  return a + b;\n}\nconsole.log(sum(5));\n```",
+    "code": "function sum(a, b = 1) {\n  return a + b;\n}\nconsole.log(sum(5));",
+    "options": [
+      "5",
+      "6",
+      "undefined",
+      "Error"
+    ],
+    "answer": "6",
+    "xp": 100
+  },
+  {
+    "id": 57,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj1 = { a: 1 };\nlet obj2 = { b: 2 };\nlet obj3 = { ...obj1, ...obj2 };\nconsole.log(obj3);\n```",
+    "code": "let obj1 = { a: 1 };\nlet obj2 = { b: 2 };\nlet obj3 = { ...obj1, ...obj2 };\nconsole.log(obj3);",
+    "options": [
+      "{ a: 1, b: 2 }",
+      "{ b: 2, a: 1 }",
+      "{ a: 1 }",
+      "{ b: 2 }"
+    ],
+    "answer": "{ a: 1, b: 2 }",
+    "xp": 100
+  },
+  {
+    "id": 58,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(0 == false);\nconsole.log(0 === false);\n```",
+    "code": "console.log(0 == false);\nconsole.log(0 === false);",
+    "options": [
+      "true\\nfalse",
+      "false\\ntrue",
+      "true\\ntrue",
+      "false\\nfalse"
+    ],
+    "answer": "true\\nfalse",
+    "xp": 100
+  },
+  {
+    "id": 59,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nfor (var i = 0; i < arr.length; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n```",
+    "code": "let arr = [1, 2, 3];\nfor (var i = 0; i < arr.length; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "options": [
+      "0 1 2",
+      "3 3 3",
+      "undefined undefined undefined",
+      "Error"
+    ],
+    "answer": "3 3 3",
+    "xp": 100
+  },
+  {
+    "id": 60,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst obj = {\n  name: \"Alice\",\n  greet: function() {\n    return `Hello, ${this.name}`;\n  }\n};\nconsole.log(obj.greet());\n```",
+    "code": "const obj = {\n  name: \"Alice\",\n  greet: function() {\n    return `Hello, ${this.name}`;\n  }\n};\nconsole.log(obj.greet());",
+    "options": [
+      "Hello, Alice",
+      "Hello, undefined",
+      "Hello, ",
+      "Error"
+    ],
+    "answer": "Hello, Alice",
+    "xp": 100
+  },
+  {
+    "id": 61,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet result = arr.find(item => item > 2);\nconsole.log(result);\n```",
+    "code": "let arr = [1, 2, 3];\nlet result = arr.find(item => item > 2);\nconsole.log(result);",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "undefined"
+    ],
+    "answer": "3",
+    "xp": 100
+  },
+  {
+    "id": 62,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = [1, 2];\nlet b = [1, 2];\nconsole.log(a == b);\nconsole.log(a === b);\n```",
+    "code": "let a = [1, 2];\nlet b = [1, 2];\nconsole.log(a == b);\nconsole.log(a === b);",
+    "options": [
+      "true\\ntrue",
+      "false\\nfalse",
+      "true\\nfalse",
+      "false\\ntrue"
+    ],
+    "answer": "false\\nfalse",
+    "xp": 100
+  },
+  {
+    "id": 63,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction multiply(a, b) {\n  return a * b;\n}\nconst double = multiply.bind(null, 2);\nconsole.log(double(5));\n```",
+    "code": "function multiply(a, b) {\n  return a * b;\n}\nconst double = multiply.bind(null, 2);\nconsole.log(double(5));",
+    "options": [
+      "10",
+      "7",
+      "Error",
+      "undefined"
+    ],
+    "answer": "10",
+    "xp": 100
+  },
+  {
+    "id": 64,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 1;\nfunction func() {\n  console.log(x);\n  var x = 2;\n}\nfunc();\n```",
+    "code": "let x = 1;\nfunction func() {\n  console.log(x);\n  var x = 2;\n}\nfunc();",
+    "options": [
+      "1",
+      "undefined",
+      "2",
+      "ReferenceError"
+    ],
+    "answer": "undefined",
+    "xp": 100
+  },
+  {
+    "id": 65,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet str = \"hello\";\nconsole.log(str.split(\"\").reverse().join(\"\"));\n```",
+    "code": "let str = \"hello\";\nconsole.log(str.split(\"\").reverse().join(\"\"));",
+    "options": [
+      "olleh",
+      "hello",
+      "Error",
+      "undefined"
+    ],
+    "answer": "olleh",
+    "xp": 100
+  },
+  {
+    "id": 66,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet sum = 0;\nfor (let i of arr) {\n  sum += i;\n}\nconsole.log(sum);\n```",
+    "code": "let arr = [1, 2, 3];\nlet sum = 0;\nfor (let i of arr) {\n  sum += i;\n}\nconsole.log(sum);",
+    "options": [
+      "123",
+      "6",
+      "Error",
+      "undefined"
+    ],
+    "answer": "6",
+    "xp": 100
+  },
+  {
+    "id": 67,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(parseInt(\"10.5\"));\nconsole.log(parseFloat(\"10.5\"));\n```",
+    "code": "console.log(parseInt(\"10.5\"));\nconsole.log(parseFloat(\"10.5\"));",
+    "options": [
+      "10\\n10",
+      "10\\n10.5",
+      "10.5\\n10.5",
+      "Error"
+    ],
+    "answer": "10\\n10.5",
+    "xp": 100
+  },
+  {
+    "id": 68,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj = { a: 1, b: 2 };\nObject.freeze(obj);\nobj.a = 3;\nconsole.log(obj.a);\n```",
+    "code": "let obj = { a: 1, b: 2 };\nObject.freeze(obj);\nobj.a = 3;\nconsole.log(obj.a);",
+    "options": [
+      "1",
+      "3",
+      "Error",
+      "undefined"
+    ],
+    "answer": "1",
+    "xp": 100
+  },
+  {
+    "id": 69,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet result = arr.some(item => item > 2);\nconsole.log(result);\n```",
+    "code": "let arr = [1, 2, 3];\nlet result = arr.some(item => item > 2);\nconsole.log(result);",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "answer": "true",
+    "xp": 100
+  },
+  {
+    "id": 70,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = 10;\nlet b = a;\na = 20;\nconsole.log(b);\n```",
+    "code": "let a = 10;\nlet b = a;\na = 20;\nconsole.log(b);",
+    "options": [
+      "10",
+      "20",
+      "Error",
+      "undefined"
+    ],
+    "answer": "10",
+    "xp": 100
+  },
+  {
+    "id": 71,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst promise = new Promise(resolve => {\n  console.log(1);\n  resolve();\n});\npromise.then(() => console.log(3));\nconsole.log(2);\n```",
+    "code": "const promise = new Promise(resolve => {\n  console.log(1);\n  resolve();\n});\npromise.then(() => console.log(3));\nconsole.log(2);",
+    "options": [
+      "1\\n2\\n3",
+      "1\\n3\\n2",
+      "2\\n1\\n3",
+      "3\\n1\\n2"
+    ],
+    "answer": "1\\n2\\n3",
+    "xp": 200
+  },
+  {
+    "id": 72,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction createIncrementer() {\n  let count = 0;\n  return {\n    increment: function() {\n      count++;\n    },\n    getCount: function() {\n      return count;\n    }\n  };\n}\nconst counter1 = createIncrementer();\nconst counter2 = createIncrementer();\ncounter1.increment();\ncounter1.increment();\ncounter2.increment();\nconsole.log(counter1.getCount());\nconsole.log(counter2.getCount());\n```",
+    "code": "function createIncrementer() {\n  let count = 0;\n  return {\n    increment: function() {\n      count++;\n    },\n    getCount: function() {\n      return count;\n    }\n  };\n}\nconst counter1 = createIncrementer();\nconst counter2 = createIncrementer();\ncounter1.increment();\ncounter1.increment();\ncounter2.increment();\nconsole.log(counter1.getCount());\nconsole.log(counter2.getCount());",
+    "options": [
+      "2\\n1",
+      "1\\n1",
+      "2\\n2",
+      "Error"
+    ],
+    "answer": "2\\n1",
+    "xp": 200
+  },
+  {
+    "id": 73,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nasync function fetchData() {\n  console.log(\"Start\");\n  const result = await Promise.resolve(\"Data\");\n  console.log(result);\n  console.log(\"End\");\n}\nfetchData();\nconsole.log(\"After fetchData\");\n```",
+    "code": "async function fetchData() {\n  console.log(\"Start\");\n  const result = await Promise.resolve(\"Data\");\n  console.log(result);\n  console.log(\"End\");\n}\nfetchData();\nconsole.log(\"After fetchData\");",
+    "options": [
+      "Start\\nData\\nEnd\\nAfter fetchData",
+      "Start\\nAfter fetchData\\nData\\nEnd",
+      "After fetchData\\nStart\\nData\\nEnd",
+      "Error"
+    ],
+    "answer": "Start\\nAfter fetchData\\nData\\nEnd",
+    "xp": 200
+  },
+  {
+    "id": 74,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj = {\n  value: 1,\n  getValue: function() {\n    return this.value;\n  }\n};\nlet getValueFunc = obj.getValue;\nconsole.log(getValueFunc());\n```",
+    "code": "let obj = {\n  value: 1,\n  getValue: function() {\n    return this.value;\n  }\n};\nlet getValueFunc = obj.getValue;\nconsole.log(getValueFunc());",
+    "options": [
+      "1",
+      "undefined",
+      "Error",
+      "null"
+    ],
+    "answer": "undefined",
+    "xp": 200
+  },
+  {
+    "id": 75,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n  (function(j) {\n    setTimeout(() => console.log(j), 0);\n  })(i);\n}\n```",
+    "code": "for (var i = 0; i < 3; i++) {\n  (function(j) {\n    setTimeout(() => console.log(j), 0);\n  })(i);\n}",
+    "options": [
+      "0\\n1\\n2",
+      "3\\n3\\n3",
+      "undefined\\nundefined\\nundefined",
+      "Error"
+    ],
+    "answer": "0\\n1\\n2",
+    "xp": 200
+  },
+  {
+    "id": 76,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst myPromise = Promise.resolve(\"Success\");\nmyPromise.then(console.log);\nconsole.log(\"After promise\");\n```",
+    "code": "const myPromise = Promise.resolve(\"Success\");\nmyPromise.then(console.log);\nconsole.log(\"After promise\");",
+    "options": [
+      "Success\\nAfter promise",
+      "After promise\\nSuccess",
+      "Success",
+      "After promise"
+    ],
+    "answer": "After promise\\nSuccess",
+    "xp": 200
+  },
+  {
+    "id": 77,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet a = {};\nlet b = {};\nconsole.log(a === b);\nconsole.log(JSON.stringify(a) === JSON.stringify(b));\n```",
+    "code": "let a = {};\nlet b = {};\nconsole.log(a === b);\nconsole.log(JSON.stringify(a) === JSON.stringify(b));",
+    "options": [
+      "true\\ntrue",
+      "false\\nfalse",
+      "true\\nfalse",
+      "false\\ntrue"
+    ],
+    "answer": "false\\ntrue",
+    "xp": 200
+  },
+  {
+    "id": 78,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction delay(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\nasync function run() {\n  console.log(\"Before delay\");\n  await delay(100);\n  console.log(\"After delay\");\n}\nrun();\nconsole.log(\"End of script\");\n```",
+    "code": "function delay(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\nasync function run() {\n  console.log(\"Before delay\");\n  await delay(100);\n  console.log(\"After delay\");\n}\nrun();\nconsole.log(\"End of script\");",
+    "options": [
+      "Before delay\\nAfter delay\\nEnd of script",
+      "Before delay\\nEnd of script\\nAfter delay",
+      "End of script\\nBefore delay\\nAfter delay",
+      "Error"
+    ],
+    "answer": "Before delay\\nEnd of script\\nAfter delay",
+    "xp": 200
+  },
+  {
+    "id": 79,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet arr = [1, 2, 3];\nlet result = arr.reduce((acc, curr) => {\n  acc.push(curr * 2);\n  return acc;\n}, []);\nconsole.log(result);\n```",
+    "code": "let arr = [1, 2, 3];\nlet result = arr.reduce((acc, curr) => {\n  acc.push(curr * 2);\n  return acc;\n}, []);\nconsole.log(result);",
+    "options": [
+      "[1, 2, 3]",
+      "[2, 4, 6]",
+      "[]",
+      "Error"
+    ],
+    "answer": "[2, 4, 6]",
+    "xp": 200
+  },
+  {
+    "id": 80,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction outer() {\n  let count = 0;\n  return function inner() {\n    count++;\n    return count;\n  };\n}\nconst counter = outer();\nconsole.log(counter());\nconsole.log(outer()());\n```",
+    "code": "function outer() {\n  let count = 0;\n  return function inner() {\n    count++;\n    return count;\n  };\n}\nconst counter = outer();\nconsole.log(counter());\nconsole.log(outer()());",
+    "options": [
+      "1\\n1",
+      "1\\n2",
+      "1\\nundefined",
+      "Error"
+    ],
+    "answer": "1\\n1",
+    "xp": 200
+  },
+  {
+    "id": 81,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(NaN === NaN);\nconsole.log(Object.is(NaN, NaN));\n```",
+    "code": "console.log(NaN === NaN);\nconsole.log(Object.is(NaN, NaN));",
+    "options": [
+      "true\\ntrue",
+      "false\\nfalse",
+      "true\\nfalse",
+      "false\\ntrue"
+    ],
+    "answer": "false\\ntrue",
+    "xp": 200
+  },
+  {
+    "id": 82,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj = {\n  name: \"John\",\n  age: 30,\n  city: \"New York\",\n};\nlet { name, ...rest } = obj;\nconsole.log(name, rest);\n```",
+    "code": "let obj = {\n  name: \"John\",\n  age: 30,\n  city: \"New York\",\n};\nlet { name, ...rest } = obj;\nconsole.log(name, rest);",
+    "options": [
+      "John { age: 30, city: \"New York\" }",
+      "John { name: \"John\", age: 30, city: \"New York\" }",
+      "{ age: 30, city: \"New York\" }",
+      "Error"
+    ],
+    "answer": "John { age: 30, city: \"New York\" }",
+    "xp": 200
+  },
+  {
+    "id": 83,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction* generatorFunction() {\n  yield 1;\n  yield 2;\n  yield 3;\n}\nconst generator = generatorFunction();\nconsole.log(generator.next().value);\nconsole.log(generator.next().value);\n```",
+    "code": "function* generatorFunction() {\n  yield 1;\n  yield 2;\n  yield 3;\n}\nconst generator = generatorFunction();\nconsole.log(generator.next().value);\nconsole.log(generator.next().value);",
+    "options": [
+      "1\\n2",
+      "1\\nundefined",
+      "undefined\\nundefined",
+      "Error"
+    ],
+    "answer": "1\\n2",
+    "xp": 200
+  },
+  {
+    "id": 84,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst arr = [1, 2, 3];\nObject.freeze(arr);\narr.push(4);\nconsole.log(arr.length);\n```",
+    "code": "const arr = [1, 2, 3];\nObject.freeze(arr);\narr.push(4);\nconsole.log(arr.length);",
+    "options": [
+      "3",
+      "4",
+      "Error",
+      "undefined"
+    ],
+    "answer": "3",
+    "xp": 200
+  },
+  {
+    "id": 85,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 1;\nlet y = {\n  x: 2,\n  getX: function() {\n    return this.x;\n  }\n};\nlet boundGetX = y.getX.bind(x);\nconsole.log(boundGetX());\n```",
+    "code": "let x = 1;\nlet y = {\n  x: 2,\n  getX: function() {\n    return this.x;\n  }\n};\nlet boundGetX = y.getX.bind(x);\nconsole.log(boundGetX());",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "Error"
+    ],
+    "answer": "1",
+    "xp": 200
+  },
+  {
+    "id": 86,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst arr = [1, 2, 3];\nconst newArr = arr.splice(1, 1, 4, 5);\nconsole.log(arr);\nconsole.log(newArr);\n```",
+    "code": "const arr = [1, 2, 3];\nconst newArr = arr.splice(1, 1, 4, 5);\nconsole.log(arr);\nconsole.log(newArr);",
+    "options": [
+      "[1, 4, 5, 3]\\n[2]",
+      "[1, 2, 3, 4, 5]\\n[]",
+      "[1, 4, 5]\\n[2, 3]",
+      "Error"
+    ],
+    "answer": "[1, 4, 5, 3]\\n[2]",
+    "xp": 200
+  },
+  {
+    "id": 87,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconsole.log(typeof (() => {}));\n```",
+    "code": "console.log(typeof (() => {}));",
+    "options": [
+      "function",
+      "object",
+      "undefined",
+      "arrow function"
+    ],
+    "answer": "function",
+    "xp": 200
+  },
+  {
+    "id": 88,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 1;\nconst func = () => {\n  console.log(x);\n  let x = 2;\n};\nfunc();\n```",
+    "code": "let x = 1;\nconst func = () => {\n  console.log(x);\n  let x = 2;\n};\nfunc();",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "ReferenceError"
+    ],
+    "answer": "ReferenceError",
+    "xp": 200
+  },
+  {
+    "id": 89,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst arr = [1, 2, 3];\nconst result = arr.map(item => {\n  if (item > 1) {\n    return item * 2;\n  }\n});\nconsole.log(result);\n```",
+    "code": "const arr = [1, 2, 3];\nconst result = arr.map(item => {\n  if (item > 1) {\n    return item * 2;\n  }\n});\nconsole.log(result);",
+    "options": [
+      "[undefined, 4, 6]",
+      "[1, 4, 6]",
+      "[2, 4, 6]",
+      "Error"
+    ],
+    "answer": "[undefined, 4, 6]",
+    "xp": 200
+  },
+  {
+    "id": 90,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction a() {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(1), 100);\n  });\n}\nfunction b() {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(2), 50);\n  });\n}\nasync function run() {\n  const res1 = await a();\n  const res2 = await b();\n  console.log(res1, res2);\n}\nrun();\n```",
+    "code": "function a() {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(1), 100);\n  });\n}\nfunction b() {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(2), 50);\n  });\n}\nasync function run() {\n  const res1 = await a();\n  const res2 = await b();\n  console.log(res1, res2);\n}\nrun();",
+    "options": [
+      "1 2",
+      "2 1",
+      "undefined undefined",
+      "Error"
+    ],
+    "answer": "1 2",
+    "xp": 200
+  },
+  {
+    "id": 91,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet x = 10;\nconst obj = {\n  x: 20,\n  getX: () => {\n    return this.x;\n  }\n};\nconsole.log(obj.getX());\n```",
+    "code": "let x = 10;\nconst obj = {\n  x: 20,\n  getX: () => {\n    return this.x;\n  }\n};\nconsole.log(obj.getX());",
+    "options": [
+      "10",
+      "20",
+      "undefined",
+      "Error"
+    ],
+    "answer": "undefined",
+    "xp": 200
+  },
+  {
+    "id": 92,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst arr = [1, 2, 3];\nconst result = arr.every(item => item > 0);\nconsole.log(result);\n```",
+    "code": "const arr = [1, 2, 3];\nconst result = arr.every(item => item > 0);\nconsole.log(result);",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "answer": "true",
+    "xp": 200
+  },
+  {
+    "id": 93,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn(...args);\n    }\n    return function(...nextArgs) {\n      return curried(...args, ...nextArgs);\n    };\n  };\n}\nconst add = (a, b, c) => a + b + c;\nconst curriedAdd = curry(add);\nconsole.log(curriedAdd(1)(2)(3));\n```",
+    "code": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn(...args);\n    }\n    return function(...nextArgs) {\n      return curried(...args, ...nextArgs);\n    };\n  };\n}\nconst add = (a, b, c) => a + b + c;\nconst curriedAdd = curry(add);\nconsole.log(curriedAdd(1)(2)(3));",
+    "options": [
+      "6",
+      "undefined",
+      "Error",
+      "function"
+    ],
+    "answer": "6",
+    "xp": 200
+  },
+  {
+    "id": 94,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst obj = {\n  a: 1,\n  b: {\n    c: 2\n  }\n};\nconst deepCopy = JSON.parse(JSON.stringify(obj));\nobj.b.c = 3;\nconsole.log(deepCopy.b.c);\n```",
+    "code": "const obj = {\n  a: 1,\n  b: {\n    c: 2\n  }\n};\nconst deepCopy = JSON.parse(JSON.stringify(obj));\nobj.b.c = 3;\nconsole.log(deepCopy.b.c);",
+    "options": [
+      "2",
+      "3",
+      "undefined",
+      "Error"
+    ],
+    "answer": "2",
+    "xp": 200
+  },
+  {
+    "id": 95,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst arr = [1, 2, 3];\nconst result = arr.flatMap(x => [x, x * 2]);\nconsole.log(result);\n```",
+    "code": "const arr = [1, 2, 3];\nconst result = arr.flatMap(x => [x, x * 2]);\nconsole.log(result);",
+    "options": [
+      "[1, 2, 3, 4, 5, 6]",
+      "[1, 2, 2, 4, 3, 6]",
+      "[1, 2, 3]",
+      "Error"
+    ],
+    "answer": "[1, 2, 2, 4, 3, 6]",
+    "xp": 200
+  },
+  {
+    "id": 96,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nfunction throttle(func, delay) {\n  let timeout = null;\n  return function(...args) {\n    if (!timeout) {\n      timeout = setTimeout(() => {\n        func.apply(this, args);\n        timeout = null;\n      }, delay);\n    }\n  };\n}\nlet count = 0;\nconst throttledIncrement = throttle(() => {\n  count++;\n  console.log(count);\n}, 100);\nthrottledIncrement();\nthrottledIncrement();\nthrottledIncrement();\n// Wait for a short period to allow setTimeout to execute\n// (In a real scenario, you\"d need to mock timers or use async/await)\n// For this question, assume only the first call within the delay executes.\n```",
+    "code": "function throttle(func, delay) {\n  let timeout = null;\n  return function(...args) {\n    if (!timeout) {\n      timeout = setTimeout(() => {\n        func.apply(this, args);\n        timeout = null;\n      }, delay);\n    }\n  };\n}\nlet count = 0;\nconst throttledIncrement = throttle(() => {\n  count++;\n  console.log(count);\n}, 100);\nthrottledIncrement();\nthrottledIncrement();\nthrottledIncrement();",
+    "options": [
+      "1",
+      "1\\n2\\n3",
+      "undefined",
+      "Error"
+    ],
+    "answer": "1",
+    "xp": 200
+  },
+  {
+    "id": 97,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst p1 = Promise.resolve(1);\nconst p2 = Promise.reject(\"Error\");\nPromise.allSettled([p1, p2]).then(results => {\n  console.log(results[0].status);\n  console.log(results[1].status);\n});\n```",
+    "code": "const p1 = Promise.resolve(1);\nconst p2 = Promise.reject(\"Error\");\nPromise.allSettled([p1, p2]).then(results => {\n  console.log(results[0].status);\n  console.log(results[1].status);\n});",
+    "options": [
+      "fulfilled\\nrejected",
+      "fulfilled\\nfulfilled",
+      "rejected\\nrejected",
+      "Error"
+    ],
+    "answer": "fulfilled\\nrejected",
+    "xp": 200
+  },
+  {
+    "id": 98,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nlet obj = { a: 1 };\nlet weakMap = new WeakMap();\nweakMap.set(obj, \"data\");\nobj = null;\n// At this point, obj might be garbage collected, and the WeakMap entry removed.\n// For the purpose of this question, assume it\"s garbage collected.\nconsole.log(weakMap.get(obj));\n```",
+    "code": "let obj = { a: 1 };\nlet weakMap = new WeakMap();\nweakMap.set(obj, \"data\");\nobj = null;\nconsole.log(weakMap.get(obj));",
+    "options": [
+      "data",
+      "undefined",
+      "null",
+      "Error"
+    ],
+    "answer": "undefined",
+    "xp": 200
+  },
+  {
+    "id": 99,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst sym = Symbol(\"mySymbol\");\nconst obj = {\n  [sym]: 1,\n  prop: 2\n};\nconsole.log(Object.keys(obj));\nconsole.log(Object.getOwnPropertyNames(obj));\nconsole.log(Object.getOwnPropertySymbols(obj));\n```",
+    "code": "const sym = Symbol(\"mySymbol\");\nconst obj = {\n  [sym]: 1,\n  prop: 2\n};\nconsole.log(Object.keys(obj));\nconsole.log(Object.getOwnPropertyNames(obj));\nconsole.log(Object.getOwnPropertySymbols(obj));",
+    "options": [
+      "[\\\"prop\\\"]\\n[\\\"prop\\\"]\\n[Symbol(mySymbol)]",
+      "[\\\"prop\\\"]\\n[\\\"prop\\\", Symbol(mySymbol)]\\n[Symbol(mySymbol)]",
+      "[\\\"prop\\\", Symbol(mySymbol)]\\n[\\\"prop\\\", Symbol(mySymbol)]\\n[Symbol(mySymbol)]",
+      "Error"
+    ],
+    "answer": "[\\\"prop\\\"]\\n[\\\"prop\\\"]\\n[Symbol(mySymbol)]",
+    "xp": 200
+  },
+  {
+    "id": 100,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي؟\n\n```javascript\nconst target = {};\nconst handler = {\n  get: function(obj, prop) {\n    return prop === \"message\" ? \"Hello from Proxy\" : Reflect.get(obj, prop);\n  }\n};\nconst proxy = new Proxy(target, handler);\nproxy.message = \"Original message\";\nconsole.log(proxy.message);\nconsole.log(target.message);\n```",
+    "code": "const target = {};\nconst handler = {\n  get: function(obj, prop) {\n    return prop === \"message\" ? \"Hello from Proxy\" : Reflect.get(obj, prop);\n  }\n};\nconst proxy = new Proxy(target, handler);\nproxy.message = \"Original message\";\nconsole.log(proxy.message);\nconsole.log(target.message);",
+    "options": [
+      "Hello from Proxy\\nOriginal message",
+      "Original message\\nHello from Proxy",
+      "Hello from Proxy\\nundefined",
+      "Error"
+    ],
+    "answer": "Hello from Proxy\\nOriginal message",
+    "xp": 200
+  }
+]

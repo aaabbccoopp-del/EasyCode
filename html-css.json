@@ -1,0 +1,1136 @@
+[
+  {
+    "id": 1,
+    "level": 1,
+    "question": "أي من العناصر التالية هو الأنسب لتمثيل المحتوى الرئيسي والفريد لصفحة الويب؟",
+    "code": "",
+    "options": ["<div>", "<section>", "<main>", "<article>"],
+    "answer": "<main>",
+    "xp": 50
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "question": "ما هو الغرض الأساسي من استخدام السمة `alt` في عنصر `<img>`؟",
+    "code": "",
+    "options": [
+      "تحديد عرض الصورة.",
+      "توفير نص بديل للصورة لأغراض إمكانية الوصول و SEO.",
+      "تحديد مسار الصورة.",
+      "تغيير لون خلفية الصورة."
+    ],
+    "answer": "توفير نص بديل للصورة لأغراض إمكانية الوصول و SEO.",
+    "xp": 50
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "question": "أي من أنواع الإدخال التالية في HTML5 يستخدم لجمع عنوان البريد الإلكتروني؟",
+    "code": "",
+    "options": ["<input type=\"text\">", "<input type=\"url\">", "<input type=\"email\">", "<input type=\"tel\">"],
+    "answer": "<input type=\"email\">",
+    "xp": 50
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "question": "ما هي السمة التي يجب استخدامها لجعل حقل الإدخال إلزامياً في نموذج HTML؟",
+    "code": "",
+    "options": ["validate", "required", "mandatory", "must"],
+    "answer": "required",
+    "xp": 50
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "question": "أي من عناصر HTML التالية يستخدم لتضمين محتوى صوتي في صفحة الويب؟",
+    "code": "",
+    "options": ["<sound>", "<audio>", "<media>", "<voice>"],
+    "answer": "<audio>",
+    "xp": 50
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "question": "ما هو الغرض من عنصر `<header>` في HTML5؟",
+    "code": "",
+    "options": [
+      "تحديد رأس المستند أو القسم.",
+      "تحديد مجموعة من روابط التنقل.",
+      "تحديد محتوى مستقل بذاته.",
+      "تحديد تذييل المستند أو القسم."
+    ],
+    "answer": "تحديد رأس المستند أو القسم.",
+    "xp": 50
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "question": "أي من الخصائص التالية في HTML5 تسمح بتخزين البيانات محلياً في متصفح المستخدم دون تاريخ انتهاء صلاحية؟",
+    "code": "",
+    "options": ["sessionStorage", "cookie", "localStorage", "indexedDB"],
+    "answer": "localStorage",
+    "xp": 50
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "question": "ما هو العنصر الدلالي المناسب لتمثيل قسم من المحتوى مرتبط بشكل غير مباشر بالمحتوى الرئيسي ولكن يمكن قراءته بشكل مستقل؟",
+    "code": "",
+    "options": ["<aside>", "<section>", "<article>", "<div>"],
+    "answer": "<aside>",
+    "xp": 50
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم لتحديد أن العنصر هو زر؟",
+    "code": "",
+    "options": ["aria-label=\"button\"", "role=\"button\"", "aria-type=\"button\"", "data-role=\"button\""],
+    "answer": "role=\"button\"",
+    "xp": 50
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "question": "ما هي السمة التي تستخدم لتحديد عنوان URL لمقطع فيديو في عنصر `<video>`؟",
+    "code": "",
+    "options": ["href", "link", "src", "url"],
+    "answer": "src",
+    "xp": 50
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "question": "أي من العناصر التالية يعتبر عنصرًا دلاليًا (semantic element) في HTML5؟",
+    "code": "",
+    "options": ["<span>", "<div>", "<p>", "<nav>"],
+    "answer": "<nav>",
+    "xp": 50
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "question": "ما هي أفضل طريقة لتحسين SEO لصور موقع الويب؟",
+    "code": "",
+    "options": [
+      "استخدام صور ذات حجم كبير.",
+      "تضمين كلمات مفتاحية في اسم الملف والسمة `alt`.",
+      "تجاهل السمة `alt`.",
+      "استخدام صور بدون وصف."
+    ],
+    "answer": "تضمين كلمات مفتاحية في اسم الملف والسمة `alt`.",
+    "xp": 50
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "question": "أي من سمات HTML5 التالية تستخدم لتحديد قائمة من الخيارات المقترحة لحقل إدخال؟",
+    "code": "",
+    "options": ["options", "list", "datalist", "suggestions"],
+    "answer": "list",
+    "xp": 50
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "question": "ما هو الغرض من السمة `aria-label` في WAI-ARIA؟",
+    "code": "",
+    "options": [
+      "توفير تسمية مرئية للعنصر.",
+      "توفير تسمية نصية يمكن قراءتها بواسطة قارئات الشاشة عندما لا يكون هناك نص مرئي.",
+      "تحديد نوع العنصر.",
+      "تحديد ترتيب العنصر في التنقل."
+    ],
+    "answer": "توفير تسمية نصية يمكن قراءتها بواسطة قارئات الشاشة عندما لا يكون هناك نص مرئي.",
+    "xp": 50
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "question": "ما هي الطريقة الصحيحة لتشغيل مقطع فيديو تلقائياً في HTML5؟",
+    "code": "",
+    "options": [
+      "<video autoplay=\"true\"></video>",
+      "<video autostart></video>",
+      "<video autoplay></video>",
+      "<video play=\"auto\"></video>"
+    ],
+    "answer": "<video autoplay></video>",
+    "xp": 50
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "question": "أي من العناصر التالية يستخدم لتجميع المحتوى ذي الصلة في HTML5؟",
+    "code": "",
+    "options": ["<group>", "<container>", "<section>", "<wrap>"],
+    "answer": "<section>",
+    "xp": 50
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "question": "ما هو الفرق الرئيسي بين `localStorage` و `sessionStorage`؟",
+    "code": "",
+    "options": [
+      "`localStorage` يخزن البيانات بشكل مؤقت، بينما `sessionStorage` يخزنها بشكل دائم.",
+      "`localStorage` يخزن البيانات على الخادم، بينما `sessionStorage` يخزنها في المتصفح.",
+      "`localStorage` يخزن البيانات بدون تاريخ انتهاء صلاحية، بينما `sessionStorage` يخزنها لجلسة المتصفح الحالية فقط.",
+      "لا يوجد فرق بينهما."
+    ],
+    "answer": "`localStorage` يخزن البيانات بدون تاريخ انتهاء صلاحية، بينما `sessionStorage` يخزنها لجلسة المتصفح الحالية فقط.",
+    "xp": 50
+  },
+  {
+    "id": 18,
+    "level": 1,
+    "question": "أي من العناصر التالية يستخدم لتمثيل تعليق توضيحي أو تسمية توضيحية لمحتوى مثل الصور أو الرسوم البيانية؟",
+    "code": "",
+    "options": ["<caption>", "<label>", "<figcaption>", "<legend>"],
+    "answer": "<figcaption>",
+    "xp": 50
+  },
+  {
+    "id": 19,
+    "level": 1,
+    "question": "ما هي السمة التي تستخدم لتحديد أن حقل الإدخال يجب أن يكون للقراءة فقط؟",
+    "code": "",
+    "options": ["disabled", "readonly", "locked", "static"],
+    "answer": "readonly",
+    "xp": 50
+  },
+  {
+    "id": 20,
+    "level": 1,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم لتحديد أن العنصر قابل للسحب والإفلات؟",
+    "code": "",
+    "options": ["aria-draggable=\"true\"", "draggable=\"true\"", "role=\"draggable\"", "data-drag=\"true\""],
+    "answer": "draggable=\"true\"",
+    "xp": 50
+  },
+  {
+    "id": 21,
+    "level": 1,
+    "question": "ما هو العنصر الدلالي المناسب لتمثيل مجموعة من روابط التنقل؟",
+    "code": "",
+    "options": ["<menu>", "<links>", "<nav>", "<ul>"],
+    "answer": "<nav>",
+    "xp": 50
+  },
+  {
+    "id": 22,
+    "level": 1,
+    "question": "ما هي السمة التي تستخدم لتحديد نص تلميح (placeholder) لحقل إدخال؟",
+    "code": "",
+    "options": ["hint", "tooltip", "placeholder", "label"],
+    "answer": "placeholder",
+    "xp": 50
+  },
+  {
+    "id": 23,
+    "level": 1,
+    "question": "أي من العناصر التالية يستخدم لتحديد تذييل المستند أو القسم؟",
+    "code": "",
+    "options": ["<bottom>", "<footer>", "<end>", "<info>"],
+    "answer": "<footer>",
+    "xp": 50
+  },
+  {
+    "id": 24,
+    "level": 1,
+    "question": "ما هو الغرض من السمة `controls` في عناصر `<audio>` و `<video>`؟",
+    "code": "",
+    "options": [
+      "تحديد ما إذا كان سيتم عرض عناصر التحكم الافتراضية للمتصفح (مثل التشغيل والإيقاف المؤقت ومستوى الصوت).",
+      "تحديد ما إذا كان يمكن للمستخدم التحكم في سرعة التشغيل.",
+      "تحديد ما إذا كان سيتم تحميل الوسائط تلقائياً.",
+      "تحديد ما إذا كان سيتم تكرار الوسائط."
+    ],
+    "answer": "تحديد ما إذا كان سيتم عرض عناصر التحكم الافتراضية للمتصفح (مثل التشغيل والإيقاف المؤقت ومستوى الصوت).",
+    "xp": 50
+  },
+  {
+    "id": 25,
+    "level": 1,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم لتحديد أن العنصر يحتوي على قائمة منبثقة؟",
+    "code": "",
+    "options": ["aria-haspopup=\"true\"", "aria-expanded=\"true\"", "role=\"menu\"", "data-popup=\"true\""],
+    "answer": "aria-haspopup=\"true\"",
+    "xp": 50
+  },
+  {
+    "id": 26,
+    "level": 1,
+    "question": "ما هو العنصر الدلالي المناسب لتمثيل محتوى مستقل بذاته، مثل منشور مدونة أو مقال إخباري؟",
+    "code": "",
+    "options": ["<section>", "<article>", "<div>", "<main>"],
+    "answer": "<article>",
+    "xp": 50
+  },
+  {
+    "id": 27,
+    "level": 1,
+    "question": "ما هي السمة التي تستخدم لتحديد الحد الأقصى لطول النص في حقل إدخال؟",
+    "code": "",
+    "options": ["maxlength", "max-length", "length", "size"],
+    "answer": "maxlength",
+    "xp": 50
+  },
+  {
+    "id": 28,
+    "level": 1,
+    "question": "أي من العناصر التالية يستخدم لتحديد جدول بيانات في HTML؟",
+    "code": "",
+    "options": ["<grid>", "<table>", "<data>", "<sheet>"],
+    "answer": "<table>",
+    "xp": 50
+  },
+  {
+    "id": 29,
+    "level": 1,
+    "question": "ما هو الغرض من السمة `loop` في عناصر `<audio>` و `<video>`؟",
+    "code": "",
+    "options": [
+      "لتشغيل الوسائط مرة واحدة فقط.",
+      "لتشغيل الوسائط في حلقة لا نهائية.",
+      "لتشغيل الوسائط في الخلفية.",
+      "لتشغيل الوسائط بعد انتهاء وسائط أخرى."
+    ],
+    "answer": "لتشغيل الوسائط في حلقة لا نهائية.",
+    "xp": 50
+  },
+  {
+    "id": 30,
+    "level": 1,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم لتحديد أن العنصر هو شريط تقدم؟",
+    "code": "",
+    "options": ["aria-progress=\"true\"", "role=\"progressbar\"", "aria-valuenow", "data-progress"],
+    "answer": "role=\"progressbar\"",
+    "xp": 50
+  },
+  {
+    "id": 31,
+    "level": 2,
+    "question": "بالنظر إلى الكود التالي، ما هو الناتج المتوقع عند النقر على الزر؟",
+    "code": "<button id=\"myButton\">Click Me</button>\n<script>\n  localStorage.setItem(\"count\", 0);\n  document.getElementById(\"myButton\").addEventListener(\"click\", () => {\n    let count = parseInt(localStorage.getItem(\"count\"));\n    count++;\n    localStorage.setItem(\"count\", count);\n    console.log(localStorage.getItem(\"count\"));\n  });\n</script>",
+    "options": ["0", "1", "undefined", "Error"],
+    "answer": "1",
+    "xp": 100
+  },
+  {
+    "id": 32,
+    "level": 2,
+    "question": "ما هو الترتيب الصحيح لتطبيق قواعد CSS التالية على عنصر `<p>`؟",
+    "code": "<style>\n  p { color: red; }\n  #myId { color: blue; }\n  .myClass { color: green; }\n</style>\n<p id=\"myId\" class=\"myClass\">Hello</p>",
+    "options": [
+      "red, blue, green",
+      "green, blue, red",
+      "blue, green, red",
+      "blue"
+    ],
+    "answer": "blue",
+    "xp": 100
+  },
+  {
+    "id": 33,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Box Model؟",
+    "code": "<style>\n  div {\n    width: 100px;\n    padding: 10px;\n    border: 5px solid black;\n    margin: 20px;\n  }\n</style>\n<div></div>",
+    "options": [
+      "العرض الكلي للعنصر هو 100px.",
+      "العرض الكلي للعنصر هو 120px.",
+      "العرض الكلي للعنصر هو 130px.",
+      "العرض الكلي للعنصر هو 150px."
+    ],
+    "answer": "العرض الكلي للعنصر هو 130px.",
+    "xp": 100
+  },
+  {
+    "id": 34,
+    "level": 2,
+    "question": "أي من خصائص Flexbox التالية تستخدم لمحاذاة العناصر على المحور الرئيسي؟",
+    "code": "",
+    "options": ["align-items", "justify-content", "align-content", "flex-direction"],
+    "answer": "justify-content",
+    "xp": 100
+  },
+  {
+    "id": 35,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Grid Layout؟",
+    "code": "<style>\n  .container {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n    grid-gap: 10px;\n  }\n  .item {\n    background-color: lightblue;\n  }\n</style>\n<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n</div>",
+    "options": [
+      "سيتم عرض العناصر في صف واحد.",
+      "سيتم عرض العناصر في عمود واحد.",
+      "سيتم عرض العناصر في صفين، ثلاثة أعمدة في الصف الأول وعمود واحد في الصف الثاني.",
+      "سيتم عرض العناصر في صفين، عمودين في الصف الأول وعمودين في الصف الثاني."
+    ],
+    "answer": "سيتم عرض العناصر في صفين، ثلاثة أعمدة في الصف الأول وعمود واحد في الصف الثاني.",
+    "xp": 100
+  },
+  {
+    "id": 36,
+    "level": 2,
+    "question": "ما هي قيمة الـ Specificity لـ `div.container p#text`؟",
+    "code": "",
+    "options": ["0,1,1,2", "0,2,1,1", "0,1,2,1", "0,0,1,3"],
+    "answer": "0,1,2,1",
+    "xp": 100
+  },
+  {
+    "id": 37,
+    "level": 2,
+    "question": "أي من خصائص CSS التالية تستخدم لإنشاء متغيرات مخصصة؟",
+    "code": "",
+    "options": ["var()", "custom-property", "--variable-name", "let()"],
+    "answer": "--variable-name",
+    "xp": 100
+  },
+  {
+    "id": 38,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `transform: translate()`؟",
+    "code": "<style>\n  .box {\n    width: 100px;\n    height: 100px;\n    background-color: red;\n    transform: translate(50px, 20px);\n  }\n</style>\n<div class=\"box\"></div>",
+    "options": [
+      "سيتم تحريك الصندوق 50 بكسل لليمين و 20 بكسل للأسفل.",
+      "سيتم تحريك الصندوق 50 بكسل للأعلى و 20 بكسل لليسار.",
+      "سيتم تغيير حجم الصندوق.",
+      "سيتم تدوير الصندوق."
+    ],
+    "answer": "سيتم تحريك الصندوق 50 بكسل لليمين و 20 بكسل للأسفل.",
+    "xp": 100
+  },
+  {
+    "id": 39,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد مدة الانتقال (transition) في CSS؟",
+    "code": "",
+    "options": ["transition-delay", "transition-property", "transition-duration", "transition-timing-function"],
+    "answer": "transition-duration",
+    "xp": 100
+  },
+  {
+    "id": 40,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `calc()` في CSS؟",
+    "code": "<style>\n  .box {\n    width: calc(100% - 20px);\n    height: 50px;\n    background-color: blue;\n  }\n</style>\n<div class=\"box\"></div>",
+    "options": [
+      "عرض الصندوق سيكون 100% من عرض العنصر الأب.",
+      "عرض الصندوق سيكون 100% من عرض العنصر الأب مطروحاً منه 20 بكسل.",
+      "عرض الصندوق سيكون 20 بكسل.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "عرض الصندوق سيكون 100% من عرض العنصر الأب مطروحاً منه 20 بكسل.",
+    "xp": 100
+  }
+]
+,
+  {
+    "id": 41,
+    "level": 2,
+    "question": "أي من العناصر التالية يستخدم لإنشاء قائمة منسدلة (Dropdown List) في HTML؟",
+    "code": "",
+    "options": ["<list>", "<dropdown>", "<select>", "<menu>"],
+    "answer": "<select>",
+    "xp": 100
+  },
+  {
+    "id": 42,
+    "level": 2,
+    "question": "ما هو الغرض من السمة `for` في عنصر `<label>`؟",
+    "code": "",
+    "options": [
+      "تحديد نوع حقل الإدخال.",
+      "ربط التسمية (label) بحقل إدخال محدد باستخدام الـ `id` الخاص به.",
+      "تحديد القيمة الافتراضية لحقل الإدخال.",
+      "تحديد النمط (style) للتسمية."
+    ],
+    "answer": "ربط التسمية (label) بحقل إدخال محدد باستخدام الـ `id` الخاص به.",
+    "xp": 100
+  },
+  {
+    "id": 43,
+    "level": 2,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم للإشارة إلى أن العنصر مخفي حالياً عن المستخدمين؟",
+    "code": "",
+    "options": ["aria-hidden=\"true\"", "aria-invisible=\"true\"", "role=\"hidden\"", "data-hidden=\"true\""],
+    "answer": "aria-hidden=\"true\"",
+    "xp": 100
+  },
+  {
+    "id": 44,
+    "level": 2,
+    "question": "ما هي الطريقة الصحيحة لتضمين ملف CSS خارجي في مستند HTML؟",
+    "code": "",
+    "options": [
+      "<style src=\"styles.css\">",
+      "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "<css href=\"styles.css\">",
+      "<script src=\"styles.css\"></script>"
+    ],
+    "answer": "<link rel=\"stylesheet\" href=\"styles.css\">",
+    "xp": 100
+  },
+  {
+    "id": 45,
+    "level": 2,
+    "question": "أي من العناصر التالية يستخدم لتمثيل نص تم حذفه أو شطبه من المستند؟",
+    "code": "",
+    "options": ["<strike>", "<del>", "<remove>", "<s>"],
+    "answer": "<del>",
+    "xp": 100
+  },
+  {
+    "id": 46,
+    "level": 2,
+    "question": "ما هو الغرض من السمة `pattern` في حقل إدخال HTML؟",
+    "code": "",
+    "options": [
+      "تحديد نمط الألوان للحقل.",
+      "تحديد تعبير عادي (Regular Expression) يجب أن تتطابق معه قيمة الحقل.",
+      "تحديد شكل الحقل (مربع، دائري، إلخ).",
+      "تحديد ترتيب الحقل في النموذج."
+    ],
+    "answer": "تحديد تعبير عادي (Regular Expression) يجب أن تتطابق معه قيمة الحقل.",
+    "xp": 100
+  },
+  {
+    "id": 47,
+    "level": 2,
+    "question": "أي من سمات WAI-ARIA التالية تستخدم لتوفير وصف إضافي لعنصر ما، غالباً ما يكون مخفياً بصرياً؟",
+    "code": "",
+    "options": ["aria-description", "aria-describedby", "aria-info", "role=\"description\""],
+    "answer": "aria-describedby",
+    "xp": 100
+  },
+  {
+    "id": 48,
+    "level": 2,
+    "question": "ما هو العنصر الدلالي المناسب لتمثيل معلومات الاتصال الخاصة بمؤلف المستند أو المقال؟",
+    "code": "",
+    "options": ["<contact>", "<info>", "<address>", "<author>"],
+    "answer": "<address>",
+    "xp": 100
+  },
+  {
+    "id": 49,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد نوع البيانات التي يمكن تخزينها في `localStorage`؟",
+    "code": "",
+    "options": [
+      "يمكن تخزين السلاسل النصية (Strings) فقط.",
+      "يمكن تخزين الكائنات (Objects) مباشرة.",
+      "يمكن تخزين الأرقام (Numbers) فقط.",
+      "يمكن تخزين أي نوع من البيانات دون تحويل."
+    ],
+    "answer": "يمكن تخزين السلاسل النصية (Strings) فقط.",
+    "xp": 100
+  },
+  {
+    "id": 50,
+    "level": 2,
+    "question": "ما هو الغرض من السمة `preload` في عناصر `<audio>` و `<video>`؟",
+    "code": "",
+    "options": [
+      "تحديد ما إذا كان سيتم تشغيل الوسائط تلقائياً.",
+      "تحديد ما إذا كان سيتم تحميل الوسائط (أو جزء منها) عند تحميل الصفحة.",
+      "تحديد ما إذا كان سيتم عرض عناصر التحكم.",
+      "تحديد ما إذا كان سيتم تكرار الوسائط."
+    ],
+    "answer": "تحديد ما إذا كان سيتم تحميل الوسائط (أو جزء منها) عند تحميل الصفحة.",
+    "xp": 100
+  },
+  {
+    "id": 51,
+    "level": 2,
+    "question": "ما هي قيمة الـ Specificity لـ `#header .nav ul li a:hover`؟",
+    "code": "",
+    "options": ["0,1,2,3", "0,1,1,3", "0,1,2,2", "0,2,1,2"],
+    "answer": "0,1,2,3",
+    "xp": 100
+  },
+  {
+    "id": 52,
+    "level": 2,
+    "question": "أي من قيم `position` التالية تزيل العنصر تماماً من التدفق الطبيعي للمستند (Normal Flow)؟",
+    "code": "",
+    "options": ["relative", "absolute", "static", "sticky"],
+    "answer": "absolute",
+    "xp": 100
+  },
+  {
+    "id": 53,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `z-index`؟",
+    "code": "<style>\n  .box1 { position: relative; z-index: 1; }\n  .box2 { position: static; z-index: 10; }\n</style>\n<div class=\"box1\">Box 1</div>\n<div class=\"box2\">Box 2</div>",
+    "options": [
+      "Box 2 سيظهر فوق Box 1.",
+      "Box 1 سيظهر فوق Box 2.",
+      "سيظهران بجانب بعضهما البعض.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "Box 1 سيظهر فوق Box 2.",
+    "xp": 100
+  },
+  {
+    "id": 54,
+    "level": 2,
+    "question": "أي من خصائص Flexbox التالية تستخدم لتحديد ما إذا كانت العناصر ستلتف (wrap) إلى سطر جديد إذا لم تكن هناك مساحة كافية؟",
+    "code": "",
+    "options": ["flex-direction", "flex-wrap", "align-content", "justify-content"],
+    "answer": "flex-wrap",
+    "xp": 100
+  },
+  {
+    "id": 55,
+    "level": 2,
+    "question": "ما هو الغرض من الدالة `minmax()` في CSS Grid؟",
+    "code": "",
+    "options": [
+      "تحديد الحد الأدنى والحد الأقصى لحجم المسار (Track).",
+      "تحديد الحد الأدنى والحد الأقصى لعدد الأعمدة.",
+      "تحديد الحد الأدنى والحد الأقصى للمسافة بين العناصر (Gap).",
+      "تحديد الحد الأدنى والحد الأقصى لحجم العنصر نفسه."
+    ],
+    "answer": "تحديد الحد الأدنى والحد الأقصى لحجم المسار (Track).",
+    "xp": 100
+  },
+  {
+    "id": 56,
+    "level": 2,
+    "question": "أي من وحدات القياس التالية في CSS تعتبر وحدة نسبية (Relative Unit) تعتمد على حجم خط العنصر الجذر (Root Element)؟",
+    "code": "",
+    "options": ["em", "rem", "px", "vh"],
+    "answer": "rem",
+    "xp": 100
+  },
+  {
+    "id": 57,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `box-sizing: border-box`؟",
+    "code": "<style>\n  div {\n    box-sizing: border-box;\n    width: 200px;\n    padding: 20px;\n    border: 5px solid black;\n  }\n</style>\n<div></div>",
+    "options": [
+      "العرض الكلي للعنصر هو 200px.",
+      "العرض الكلي للعنصر هو 240px.",
+      "العرض الكلي للعنصر هو 250px.",
+      "العرض الكلي للعنصر هو 150px."
+    ],
+    "answer": "العرض الكلي للعنصر هو 200px.",
+    "xp": 100
+  },
+  {
+    "id": 58,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لإنشاء تأثير انتقال سلس بين حالتين لعنصر ما؟",
+    "code": "",
+    "options": ["animation", "transform", "transition", "keyframes"],
+    "answer": "transition",
+    "xp": 100
+  },
+  {
+    "id": 59,
+    "level": 2,
+    "question": "ما هو الغرض من قاعدة `@media` في CSS؟",
+    "code": "",
+    "options": [
+      "تضمين ملفات وسائط (مثل الصور والفيديو).",
+      "تطبيق أنماط CSS مختلفة بناءً على خصائص الجهاز أو الشاشة (مثل العرض والارتفاع).",
+      "إنشاء رسوم متحركة.",
+      "تعريف متغيرات مخصصة."
+    ],
+    "answer": "تطبيق أنماط CSS مختلفة بناءً على خصائص الجهاز أو الشاشة (مثل العرض والارتفاع).",
+    "xp": 100
+  },
+  {
+    "id": 60,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية تعامل المتصفح مع النص الذي يتجاوز عرض الحاوية الخاصة به؟",
+    "code": "",
+    "options": ["text-overflow", "word-wrap", "white-space", "overflow-wrap"],
+    "answer": "text-overflow",
+    "xp": 100
+  },
+  {
+    "id": 61,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `flex-grow`؟",
+    "code": "<style>\n  .container { display: flex; }\n  .item1 { flex-grow: 1; }\n  .item2 { flex-grow: 2; }\n</style>\n<div class=\"container\">\n  <div class=\"item1\">Item 1</div>\n  <div class=\"item2\">Item 2</div>\n</div>",
+    "options": [
+      "سيأخذ Item 1 مساحة أكبر من Item 2.",
+      "سيأخذ Item 2 مساحة ضعف مساحة Item 1 من المساحة المتبقية.",
+      "سيأخذان نفس المساحة.",
+      "لن يتغيرا في الحجم."
+    ],
+    "answer": "سيأخذ Item 2 مساحة ضعف مساحة Item 1 من المساحة المتبقية.",
+    "xp": 100
+  },
+  {
+    "id": 62,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد مساحة الشبكة (Grid Area) التي سيشغلها عنصر ما في CSS Grid؟",
+    "code": "",
+    "options": ["grid-template-areas", "grid-area", "grid-column", "grid-row"],
+    "answer": "grid-area",
+    "xp": 100
+  },
+  {
+    "id": 63,
+    "level": 2,
+    "question": "ما هو الغرض من الدالة `clamp()` في CSS؟",
+    "code": "",
+    "options": [
+      "تحديد قيمة ثابتة لا تتغير.",
+      "تحديد قيمة تتراوح بين حد أدنى وحد أقصى، مع قيمة مفضلة في المنتصف.",
+      "تحديد الحد الأقصى فقط.",
+      "تحديد الحد الأدنى فقط."
+    ],
+    "answer": "تحديد قيمة تتراوح بين حد أدنى وحد أقصى، مع قيمة مفضلة في المنتصف.",
+    "xp": 100
+  },
+  {
+    "id": 64,
+    "level": 2,
+    "question": "أي من قيم `display` التالية تجعل العنصر يتصرف كعنصر كتلة (Block-level) من الخارج، وكحاوية Flexbox من الداخل؟",
+    "code": "",
+    "options": ["inline-flex", "flex", "block", "inline-block"],
+    "answer": "flex",
+    "xp": 100
+  },
+  {
+    "id": 65,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `object-fit`؟",
+    "code": "<style>\n  img {\n    width: 200px;\n    height: 200px;\n    object-fit: cover;\n  }\n</style>\n<img src=\"image.jpg\" alt=\"Image\">",
+    "options": [
+      "سيتم تمديد الصورة لتناسب الأبعاد، مما قد يؤدي إلى تشويهها.",
+      "سيتم تغيير حجم الصورة لتغطية المساحة بالكامل مع الحفاظ على نسبة العرض إلى الارتفاع، وقد يتم قص أجزاء منها.",
+      "سيتم تغيير حجم الصورة لتناسب المساحة بالكامل دون قص، وقد تظهر مساحات فارغة.",
+      "لن يتغير حجم الصورة."
+    ],
+    "answer": "سيتم تغيير حجم الصورة لتغطية المساحة بالكامل مع الحفاظ على نسبة العرض إلى الارتفاع، وقد يتم قص أجزاء منها.",
+    "xp": 100
+  },
+  {
+    "id": 66,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لإنشاء ظل للنص في CSS؟",
+    "code": "",
+    "options": ["box-shadow", "text-shadow", "shadow", "font-shadow"],
+    "answer": "text-shadow",
+    "xp": 100
+  },
+  {
+    "id": 67,
+    "level": 2,
+    "question": "ما هو الغرض من قاعدة `@keyframes` في CSS؟",
+    "code": "",
+    "options": [
+      "تعريف متغيرات مخصصة.",
+      "تحديد نقاط التوقف (Breakpoints) للتصميم المتجاوب.",
+      "تحديد سلسلة من الإطارات الرئيسية لإنشاء رسوم متحركة (Animations).",
+      "تضمين خطوط خارجية."
+    ],
+    "answer": "تحديد سلسلة من الإطارات الرئيسية لإنشاء رسوم متحركة (Animations).",
+    "xp": 100
+  },
+  {
+    "id": 68,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية محاذاة عنصر واحد داخل حاوية Flexbox على المحور المتقاطع (Cross Axis)؟",
+    "code": "",
+    "options": ["align-items", "align-self", "justify-content", "align-content"],
+    "answer": "align-self",
+    "xp": 100
+  },
+  {
+    "id": 69,
+    "level": 2,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `pointer-events`؟",
+    "code": "<style>\n  .overlay {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    background-color: rgba(0,0,0,0.5);\n    pointer-events: none;\n  }\n</style>\n<div class=\"overlay\"></div>\n<button>Click Me</button>",
+    "options": [
+      "لن يتمكن المستخدم من النقر على الزر لأن الطبقة (overlay) تغطيه.",
+      "سيتمكن المستخدم من النقر على الزر لأن الطبقة تتجاهل أحداث المؤشر.",
+      "سيختفي الزر.",
+      "ستختفي الطبقة."
+    ],
+    "answer": "سيتمكن المستخدم من النقر على الزر لأن الطبقة تتجاهل أحداث المؤشر.",
+    "xp": 100
+  },
+  {
+    "id": 70,
+    "level": 2,
+    "question": "أي من الخصائص التالية تستخدم لتحديد المسافة بين الأسطر في فقرة نصية؟",
+    "code": "",
+    "options": ["letter-spacing", "word-spacing", "line-height", "text-indent"],
+    "answer": "line-height",
+    "xp": 100
+  },
+  {
+    "id": 71,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Container Queries؟",
+    "code": "<style>\n  .container {\n    container-type: inline-size;\n    width: 300px;\n  }\n  .item {\n    background-color: red;\n  }\n  @container (min-width: 400px) {\n    .item {\n      background-color: blue;\n    }\n  }\n</style>\n<div class=\"container\">\n  <div class=\"item\">Content</div>\n</div>",
+    "options": [
+      "سيكون لون خلفية العنصر أزرق.",
+      "سيكون لون خلفية العنصر أحمر.",
+      "لن يكون هناك لون خلفية.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيكون لون خلفية العنصر أحمر.",
+    "xp": 200
+  },
+  {
+    "id": 72,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح سلوك `position: sticky`؟",
+    "code": "",
+    "options": [
+      "يتصرف كـ `relative` حتى يصل إلى نقطة تمرير معينة، ثم يتصرف كـ `fixed`.",
+      "يتصرف كـ `absolute` دائماً.",
+      "يتصرف كـ `fixed` دائماً.",
+      "يتصرف كـ `static` دائماً."
+    ],
+    "answer": "يتصرف كـ `relative` حتى يصل إلى نقطة تمرير معينة، ثم يتصرف كـ `fixed`.",
+    "xp": 200
+  },
+  {
+    "id": 73,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `grid-auto-flow: dense`؟",
+    "code": "<style>\n  .container {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    grid-auto-flow: dense;\n  }\n  .item1 { grid-column: span 2; }\n  .item2 { grid-column: span 2; }\n  .item3 { grid-column: span 1; }\n</style>\n<div class=\"container\">\n  <div class=\"item1\">1</div>\n  <div class=\"item2\">2</div>\n  <div class=\"item3\">3</div>\n</div>",
+    "options": [
+      "سيتم وضع Item 3 في الصف الثاني.",
+      "سيتم وضع Item 3 في المساحة الفارغة في الصف الأول بجانب Item 1.",
+      "سيتم وضع Item 2 في الصف الأول.",
+      "سيحدث خطأ في التخطيط."
+    ],
+    "answer": "سيتم وضع Item 3 في المساحة الفارغة في الصف الأول بجانب Item 1.",
+    "xp": 200
+  },
+  {
+    "id": 74,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية مزج (Blend) خلفية عنصر مع خلفية العنصر الذي يقع خلفه؟",
+    "code": "",
+    "options": ["mix-blend-mode", "background-blend-mode", "blend-mode", "opacity"],
+    "answer": "mix-blend-mode",
+    "xp": 200
+  },
+  {
+    "id": 75,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `clip-path`؟",
+    "code": "<style>\n  .box {\n    width: 200px;\n    height: 200px;\n    background-color: red;\n    clip-path: circle(50% at 50% 50%);\n  }\n</style>\n<div class=\"box\"></div>",
+    "options": [
+      "سيظهر الصندوق كمربع أحمر.",
+      "سيظهر الصندوق كدائرة حمراء.",
+      "سيختفي الصندوق تماماً.",
+      "سيظهر الصندوق كمثلث أحمر."
+    ],
+    "answer": "سيظهر الصندوق كدائرة حمراء.",
+    "xp": 200
+  },
+  {
+    "id": 76,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح الفرق بين `display: none` و `visibility: hidden`؟",
+    "code": "",
+    "options": [
+      "`display: none` يخفي العنصر ويحتفظ بمساحته، بينما `visibility: hidden` يزيله تماماً.",
+      "`display: none` يزيل العنصر تماماً من التدفق الطبيعي، بينما `visibility: hidden` يخفيه مع الاحتفاظ بمساحته.",
+      "لا يوجد فرق بينهما.",
+      "كلاهما يزيل العنصر من التدفق الطبيعي."
+    ],
+    "answer": "`display: none` يزيل العنصر تماماً من التدفق الطبيعي، بينما `visibility: hidden` يخفيه مع الاحتفاظ بمساحته.",
+    "xp": 200
+  },
+  {
+    "id": 77,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `backdrop-filter`؟",
+    "code": "<style>\n  .container {\n    background-image: url('image.jpg');\n  }\n  .overlay {\n    background-color: rgba(255, 255, 255, 0.5);\n    backdrop-filter: blur(10px);\n  }\n</style>\n<div class=\"container\">\n  <div class=\"overlay\">Text</div>\n</div>",
+    "options": [
+      "سيتم تمويه (Blur) النص فقط.",
+      "سيتم تمويه الخلفية التي تقع خلف الطبقة (overlay) فقط.",
+      "سيتم تمويه الطبقة (overlay) والنص معاً.",
+      "لن يحدث أي تأثير."
+    ],
+    "answer": "سيتم تمويه الخلفية التي تقع خلف الطبقة (overlay) فقط.",
+    "xp": 200
+  },
+  {
+    "id": 78,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد ما إذا كان العنصر سيولد سياق تكديس (Stacking Context) جديد؟",
+    "code": "",
+    "options": ["z-index", "isolation", "position", "display"],
+    "answer": "isolation",
+    "xp": 200
+  },
+  {
+    "id": 79,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `will-change`؟",
+    "code": "<style>\n  .box {\n    will-change: transform;\n  }\n</style>\n<div class=\"box\"></div>",
+    "options": [
+      "سيتم تطبيق تحويل (transform) على العنصر فوراً.",
+      "يخبر المتصفح بأن العنصر سيخضع لتحويل قريباً، مما يسمح للمتصفح بتحسين الأداء مسبقاً.",
+      "يمنع تطبيق أي تحويل على العنصر.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "يخبر المتصفح بأن العنصر سيخضع لتحويل قريباً، مما يسمح للمتصفح بتحسين الأداء مسبقاً.",
+    "xp": 200
+  },
+  {
+    "id": 80,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح سلوك `aspect-ratio` في CSS؟",
+    "code": "",
+    "options": [
+      "تحدد نسبة العرض إلى الارتفاع المفضلة للعنصر، والتي سيتم استخدامها لحساب الأبعاد إذا لم تكن محددة صراحة.",
+      "تجبر العنصر على أن يكون مربعاً دائماً.",
+      "تحدد الحد الأقصى لنسبة العرض إلى الارتفاع.",
+      "تحدد الحد الأدنى لنسبة العرض إلى الارتفاع."
+    ],
+    "answer": "تحدد نسبة العرض إلى الارتفاع المفضلة للعنصر، والتي سيتم استخدامها لحساب الأبعاد إذا لم تكن محددة صراحة.",
+    "xp": 200
+  }
+]
+,
+  {
+    "id": 81,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `grid-template-areas`؟",
+    "code": "<style>\n  .container {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    grid-template-rows: auto auto;\n    grid-template-areas:\n      \"header header\"\n      \"nav main\"\n      \"footer footer\";\n  }\n  .header { grid-area: header; background-color: lightcoral; }\n  .nav { grid-area: nav; background-color: lightblue; }\n  .main { grid-area: main; background-color: lightgreen; }\n  .footer { grid-area: footer; background-color: lightgray; }\n</style>\n<div class=\"container\">\n  <div class=\"header\">Header</div>\n  <div class=\"nav\">Nav</div>\n  <div class=\"main\">Main</div>\n  <div class=\"footer\">Footer</div>\n</div>",
+    "options": [
+      "الـ Header والـ Footer سيشغلان عرض الشبكة بالكامل، بينما الـ Nav والـ Main سيشغلان نصف العرض لكل منهما.",
+      "جميع العناصر ستشغل نصف عرض الشبكة.",
+      "سيتم وضع العناصر بشكل عشوائي.",
+      "سيحدث خطأ في التخطيط."
+    ],
+    "answer": "الـ Header والـ Footer سيشغلان عرض الشبكة بالكامل، بينما الـ Nav والـ Main سيشغلان نصف العرض لكل منهما.",
+    "xp": 200
+  },
+  {
+    "id": 82,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لإنشاء تأثيرات بصرية معقدة مثل الانعكاسات والظلال ثلاثية الأبعاد؟",
+    "code": "",
+    "options": ["filter", "transform", "box-shadow", "clip-path"],
+    "answer": "filter",
+    "xp": 200
+  },
+  {
+    "id": 83,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `will-change` مع `opacity`؟",
+    "code": "<style>\n  .element {\n    opacity: 1;\n    transition: opacity 0.5s ease-in-out;\n    will-change: opacity;\n  }\n  .element:hover {\n    opacity: 0.5;\n  }\n</style>\n<div class=\"element\">Hover Me</div>",
+    "options": [
+      "لن يحدث أي تغيير في الشفافية.",
+      "سيتم تغيير الشفافية بشكل فوري عند التحويم.",
+      "سيتم تغيير الشفافية بشكل سلس، وقد يتم تحسين الأداء بواسطة المتصفح.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيتم تغيير الشفافية بشكل سلس، وقد يتم تحسين الأداء بواسطة المتصفح.",
+    "xp": 200
+  },
+  {
+    "id": 84,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح مفهوم الـ `contain` في CSS؟",
+    "code": "",
+    "options": [
+      "تحدد ما إذا كان العنصر يجب أن يحتوي على محتواه داخل حدوده.",
+      "تسمح للمطورين بعزل جزء من DOM، مما يؤدي إلى تحسين أداء المتصفح.",
+      "تمنع المحتوى من تجاوز حدود العنصر.",
+      "تحدد ما إذا كان العنصر سيتم عرضه ككتلة أو كعنصر داخلي."
+    ],
+    "answer": "تسمح للمطورين بعزل جزء من DOM، مما يؤدي إلى تحسين أداء المتصفح.",
+    "xp": 200
+  },
+  {
+    "id": 85,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `mask-image`؟",
+    "code": "<style>\n  .box {\n    width: 200px;\n    height: 200px;\n    background-color: purple;\n    mask-image: linear-gradient(black, transparent);\n  }\n</style>\n<div class=\"box\"></div>",
+    "options": [
+      "سيظهر الصندوق بلون أرجواني كامل.",
+      "سيظهر الصندوق بشكل متدرج من الأرجواني إلى الشفاف.",
+      "سيختفي الصندوق تماماً.",
+      "سيظهر الصندوق بلون أسود."
+    ],
+    "answer": "سيظهر الصندوق بشكل متدرج من الأرجواني إلى الشفاف.",
+    "xp": 200
+  },
+  {
+    "id": 86,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية تقسيم النص إلى أعمدة متعددة؟",
+    "code": "",
+    "options": ["column-count", "column-width", "columns", "column-gap"],
+    "answer": "columns",
+    "xp": 200
+  },
+  {
+    "id": 87,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `scroll-snap-type`؟",
+    "code": "<style>\n  .container {\n    width: 300px;\n    height: 300px;\n    overflow: scroll;\n    scroll-snap-type: y mandatory;\n  }\n  .item {\n    height: 100px;\n    scroll-snap-align: start;\n  }\n</style>\n<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n</div>",
+    "options": [
+      "سيتم التمرير بسلاسة دون أي توقف.",
+      "عند التمرير، ستتوقف الشاشة تلقائياً عند بداية كل عنصر `item`.",
+      "لن يتمكن المستخدم من التمرير.",
+      "سيتم التمرير أفقياً فقط."
+    ],
+    "answer": "عند التمرير، ستتوقف الشاشة تلقائياً عند بداية كل عنصر `item`.",
+    "xp": 200
+  },
+  {
+    "id": 88,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية تعامل المتصفح مع تجاوز المحتوى في اتجاهات معينة (مثل `overflow-x` و `overflow-y`)؟",
+    "code": "",
+    "options": ["overflow", "overflow-x", "overflow-y", "overflow-wrap"],
+    "answer": "overflow",
+    "xp": 200
+  },
+  {
+    "id": 89,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `filter: drop-shadow()`؟",
+    "code": "<style>\n  .icon {\n    width: 50px;\n    height: 50px;\n    background-color: blue;\n    border-radius: 50%;\n    filter: drop-shadow(5px 5px 5px black);\n  }\n</style>\n<div class=\"icon\"></div>",
+    "options": [
+      "سيتم تطبيق ظل على الصندوق بالكامل.",
+      "سيتم تطبيق ظل على شكل العنصر (الدائرة) وليس على الصندوق المحيط به.",
+      "لن يظهر أي ظل.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيتم تطبيق ظل على شكل العنصر (الدائرة) وليس على الصندوق المحيط به.",
+    "xp": 200
+  },
+  {
+    "id": 90,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد ما إذا كان العنصر سيتم طباعته على صفحة جديدة؟",
+    "code": "",
+    "options": ["page-break-before", "break-before", "print-break", "new-page"],
+    "answer": "break-before",
+    "xp": 200
+  },
+  {
+    "id": 91,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `text-emphasis`؟",
+    "code": "<style>\n  p {\n    text-emphasis: filled circle red;\n  }\n</style>\n<p>Important Text</p>",
+    "options": [
+      "سيتم تلوين النص باللون الأحمر.",
+      "سيتم إضافة دوائر حمراء مملوءة فوق كل حرف في النص.",
+      "سيتم وضع خط أحمر تحت النص.",
+      "لن يحدث أي تغيير."
+    ],
+    "answer": "سيتم إضافة دوائر حمراء مملوءة فوق كل حرف في النص.",
+    "xp": 200
+  },
+  {
+    "id": 92,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية عرض العنصر في سياق الطباعة؟",
+    "code": "",
+    "options": ["display-print", "print-layout", "@media print", "page-layout"],
+    "answer": "@media print",
+    "xp": 200
+  },
+  {
+    "id": 93,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `writing-mode`؟",
+    "code": "<style>\n  .text-box {\n    width: 100px;\n    height: 200px;\n    border: 1px solid black;\n    writing-mode: vertical-rl;\n  }\n</style>\n<div class=\"text-box\">Hello World</div>",
+    "options": [
+      "سيتم عرض النص أفقياً من اليسار إلى اليمين.",
+      "سيتم عرض النص عمودياً من اليمين إلى اليسار.",
+      "سيتم عرض النص عمودياً من اليسار إلى اليمين.",
+      "سيتم عرض النص أفقياً من اليمين إلى اليسار."
+    ],
+    "answer": "سيتم عرض النص عمودياً من اليمين إلى اليسار.",
+    "xp": 200
+  },
+  {
+    "id": 94,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية تعامل المتصفح مع التمرير الزائد (Overscroll)؟",
+    "code": "",
+    "options": ["overflow-behavior", "scroll-behavior", "overscroll-behavior", "scroll-snap-type"],
+    "answer": "overscroll-behavior",
+    "xp": 200
+  },
+  {
+    "id": 95,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `shape-outside`؟",
+    "code": "<style>\n  .float-left {\n    float: left;\n    width: 100px;\n    height: 100px;\n    background-color: orange;\n    shape-outside: circle();\n  }\n  .text {\n    margin-left: 120px;\n  }\n</style>\n<div class=\"float-left\"></div>\n<p class=\"text\">This is some text that should wrap around the floated element in a circular shape.</p>",
+    "options": [
+      "سيلتف النص حول العنصر العائم بشكل مربع.",
+      "سيلتف النص حول العنصر العائم بشكل دائري.",
+      "لن يلتف النص حول العنصر العائم.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيلتف النص حول العنصر العائم بشكل دائري.",
+    "xp": 200
+  },
+  {
+    "id": 96,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية عرض الصورة في خلفية العنصر بحيث تتكرر لتغطية المساحة بالكامل؟",
+    "code": "",
+    "options": ["background-size: cover", "background-repeat: repeat", "background-attachment: fixed", "background-position: center"],
+    "answer": "background-repeat: repeat",
+    "xp": 200
+  },
+  {
+    "id": 97,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `font-variant-numeric`؟",
+    "code": "<style>\n  .numbers {\n    font-variant-numeric: ordinal;\n  }\n</style>\n<p class=\"numbers\">1st, 2nd, 3rd</p>",
+    "options": [
+      "سيتم عرض الأرقام بشكل عادي.",
+      "سيتم عرض الأرقام مع لاحقات علوية صغيرة (مثل ¹ˢᵗ, ²ⁿᵈ, ³ʳᵈ).",
+      "سيتم عرض الأرقام كأحرف رومانية.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيتم عرض الأرقام مع لاحقات علوية صغيرة (مثل ¹ˢᵗ, ²ⁿᵈ, ³ʳᵈ).",
+    "xp": 200
+  },
+  {
+    "id": 98,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية تعامل المتصفح مع الكائنات المضمنة (مثل `<iframe>` أو `<video>`) عندما تتجاوز حدودها؟",
+    "code": "",
+    "options": ["object-fit", "object-position", "overflow", "clip-path"],
+    "answer": "object-fit",
+    "xp": 200
+  },
+  {
+    "id": 99,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `text-orientation`؟",
+    "code": "<style>\n  .vertical-text {\n    writing-mode: vertical-lr;\n    text-orientation: upright;\n  }\n</style>\n<div class=\"vertical-text\">Hello</div>",
+    "options": [
+      "سيتم عرض النص عمودياً، وستكون جميع الأحرف موجهة بشكل طبيعي (أفقياً).",
+      "سيتم عرض النص عمودياً، وستكون جميع الأحرف موجهة عمودياً.",
+      "سيتم عرض النص أفقياً.",
+      "سيحدث خطأ في CSS."
+    ],
+    "answer": "سيتم عرض النص عمودياً، وستكون جميع الأحرف موجهة بشكل طبيعي (أفقياً).",
+    "xp": 200
+  },
+  {
+    "id": 100,
+    "level": 3,
+    "question": "أي من الخصائص التالية تستخدم لتحديد كيفية عرض العنصر في سياق الـ `flex` أو الـ `grid` بحيث يتم تحديد حجمه تلقائياً بناءً على محتواه؟",
+    "code": "",
+    "options": ["flex-basis: auto", "grid-auto-columns: auto", "width: auto", "flex-grow: 0"],
+    "answer": "flex-basis: auto",
+    "xp": 200
+  }
+]

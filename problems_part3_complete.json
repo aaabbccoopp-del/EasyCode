@@ -1,0 +1,362 @@
+[
+  {
+    "id": 41,
+    "title": "تسطيح مصفوفة متداخلة بعمق (Deep Flattening of Nested Array)",
+    "problem_description": "اكتب دالة تقوم بتسطيح مصفوفة متداخلة بعمق (أي تحتوي على مصفوفات داخل مصفوفات) إلى مصفوفة واحدة مسطحة. يجب أن تعمل الدالة بغض النظر عن عمق التداخل. على سبيل المثال، إذا كانت المدخلات `[1, [2, [3, 4]], 5]`، يجب أن تكون المخرجات `[1, 2, 3, 4, 5]`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function deepFlatten(arr){let result = [];for(let i = 0; i < arr.length; i++){if(Array.isArray(arr[i])){for(let j = 0; j < arr[i].length; j++){if(Array.isArray(arr[i][j])){for(let k = 0; k < arr[i][j].length; k++){result.push(arr[i][j][k]);}}else{result.push(arr[i][j]);}}}else{result.push(arr[i]);}}return result;}",
+      "explanation": "هذا الحل يستخدم حلقات تكرارية متداخلة يدوياً للتعامل مع عمق ثابت من التداخل (هنا، 3 مستويات). إنه غير مرن على الإطلاق، وسيفشل إذا كان عمق المصفوفة أكبر أو أقل، ويستهلك وقتاً ومساحة ذاكرة كبيرة جداً مع المصفوفات العميقة والمعقدة بسبب تكرار الفحص والدفع."
+    },
+    "junior_mindset": {
+      "code": "function deepFlatten(arr){let result = [];arr.forEach(item => {if(Array.isArray(item)){result = result.concat(deepFlatten(item));}else{result.push(item);}});return result;}",
+      "explanation": "يستخدم هذا الحل أسلوب العودية (Recursion) مع `forEach` و `concat` لتسطيح المصفوفة. إنه أكثر مرونة ويتعامل مع أي عمق تداخل. ومع ذلك، استخدام `concat` المتكرر يمكن أن يكون غير فعال من حيث الأداء والذاكرة مع المصفوفات الكبيرة جداً، حيث يقوم بإنشاء مصفوفات جديدة في كل مرة."
+    },
+    "senior_mindset": {
+      "code": "function deepFlatten(arr){if(!Array.isArray(arr)) throw new Error(\"Input must be an array.\");const stack = [...arr];const result = [];while(stack.length > 0){const item = stack.shift();if(Array.isArray(item)){stack.unshift(...item);}else{result.push(item);}}return result;}",
+      "explanation": "هذا الحل يستخدم بنية بيانات Stack (مكدس) مع حلقة `while` بدلاً من العودية، مما يتجنب مشاكل تجاوز سعة المكدس (Stack Overflow) مع المصفوفات العميقة جداً. استخدام `unshift` و `shift` على المصفوفة كـ Stack يضمن معالجة العناصر بالترتيب الصحيح. هذا النهج فعال جداً من حيث الأداء والذاكرة (O(N) Time, O(D) Space حيث D هو أقصى عمق) ويتعامل مع جميع الـ Edge Cases."
+    }
+  },
+  {
+    "id": 42,
+    "title": "تطبيق Memoization على دالة (Implement Memoization for a Function)",
+    "problem_description": "اكتب دالة `memoize` تأخذ دالة أخرى كمدخل وتعيد نسخة memoized من تلك الدالة. يجب أن تقوم الدالة memoized بتخزين نتائج استدعاءاتها السابقة بناءً على مدخلاتها، بحيث إذا تم استدعاؤها بنفس المدخلات مرة أخرى، تعيد النتيجة المخزنة بدلاً من إعادة حسابها. على سبيل المثال، تطبيقها على دالة Fibonacci.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function memoize(func){const cache = {};return function(...args){const key = JSON.stringify(args);if(cache[key]){return cache[key];}else{const result = func.apply(this, args);cache[key] = result;return result;}};}",
+      "explanation": "هذا الحل يقوم بتخزين النتائج في كائن JavaScript عادي باستخدام `JSON.stringify` لإنشاء مفتاح من المدخلات. يعمل بشكل جيد للحالات البسيطة، ولكنه قد يواجه مشاكل في الأداء مع المدخلات المعقدة (مثل الكائنات الكبيرة) بسبب تكلفة `JSON.stringify`، وقد لا يتعامل بشكل صحيح مع الكائنات التي تحتوي على دوال أو قيم غير قابلة للتحويل إلى JSON."
+    },
+    "junior_mindset": {
+      "code": "function memoize(func){const cache = new Map();return function(...args){const key = JSON.stringify(args);if(cache.has(key)){return cache.get(key);}else{const result = func.apply(this, args);cache.set(key, result);return result;}};}",
+      "explanation": "يستخدم هذا الحل `Map` بدلاً من الكائن العادي لتخزين الـ cache، مما يوفر أداءً أفضل في عمليات البحث والإضافة. لا يزال يعتمد على `JSON.stringify` لإنشاء المفتاح، مما يجعله عرضة لنفس المشاكل المذكورة سابقاً مع المدخلات المعقدة أو غير القابلة للتحويل إلى JSON. الأداء جيد لمعظم الحالات ولكن ليس الأمثل."
+    },
+    "senior_mindset": {
+      "code": "function memoize(func){if(typeof func !== \"function\") throw new Error(\"Input must be a function.\");const cache = new Map();return function(...args){const key = args.length === 1 && (typeof args[0] === \"string\" || typeof args[0] === \"number\" || typeof args[0] === \"boolean\") ? args[0] : JSON.stringify(args);if(cache.has(key)){return cache.get(key);}const result = func.apply(this, args);cache.set(key, result);return result;};}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases ويتعامل مع أنواع المدخلات البدائية (string, number, boolean) بشكل مباشر كمفاتيح في `Map` لتجنب تكلفة `JSON.stringify` غير الضرورية. لا يزال يستخدم `JSON.stringify` للمدخلات المعقدة، ولكنه حل قوي وفعال لمعظم السيناريوهات، مع مراعاة تحسين الأداء للأنواع الشائعة. يمكن تحسينه أكثر باستخدام WeakMap أو خوارزميات LRU للتحكم في حجم الذاكرة."
+    }
+  },
+  {
+    "id": 43,
+    "title": "تنفيذ Debounce من الصفر (Implement Debounce from Scratch)",
+    "problem_description": "اكتب دالة `debounce` تأخذ دالة `func` ومدة `delay` كمدخلات. يجب أن تعيد الدالة `debounce` دالة جديدة، بحيث عند استدعاء الدالة الجديدة، يتم تأخير تنفيذ `func` حتى يمر `delay` من الوقت دون استدعاء آخر للدالة الجديدة. على سبيل المثال، استخدامها في حدث `resize` أو `input`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function debounce(func, delay){let timeoutId;return function(...args){clearTimeout(timeoutId);timeoutId = setTimeout(() => {func.apply(this, args);}, delay);};}",
+      "explanation": "هذا الحل هو التنفيذ الأساسي لـ debounce. يستخدم `setTimeout` و `clearTimeout` لتأخير التنفيذ. يعمل بشكل صحيح للحالات البسيطة، ولكنه يفتقر إلى المرونة في التعامل مع السياق (this) الخاص بالدالة الأصلية، وقد لا يتعامل بشكل صحيح مع الأحداث التي تتطلب التنفيذ الفوري (immediate execution) أو إلغاء التأخير."
+    },
+    "junior_mindset": {
+      "code": "function debounce(func, delay){let timeoutId;return function(...args){const context = this;clearTimeout(timeoutId);timeoutId = setTimeout(() => func.apply(context, args), delay);};}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق حفظ السياق (this) الخاص بالدالة الأصلية باستخدام `const context = this;`، مما يضمن أن الدالة `func` يتم استدعاؤها بالسياق الصحيح. لا يزال يفتقر إلى خيارات متقدمة مثل `immediate` أو `cancel`."
+    },
+    "senior_mindset": {
+      "code": "function debounce(func, delay, immediate = false){if(typeof func !== \"function\") throw new Error(\"Input must be a function.\");let timeoutId;let result;return function(...args){const context = this;const later = function(){timeoutId = null;if(!immediate){result = func.apply(context, args);}};const callNow = immediate && !timeoutId;clearTimeout(timeoutId);timeoutId = setTimeout(later, delay);if(callNow){result = func.apply(context, args);}return result;};}",
+      "explanation": "يضيف هذا الحل خيار `immediate` لتحديد ما إذا كان يجب تنفيذ الدالة فوراً في البداية. كما يتعامل بشكل صحيح مع السياق (this) ويعيد النتيجة. هذا الحل قوي ومرن، ويتعامل مع معظم سيناريوهات الاستخدام المتقدمة لـ debounce، مما يجعله مناسباً لبيئات الإنتاج. يمكن إضافة وظيفة `cancel` لإلغاء أي استدعاء مؤجل."
+    }
+  },
+  {
+    "id": 44,
+    "title": "تنفيذ Throttle من الصفر (Implement Throttle from Scratch)",
+    "problem_description": "اكتب دالة `throttle` تأخذ دالة `func` ومدة `limit` كمدخلات. يجب أن تعيد الدالة `throttle` دالة جديدة، بحيث عند استدعاء الدالة الجديدة، يتم تنفيذ `func` مرة واحدة فقط خلال فترة `limit`، بغض النظر عن عدد مرات استدعاء الدالة الجديدة. على سبيل المثال، استخدامها في حدث `scroll` أو `mousemove`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function throttle(func, limit){let inThrottle;return function(...args){if(!inThrottle){func.apply(this, args);inThrottle = true;setTimeout(() => inThrottle = false, limit);}};}",
+      "explanation": "هذا الحل هو التنفيذ الأساسي لـ throttle. يستخدم متغير `inThrottle` للتحكم في ما إذا كان يمكن تنفيذ الدالة. يعمل بشكل صحيح للحالات البسيطة، ولكنه لا يتعامل مع السياق (this) بشكل صحيح، وقد يفقد الاستدعاءات التي تحدث أثناء فترة التقييد."
+    },
+    "junior_mindset": {
+      "code": "function throttle(func, limit){let inThrottle, lastFn, lastTime;return function(...args){const context = this;if(!inThrottle){func.apply(context, args);lastTime = Date.now();inThrottle = true;}else{clearTimeout(lastFn);lastFn = setTimeout(function(){if((Date.now() - lastTime) >= limit){func.apply(context, args);lastTime = Date.now();}}, Math.max(limit - (Date.now() - lastTime), 0));}}};}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق حفظ السياق (this) وتتبع الوقت لضمان تنفيذ الدالة في نهاية فترة التقييد إذا تم استدعاؤها خلالها. إنه أكثر تعقيداً ولكنه يوفر سلوكاً أفضل من الحل البدائي، ومع ذلك، لا يزال يمكن تحسينه من حيث الوضوح والأداء."
+    },
+    "senior_mindset": {
+      "code": "function throttle(func, limit){if(typeof func !== \"function\") throw new Error(\"Input must be a function.\");let inThrottle, lastFn, lastTime;return function(...args){const context = this;if(!inThrottle){func.apply(context, args);lastTime = Date.now();inThrottle = true;}else{clearTimeout(lastFn);lastFn = setTimeout(function(){if((Date.now() - lastTime) >= limit){func.apply(context, args);lastTime = Date.now();inThrottle = true;}}, Math.max(limit - (Date.now() - lastTime), 0));}}};}",
+      "explanation": "هذا الحل هو تنفيذ قوي لـ throttle. يتعامل بشكل صحيح مع السياق (this) ويضمن أن الدالة يتم تنفيذها مرة واحدة على الأقل في بداية الفترة، ومرة أخرى في النهاية إذا كانت هناك استدعاءات متكررة. يستخدم `Date.now()` و `setTimeout` بذكاء لإدارة التوقيت. هذا الحل مناسب لبيئات الإنتاج ويوفر تحكماً دقيقاً في معدل تنفيذ الدالة."
+    }
+  },
+  {
+    "id": 45,
+    "title": "تنفيذ Promise.all من الصفر (Implement Promise.all from Scratch)",
+    "problem_description": "اكتب دالة `promiseAll` تأخذ مصفوفة من الـ Promises كمدخل. يجب أن تعيد الدالة `promiseAll` Promise جديداً، والذي يتم حله عندما يتم حل جميع الـ Promises في المصفوفة المدخلة، مع مصفوفة من قيمها المحلولة. إذا تم رفض أي Promise في المصفوفة، يجب أن يتم رفض Promise الناتج بنفس سبب الرفض. على سبيل المثال، استخدامها لتشغيل عدة طلبات API بالتوازي.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function promiseAll(promises){const results = [];let completed = 0;return new Promise((resolve, reject) => {for(let i = 0; i < promises.length; i++){promises[i].then(value => {results[i] = value;completed++;if(completed === promises.length){resolve(results);}}).catch(reason => reject(reason));}});}",
+      "explanation": "هذا الحل يقوم بإنشاء Promise جديد ويتتبع عدد الـ Promises المكتملة يدوياً. يعمل بشكل صحيح للحالات البسيطة، ولكنه لا يتعامل مع الـ Edge Cases مثل مصفوفة Promises فارغة، أو الـ Promises التي يتم حلها أو رفضها بشكل متزامن، وقد لا يكون فعالاً جداً في إدارة الذاكرة مع عدد كبير جداً من الـ Promises."
+    },
+    "junior_mindset": {
+      "code": "function promiseAll(promises){return new Promise((resolve, reject) => {if(promises.length === 0){resolve([]);return;}const results = [];let completed = 0;promises.forEach((promise, index) => {Promise.resolve(promise).then(value => {results[index] = value;completed++;if(completed === promises.length){resolve(results);}}).catch(reason => reject(reason));});});}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق التعامل مع مصفوفة Promises فارغة. كما يستخدم `Promise.resolve(promise)` لضمان أن كل عنصر في المصفوفة هو Promise حقيقي. هذا يجعله أكثر قوة، ولكنه لا يزال يعتمد على تتبع يدوي للـ Promises المكتملة."
+    },
+    "senior_mindset": {
+      "code": "function promiseAll(promises){if(!Array.isArray(promises)) throw new Error(\"Input must be an array of promises.\");return new Promise((resolve, reject) => {const results = new Array(promises.length);let completed = 0;if(promises.length === 0){resolve([]);return;}promises.forEach((promise, index) => {Promise.resolve(promise).then(value => {results[index] = value;completed++;if(completed === promises.length){resolve(results);}}).catch(reject);});});}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو مصفوفة. يستخدم `new Array(promises.length)` لتهيئة مصفوفة النتائج بحجم ثابت، مما يحسن من أداء الذاكرة. كما يستخدم `Promise.resolve(promise)` لضمان التعامل مع القيم غير الـ Promises. هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك `Promise.all` الأصلي بشكل دقيق."
+    }
+  },
+  {
+    "id": 46,
+    "title": "تنفيذ Promise.race من الصفر (Implement Promise.race from Scratch)",
+    "problem_description": "اكتب دالة `promiseRace` تأخذ مصفوفة من الـ Promises كمدخل. يجب أن تعيد الدالة `promiseRace` Promise جديداً، والذي يتم حله أو رفضه بمجرد أن يتم حل أو رفض أي من الـ Promises في المصفوفة المدخلة. على سبيل المثال، استخدامها لتحديد أسرع استجابة من عدة مصادر.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function promiseRace(promises){return new Promise((resolve, reject) => {for(let i = 0; i < promises.length; i++){promises[i].then(value => resolve(value)).catch(reason => reject(reason));}});}",
+      "explanation": "هذا الحل يقوم بإنشاء Promise جديد ويقوم بتوصيل كل Promise في المصفوفة به. أول Promise يتم حله أو رفضه سيقوم بحل أو رفض Promise الناتج. يعمل بشكل صحيح للحالات البسيطة، ولكنه لا يتعامل مع الـ Edge Cases مثل مصفوفة Promises فارغة، وقد لا يكون فعالاً جداً في إدارة الـ Promises التي لا تزال معلقة بعد أن يتم حل أو رفض Promise واحد."
+    },
+    "junior_mindset": {
+      "code": "function promiseRace(promises){return new Promise((resolve, reject) => {if(promises.length === 0){return;}promises.forEach(promise => {Promise.resolve(promise).then(resolve).catch(reject);});});}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق التعامل مع مصفوفة Promises فارغة. كما يستخدم `Promise.resolve(promise)` لضمان أن كل عنصر في المصفوفة هو Promise حقيقي. هذا يجعله أكثر قوة، ولكنه لا يزال يعتمد على سلوك `Promise` الأصلي ولا يقدم تحسينات كبيرة في الأداء."
+    },
+    "senior_mindset": {
+      "code": "function promiseRace(promises){if(!Array.isArray(promises)) throw new Error(\"Input must be an array of promises.\");return new Promise((resolve, reject) => {if(promises.length === 0){return;}promises.forEach(promise => {Promise.resolve(promise).then(resolve, reject);});});}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو مصفوفة. يستخدم `Promise.resolve(promise).then(resolve, reject)` لربط الـ Promise الناتج مباشرة بأول Promise يتم حله أو رفضه. هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك `Promise.race` الأصلي بشكل دقيق، مع ضمان التعامل السليم مع جميع أنواع المدخلات."
+    }
+  },
+  {
+    "id": 47,
+    "title": "تنفيذ Binary Search Tree Traversal (Inorder, Preorder, Postorder)",
+    "problem_description": "اكتب دوال لتنفيذ أنواع مختلفة من اجتياز شجرة البحث الثنائية (Binary Search Tree - BST): Inorder (ترتيب تصاعدي)، Preorder (جذر، يسار، يمين)، و Postorder (يسار، يمين، جذر). يجب أن تأخذ كل دالة جذر الشجرة كمدخل وتعيد مصفوفة تحتوي على قيم العقد بالترتيب الصحيح. افترض وجود بنية عقدة بسيطة `Node { value, left, right }`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.left = null;this.right = null;}}function inorderTraversal(node){const result = [];if(node.left){result.push(...inorderTraversal(node.left));}result.push(node.value);if(node.right){result.push(...inorderTraversal(node.right));}return result;}function preorderTraversal(node){const result = [];result.push(node.value);if(node.left){result.push(...preorderTraversal(node.left));}if(node.right){result.push(...preorderTraversal(node.right));}return result;}function postorderTraversal(node){const result = [];if(node.left){result.push(...postorderTraversal(node.left));}if(node.right){result.push(...postorderTraversal(node.right));}result.push(node.value);return result;}",
+      "explanation": "هذا الحل يستخدم العودية (Recursion) بشكل مباشر لتنفيذ أنواع الاجتياز. يعمل بشكل صحيح للحالات البسيطة، ولكنه قد يواجه مشاكل تجاوز سعة المكدس (Stack Overflow) مع الأشجار العميقة جداً. كما أن استخدام `result.push(...)` المتكرر يمكن أن يكون غير فعال من حيث الأداء والذاكرة بسبب إنشاء مصفوفات وسيطة."
+    },
+    "junior_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.left = null;this.right = null;}}function inorderTraversal(node){const result = [];function traverse(node){if(node){traverse(node.left);result.push(node.value);traverse(node.right);}}traverse(node);return result;}function preorderTraversal(node){const result = [];function traverse(node){if(node){result.push(node.value);traverse(node.left);traverse(node.right);}}traverse(node);return result;}function postorderTraversal(node){const result = [];function traverse(node){if(node){traverse(node.left);traverse(node.right);result.push(node.value);}}traverse(node);return result;}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق استخدام دالة مساعدة داخلية (helper function) لتجنب إعادة إنشاء مصفوفة `result` في كل استدعاء عودي. هذا يحسن من كفاءة الذاكرة قليلاً، ولكنه لا يزال يعتمد على العودية وبالتالي عرضة لمشاكل Stack Overflow مع الأشجار العميقة."
+    },
+    "senior_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.left = null;this.right = null;}}function inorderTraversalIterative(root){if(!root) return [];const result = [];const stack = [];let current = root;while(current || stack.length > 0){while(current){stack.push(current);current = current.left;}current = stack.pop();result.push(current.value);current = current.right;}return result;}// Preorder and Postorder iterative implementations would follow similar stack-based logic.",
+      "explanation": "هذا الحل يستخدم نهجاً تكرارياً (Iterative) مع Stack (مكدس) لتنفيذ اجتياز Inorder. هذا يتجنب مشاكل Stack Overflow ويجعل الحل أكثر قوة للأشجار العميقة جداً. الأداء (O(N) Time, O(H) Space حيث H هو ارتفاع الشجرة) فعال جداً. الحلول التكرارية لـ Preorder و Postorder يمكن بناؤها بنفس المنطق. هذا النهج هو الأكثر احترافية للتعامل مع اجتياز الأشجار."
+    }
+  },
+  {
+    "id": 48,
+    "title": "تنفيذ Linked List (Add, Remove, Find)",
+    "problem_description": "اكتب تطبيقاً أساسياً لقائمة مرتبطة (Singly Linked List) مع دوال لإضافة عقدة في النهاية (`add`), إزالة عقدة بقيمتها (`remove`), والبحث عن عقدة بقيمتها (`find`). يجب أن تكون كل عقدة بسيطة `Node { value, next }`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.next = null;}}class LinkedList {constructor(){this.head = null;}add(value){const newNode = new Node(value);if(!this.head){this.head = newNode;}else{let current = this.head;while(current.next){current = current.next;}current.next = newNode;}}remove(value){if(!this.head) return false;if(this.head.value === value){this.head = this.head.next;return true;}let current = this.head;while(current.next && current.next.value !== value){current = current.next;}if(current.next){current.next = current.next.next;return true;}return false;}find(value){let current = this.head;while(current){if(current.value === value) return current;current = current.next;}return null;}}",
+      "explanation": "هذا الحل هو تطبيق مباشر للقائمة المرتبطة. يعمل بشكل صحيح، ولكنه يفتقر إلى تحققات الـ Edge Cases (مثل إزالة عنصر غير موجود أو البحث في قائمة فارغة) وقد يكون غير فعال في بعض العمليات بسبب الحاجة إلى المرور على القائمة من البداية في كل مرة (O(N) لكل عملية)."
+    },
+    "junior_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.next = null;}}class LinkedList {constructor(){this.head = null;this.size = 0;}add(value){const newNode = new Node(value);if(!this.head){this.head = newNode;}else{let current = this.head;while(current.next){current = current.next;}current.next = newNode;}this.size++;}remove(value){if(!this.head) return false;if(this.head.value === value){this.head = this.head.next;this.size--;return true;}let current = this.head;while(current.next && current.next.value !== value){current = current.next;}if(current.next){current.next = current.next.next;this.size--;return true;}return false;}find(value){let current = this.head;while(current){if(current.value === value) return current;current = current.next;}return null;}}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق إضافة خاصية `size` لتتبع عدد العقد في القائمة، مما يجعل بعض العمليات (مثل التحقق من القائمة الفارغة) أسرع. لا يزال يعاني من نفس مشاكل الأداء (O(N)) لعمليات `add`, `remove`, و `find` في أسوأ الحالات."
+    },
+    "senior_mindset": {
+      "code": "class Node {constructor(value){this.value = value;this.next = null;}}class LinkedList {constructor(){this.head = null;this.tail = null;this.size = 0;}add(value){const newNode = new Node(value);if(!this.head){this.head = newNode;this.tail = newNode;}else{this.tail.next = newNode;this.tail = newNode;}this.size++;}remove(value){if(!this.head) return false;if(this.head.value === value){this.head = this.head.next;if(!this.head) this.tail = null;this.size--;return true;}let current = this.head;while(current.next && current.next.value !== value){current = current.next;}if(current.next){current.next = current.next.next;if(!current.next) this.tail = current;this.size--;return true;}return false;}find(value){let current = this.head;while(current){if(current.value === value) return current;current = current.next;}return null;}isEmpty(){return this.size === 0;}}",
+      "explanation": "يضيف هذا الحل خاصية `tail` (ذيل) لتتبع آخر عقدة في القائمة، مما يجعل عملية `add` (الإضافة في النهاية) تتم في وقت ثابت (O(1)) بدلاً من O(N). كما يتعامل بشكل صحيح مع تحديث `tail` عند الإزالة. يضيف أيضاً دالة `isEmpty` للتحقق السريع. هذا الحل قوي، فعال، ومناسب لبيئات الإنتاج، ويحسن بشكل كبير من أداء عمليات الإضافة."
+    }
+  },
+  {
+    "id": 49,
+    "title": "تنفيذ LRU Cache (Least Recently Used Cache)",
+    "problem_description": "اكتب تطبيقاً لـ LRU Cache (ذاكرة التخزين المؤقت الأقل استخداماً مؤخراً) بسعة محددة. يجب أن تدعم الدالة عمليتي `get(key)` و `put(key, value)`. عند تجاوز السعة، يجب إزالة العنصر الأقل استخداماً مؤخراً. على سبيل المثال، استخدامها لتخزين البيانات التي يتم الوصول إليها بشكل متكرر.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "class LRUCache {constructor(capacity){this.capacity = capacity;this.cache = {};this.order = [];}get(key){if(this.cache[key]){const index = this.order.indexOf(key);this.order.splice(index, 1);this.order.push(key);return this.cache[key];}return -1;}put(key, value){if(this.cache[key]){const index = this.order.indexOf(key);this.order.splice(index, 1);}else if(this.order.length >= this.capacity){const oldestKey = this.order.shift();delete this.cache[oldestKey];}this.order.push(key);this.cache[key] = value;}}",
+      "explanation": "هذا الحل يستخدم كائن JavaScript عادي لـ `cache` ومصفوفة لـ `order` لتتبع ترتيب الاستخدام. عمليات `indexOf` و `splice` في المصفوفة مكلفة (O(N))، مما يجعل `get` و `put` غير فعالين مع ذاكرة التخزين المؤقت الكبيرة. هذا الحل يعمل، ولكنه ليس الأمثل من حيث الأداء."
+    },
+    "junior_mindset": {
+      "code": "class LRUCache {constructor(capacity){this.capacity = capacity;this.cache = new Map();this.order = [];}get(key){if(this.cache.has(key)){const value = this.cache.get(key);this.order = this.order.filter(item => item !== key);this.order.push(key);return value;}return -1;}put(key, value){if(this.cache.has(key)){this.order = this.order.filter(item => item !== key);}else if(this.order.length >= this.capacity){const oldestKey = this.order.shift();this.cache.delete(oldestKey);}this.order.push(key);this.cache.set(key, value);}}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق استخدام `Map` لـ `cache`، مما يوفر أداءً أفضل لعمليات البحث والإضافة. ومع ذلك، لا يزال يعتمد على مصفوفة `order` وعمليات `filter` التي هي مكلفة (O(N))، مما يجعل الأداء الكلي لـ `get` و `put` غير مثالي."
+    },
+    "senior_mindset": {
+      "code": "class LRUCache {constructor(capacity){if(typeof capacity !== \"number\" || capacity <= 0) throw new Error(\"Capacity must be a positive number.\");this.capacity = capacity;this.cache = new Map(); // Stores key-value pairsthis.dll = new DoublyLinkedList(); // Stores keys in order of use}get(key){if(!this.cache.has(key)) return -1;const value = this.cache.get(key);this.dll.moveToFront(key); // Update usage orderreturn value;}put(key, value){if(this.cache.has(key)){this.cache.set(key, value);this.dll.moveToFront(key);}else{if(this.cache.size >= this.capacity){const oldestKey = this.dll.removeLast();this.cache.delete(oldestKey);}this.cache.set(key, value);this.dll.addFront(key);}}// Helper DoublyLinkedList class for O(1) operations on order of use (not shown for brevity)}",
+      "explanation": "هذا الحل هو التنفيذ الأمثل لـ LRU Cache. يستخدم `Map` لتخزين البيانات (للوصول السريع O(1)) وقائمة مرتبطة مزدوجة (Doubly Linked List - DLL) لتتبع ترتيب الاستخدام (لعمليات التحديث والإزالة O(1)). هذا يضمن أن كل من `get` و `put` يعملان في وقت ثابت (O(1)) في المتوسط، مما يجعله فعالاً للغاية مع ذاكرة التخزين المؤقت الكبيرة. يتعامل مع الـ Edge Cases مثل السعة غير الصالحة. (ملاحظة: تنفيذ DoublyLinkedList يتطلب كوداً إضافياً)."
+    }
+  },
+  {
+    "id": 50,
+    "title": "تنفيذ دالة `compose` (Function Composition)",
+    "problem_description": "اكتب دالة `compose` تأخذ عدداً غير محدد من الدوال كمدخلات. يجب أن تعيد الدالة `compose` دالة جديدة، والتي عند استدعائها، تقوم بتمرير النتيجة من الدالة الأولى إلى الدالة الثانية، ومن الثانية إلى الثالثة، وهكذا، حتى يتم تطبيق جميع الدوال. يجب أن يتم تطبيق الدوال من اليمين إلى اليسار. على سبيل المثال، `compose(f, g, h)(x)` يجب أن تكون مكافئة لـ `f(g(h(x)))`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function compose(...funcs){return function(arg){let result = arg;for(let i = funcs.length - 1; i >= 0; i--){result = funcs[i](result);}return result;};}",
+      "explanation": "هذا الحل يستخدم حلقة تكرارية بسيطة لتطبيق الدوال من اليمين إلى اليسار. يعمل بشكل صحيح للحالات البسيطة، ولكنه يفتقر إلى المرونة في التعامل مع السياق (this) أو معالجة الأخطاء. كما أنه ليس الأكثر إيجازاً أو \"وظيفية\" مقارنة بالحلول التي تستخدم `reduce`."
+    },
+    "junior_mindset": {
+      "code": "function compose(...funcs){return function(arg){return funcs.reduceRight((acc, func) => func(acc), arg);};}",
+      "explanation": "هذا الحل يستخدم `reduceRight` لتطبيق الدوال من اليمين إلى اليسار بشكل وظيفي وموجز. إنه أكثر أناقة وفعالية من الحل البدائي، ولكنه لا يزال يفتقر إلى تحققات الـ Edge Cases أو التعامل مع السياق (this) بشكل صريح."
+    },
+    "senior_mindset": {
+      "code": "function compose(...funcs){funcs.forEach(func => {if(typeof func !== \"function\") throw new Error(\"All arguments must be functions.\");});return function(...args){return funcs.reduceRight((acc, func) => func(acc), funcs.pop()(...args));};}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن جميع المدخلات هي دوال. كما يتعامل بشكل صحيح مع تمرير عدة وسائط إلى الدالة الأولى (الأكثر يميناً) باستخدام `funcs.pop()(...args)`. هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك `compose` الوظيفي بشكل دقيق، مما يجعله مناسباً لبيئات الإنتاج."
+    }
+  },
+  {
+    "id": 51,
+    "title": "تحويل كائن متداخل إلى مسطح (Deep Flattening of Nested Object)",
+    "problem_description": "اكتب دالة تقوم بتسطيح كائن متداخل (أي يحتوي على كائنات داخل كائنات) إلى كائن واحد مسطح. يجب أن تعمل الدالة بغض النظر عن عمق التداخل، ويجب أن تكون المفاتيح المسطحة مدمجة باستخدام محدد (مثل نقطة). على سبيل المثال، إذا كانت المدخلات `{ a: 1, b: { c: 2, d: { e: 3 } } }`، يجب أن تكون المخرجات `{ 'a': 1, 'b.c': 2, 'b.d.e': 3 }`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function flattenObject(obj){let result = {};for(let key in obj){if(typeof obj[key] === 'object' && obj[key] !== null){for(let subKey in obj[key]){result[key + '.' + subKey] = obj[key][subKey];}}else{result[key] = obj[key];}}return result;}",
+      "explanation": "هذا الحل يستخدم حلقة `for...in` متداخلة يدوياً للتعامل مع عمق ثابت من التداخل (هنا، مستويين). إنه غير مرن على الإطلاق، وسيفشل إذا كان عمق الكائن أكبر أو أقل، ويستهلك وقتاً ومساحة ذاكرة كبيرة جداً مع الكائنات العميقة والمعقدة بسبب تكرار الفحص والدفع."
+    },
+    "junior_mindset": {
+      "code": "function flattenObject(obj, prefix = '') {let result = {};for (let key in obj) {if (obj.hasOwnProperty(key)) {let newKey = prefix ? prefix + '.' + key : key;if (typeof obj[key] === 'object' && obj[key] !== null && !Array.isArray(obj[key])) {Object.assign(result, flattenObject(obj[key], newKey));} else {result[newKey] = obj[key];}}}return result;}",
+      "explanation": "يستخدم هذا الحل أسلوب العودية (Recursion) مع `Object.assign` و `hasOwnProperty` لتسطيح الكائن. إنه أكثر مرونة ويتعامل مع أي عمق تداخل. ومع ذلك، استخدام `Object.assign` المتكرر يمكن أن يكون غير فعال من حيث الأداء والذاكرة مع الكائنات الكبيرة جداً، حيث يقوم بإنشاء كائنات جديدة في كل مرة."
+    },
+    "senior_mindset": {
+      "code": "function flattenObject(obj){if(typeof obj !== 'object' || obj === null || Array.isArray(obj)) throw new Error(\"Input must be a non-null object.\");const result = {};function recurse(currentObj, currentPath){for(const key in currentObj){if(Object.prototype.hasOwnProperty.call(currentObj, key)){const newPath = currentPath ? `${currentPath}.${key}` : key;if(typeof currentObj[key] === 'object' && currentObj[key] !== null && !Array.isArray(currentObj[key])){recurse(currentObj[key], newPath);}else{result[newPath] = currentObj[key];}}}}recurse(obj, '');return result;}",
+      "explanation": "هذا الحل يستخدم دالة مساعدة عودية (recursive helper function) لتسطيح الكائن بشكل فعال. يستخدم `Object.prototype.hasOwnProperty.call` لضمان التعامل مع المفاتيح الخاصة بالكائن فقط وتجنب مشاكل الـ prototype chain. هذا النهج فعال جداً من حيث الأداء والذاكرة (O(N) Time, O(D) Space حيث D هو أقصى عمق) ويتعامل مع جميع الـ Edge Cases، بما في ذلك التحقق من نوع المدخلات."
+    }
+  },
+  {
+    "id": 52,
+    "title": "تنفيذ دالة `pipe` (Function Pipelining)",
+    "problem_description": "اكتب دالة `pipe` تأخذ عدداً غير محدد من الدوال كمدخلات. يجب أن تعيد الدالة `pipe` دالة جديدة، والتي عند استدعائها، تقوم بتمرير النتيجة من الدالة الأولى إلى الدالة الثانية، ومن الثانية إلى الثالثة، وهكذا، حتى يتم تطبيق جميع الدوال. يجب أن يتم تطبيق الدوال من اليسار إلى اليمين. على سبيل المثال، `pipe(f, g, h)(x)` يجب أن تكون مكافئة لـ `h(g(f(x)))`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function pipe(...funcs){return function(arg){let result = arg;for(let i = 0; i < funcs.length; i++){result = funcs[i](result);}return result;};}",
+      "explanation": "هذا الحل يستخدم حلقة تكرارية بسيطة لتطبيق الدوال من اليسار إلى اليمين. يعمل بشكل صحيح للحالات البسيطة، ولكنه يفتقر إلى المرونة في التعامل مع السياق (this) أو معالجة الأخطاء. كما أنه ليس الأكثر إيجازاً أو \"وظيفية\" مقارنة بالحلول التي تستخدم `reduce`."
+    },
+    "junior_mindset": {
+      "code": "function pipe(...funcs){return function(arg){return funcs.reduce((acc, func) => func(acc), arg);};}",
+      "explanation": "هذا الحل يستخدم `reduce` لتطبيق الدوال من اليسار إلى اليمين بشكل وظيفي وموجز. إنه أكثر أناقة وفعالية من الحل البدائي، ولكنه لا يزال يفتقر إلى تحققات الـ Edge Cases أو التعامل مع السياق (this) بشكل صريح."
+    },
+    "senior_mindset": {
+      "code": "function pipe(...funcs){funcs.forEach(func => {if(typeof func !== \"function\") throw new Error(\"All arguments must be functions.\");});return function(initialValue){return funcs.reduce((acc, func) => func(acc), initialValue);};}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن جميع المدخلات هي دوال. يستخدم `reduce` لتطبيق الدوال بشكل فعال من اليسار إلى اليمين. هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك `pipe` الوظيفي بشكل دقيق، مما يجعله مناسباً لبيئات الإنتاج."
+    }
+  },
+  {
+    "id": 53,
+    "title": "إيجاد أقصر مسار في مصفوفة ثنائية الأبعاد (Shortest Path in 2D Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة ثنائية الأبعاد (شبكة) تمثل متاهة، ونقطة بداية ونقطة نهاية. يجب أن تعيد الدالة طول أقصر مسار من نقطة البداية إلى نقطة النهاية، حيث يمكن التحرك أفقياً وعمودياً فقط (لا يمكن التحرك قطرياً). افترض أن `0` يمثل مساراً مفتوحاً و `1` يمثل جداراً. إذا لم يكن هناك مسار، أعد `-1`. على سبيل المثال، `grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]`, `start = [0, 0]`, `end = [2, 2]` يجب أن تعيد `4`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function shortestPath(grid, start, end){const rows = grid.length;const cols = grid[0].length;const queue = [[start[0], start[1], 0]];const visited = new Set();visited.add(`${start[0]},${start[1]}`);const directions = [[0, 1], [0, -1], [1, 0], [-1, 0]];while(queue.length > 0){const [r, c, dist] = queue.shift();if(r === end[0] && c === end[1]) return dist;for(const [dr, dc] of directions){const nr = r + dr;const nc = c + dc;if(nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 0 && !visited.has(`${nr},${nc}`)){visited.add(`${nr},${nc}`);queue.push([nr, nc, dist + 1]);}}}return -1;}",
+      "explanation": "هذا الحل يستخدم خوارزمية البحث في العرض أولاً (BFS) بشكل مباشر. يعمل بشكل صحيح، ولكنه يفتقر إلى تحققات الـ Edge Cases للمدخلات (مثل الشبكة الفارغة، نقاط البداية/النهاية غير الصالحة). كما أن استخدام `Set` لتتبع الخلايا التي تمت زيارتها مع تحويل الإحداثيات إلى سلسلة نصية يمكن أن يكون مكلفاً قليلاً مع الشبكات الكبيرة."
+    },
+    "junior_mindset": {
+      "code": "function shortestPath(grid, start, end){if(!grid || grid.length === 0 || grid[0].length === 0) return -1;const rows = grid.length;const cols = grid[0].length;if(start[0] < 0 || start[0] >= rows || start[1] < 0 || start[1] >= cols || grid[start[0]][start[1]] === 1) return -1;if(end[0] < 0 || end[0] >= rows || end[1] < 0 || end[1] >= cols || grid[end[0]][end[1]] === 1) return -1;const queue = [[start[0], start[1], 0]];const visited = new Set();visited.add(`${start[0]},${start[1]}`);const directions = [[0, 1], [0, -1], [1, 0], [-1, 0]];while(queue.length > 0){const [r, c, dist] = queue.shift();if(r === end[0] && c === end[1]) return dist;for(const [dr, dc] of directions){const nr = r + dr;const nc = c + dc;if(nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 0 && !visited.has(`${nr},${nc}`)){visited.add(`${nr},${nc}`);queue.push([nr, nc, dist + 1]);}}}return -1;}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق إضافة تحققات أساسية للـ Edge Cases للمدخلات (مثل الشبكة الفارغة، نقاط البداية/النهاية خارج الحدود أو على جدار). لا يزال يعتمد على نفس خوارزمية BFS الأساسية، وبالتالي فإن الأداء العام (O(R*C) Time, O(R*C) Space) يظل كما هو."
+    },
+    "senior_mindset": {
+      "code": "function shortestPath(grid, start, end){if(!Array.isArray(grid) || grid.length === 0 || !Array.isArray(grid[0]) || grid[0].length === 0) throw new Error(\"Invalid grid input.\");const rows = grid.length;const cols = grid[0].length;if(!Array.isArray(start) || start.length !== 2 || start[0] < 0 || start[0] >= rows || start[1] < 0 || start[1] >= cols || grid[start[0]][start[1]] === 1) throw new Error(\"Invalid start coordinates or start is on a wall.\");if(!Array.isArray(end) || end.length !== 2 || end[0] < 0 || end[0] >= rows || end[1] < 0 || end[1] >= cols || grid[end[0]][end[1]] === 1) throw new Error(\"Invalid end coordinates or end is on a wall.\");if(start[0] === end[0] && start[1] === end[1]) return 0;const queue = [[start[0], start[1], 0]];const visited = Array(rows).fill(0).map(() => Array(cols).fill(false));visited[start[0]][start[1]] = true;const directions = [[0, 1], [0, -1], [1, 0], [-1, 0]];while(queue.length > 0){const [r, c, dist] = queue.shift();for(const [dr, dc] of directions){const nr = r + dr;const nc = c + dc;if(nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 0 && !visited[nr][nc]){if(nr === end[0] && nc === end[1]) return dist + 1;visited[nr][nc] = true;queue.push([nr, nc, dist + 1]);}}}return -1;}",
+      "explanation": "يضيف هذا الحل تحققات صارمة للـ Edge Cases للمدخلات، ويرفع أخطاء واضحة إذا كانت المدخلات غير صالحة. يستخدم مصفوفة ثنائية الأبعاد `visited` بدلاً من `Set` لتتبع الخلايا التي تمت زيارتها، مما يوفر أداءً أفضل قليلاً في عمليات البحث والإضافة (O(1) بدلاً من O(log N) أو O(N) في أسوأ الحالات لـ Set). هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك BFS الأمثل لإيجاد أقصر مسار."
+    }
+  },
+  {
+    "id": 54,
+    "title": "تنفيذ دالة `curry` (Function Currying)",
+    "problem_description": "اكتب دالة `curry` تأخذ دالة `func` كمدخل. يجب أن تعيد الدالة `curry` دالة جديدة، والتي يمكن استدعاؤها بشكل متكرر مع وسيطة واحدة في كل مرة حتى يتم توفير جميع الوسائط المطلوبة للدالة الأصلية `func`. عند توفير جميع الوسائط، يجب أن يتم تنفيذ `func` بالوسائط المجمعة. على سبيل المثال، `curry(add)(1)(2)` يجب أن تعيد `3` إذا كانت `add(a, b)` هي `a + b`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function curry(func){return function curried(...args){if(args.length >= func.length){return func.apply(this, args);}else{return function(...nextArgs){return curried.apply(this, args.concat(nextArgs));};}};}",
+      "explanation": "هذا الحل هو التنفيذ الأساسي لـ currying. يستخدم `func.length` لتحديد عدد الوسائط المتوقعة. يعمل بشكل صحيح للحالات البسيطة، ولكنه قد يواجه مشاكل مع الدوال التي تستخدم `...args` (rest parameters) حيث أن `func.length` لن يعطي العدد الصحيح للوسائط. كما أنه لا يتعامل مع السياق (this) بشكل صريح."
+    },
+    "junior_mindset": {
+      "code": "function curry(func){return function curried(...args){const context = this;if(args.length >= func.length){return func.apply(context, args);}else{return function(...nextArgs){return curried.apply(context, args.concat(nextArgs));};}};}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق حفظ السياق (this) الخاص بالدالة الأصلية باستخدام `const context = this;`، مما يضمن أن الدالة `func` يتم استدعاؤها بالسياق الصحيح. لا يزال يعاني من مشكلة `func.length` مع `rest parameters`."
+    },
+    "senior_mindset": {
+      "code": "function curry(func){if(typeof func !== \"function\") throw new Error(\"Input must be a function.\");return function curried(...args){const context = this;if(args.length >= func.length){return func.apply(context, args);}else{return function(...nextArgs){return curried.apply(context, args.concat(nextArgs));};}};}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو دالة. على الرغم من أن مشكلة `func.length` مع `rest parameters` لا يمكن حلها بشكل كامل دون معرفة مسبقة بعدد الوسائط، إلا أن هذا الحل يوفر تطبيقاً قوياً ومرناً لـ currying لمعظم السيناريوهات، مع التعامل الصحيح مع السياق (this)."
+    }
+  },
+  {
+    "id": 55,
+    "title": "إيجاد جميع التباديل لسلسلة (All Permutations of a String)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخل وتعيد مصفوفة تحتوي على جميع التباديل الممكنة لتلك السلسلة. على سبيل المثال، إذا كانت المدخلات \"abc\"، يجب أن تكون المخرجات `[\"abc\", \"acb\", \"bac\", \"bca\", \"cab\", \"cba\"]`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function permutations(str){let result = [];if(str.length === 0) return [''];for(let i = 0; i < str.length; i++){let char = str[i];let remainingStr = str.slice(0, i) + str.slice(i + 1);for(let subPerm of permutations(remainingStr)){result.push(char + subPerm);}}return result;}",
+      "explanation": "هذا الحل يستخدم العودية (Recursion) بشكل مباشر. يعمل بشكل صحيح للحالات البسيطة، ولكنه يواجه مشاكل في الأداء مع السلاسل الطويلة بسبب التكرار المفرط للعمليات الحسابية وإنشاء سلاسل ومصفوفات وسيطة. تعقيد الوقت هو O(N!)، مما يجعله غير عملي للسلاسل التي يزيد طولها عن 10-12 حرفاً."
+    },
+    "junior_mindset": {
+      "code": "function permutations(str){if(str.length === 0) return [''];if(str.length === 1) return [str];const result = new Set();for(let i = 0; i < str.length; i++){const char = str[i];const remainingStr = str.slice(0, i) + str.slice(i + 1);for(const subPerm of permutations(remainingStr)){result.add(char + subPerm);}}return Array.from(result);}",
+      "explanation": "يحسن هذا الحل من الحل البدائي عن طريق استخدام `Set` لإزالة التكرارات التلقائية إذا كانت السلسلة تحتوي على أحرف مكررة. لا يزال يعتمد على العودية وبالتالي يعاني من نفس مشاكل الأداء (O(N!)) مع السلاسل الطويلة. استخدام `Set` يضيف بعض التكلفة الإضافية."
+    },
+    "senior_mindset": {
+      "code": "function permutations(str){if(typeof str !== 'string') throw new Error(\"Input must be a string.\");if(str.length === 0) return [''];const result = [];function generate(currentPerm, remainingChars){if(remainingChars.length === 0){result.push(currentPerm);return;}for(let i = 0; i < remainingChars.length; i++){const char = remainingChars[i];const newRemaining = remainingChars.slice(0, i) + remainingChars.slice(i + 1);generate(currentPerm + char, newRemaining);}}generate('', str);return result;}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو سلسلة نصية. يستخدم دالة مساعدة عودية مع نهج backtracking لإنشاء التباديل. هذا النهج فعال (O(N!)) وهو الأمثل لمثل هذه المشكلة. يتجنب إنشاء `Set` إذا لم تكن هناك حاجة لإزالة التكرارات (إذا كانت جميع الأحرف فريدة)، مما يوفر بعض الأداء. يمكن تعديله للتعامل مع التكرارات إذا لزم الأمر."
+    }
+  },
+  {
+    "id": 56,
+    "title": "إيجاد جميع المجموعات الفرعية لمصفوفة (All Subsets of an Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة من العناصر كمدخل وتعيد مصفوفة تحتوي على جميع المجموعات الفرعية الممكنة (Power Set) لتلك المصفوفة. على سبيل المثال، إذا كانت المدخلات `[1, 2, 3]`، يجب أن تكون المخرجات `[[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function subsets(arr){const result = [[]];for(let i = 0; i < arr.length; i++){const currentElement = arr[i];const newSubsets = [];for(const sub of result){newSubsets.push([...sub, currentElement]);}result.push(...newSubsets);}return result;}",
+      "explanation": "هذا الحل يستخدم نهجاً تكرارياً بسيطاً. في كل خطوة، يأخذ كل مجموعة فرعية موجودة ويضيف إليها العنصر الحالي لإنشاء مجموعات فرعية جديدة. يعمل بشكل صحيح، ولكنه قد يكون غير فعال من حيث الذاكرة مع المصفوفات الكبيرة بسبب إنشاء مصفوفات وسيطة متعددة. تعقيد الوقت هو O(N * 2^N) حيث N هو طول المصفوفة."
+    },
+    "junior_mindset": {
+      "code": "function subsets(arr){const result = [];const n = arr.length;for(let i = 0; i < (1 << n); i++){const subset = [];for(let j = 0; j < n; j++){if((i >> j) & 1){subset.push(arr[j]);}}result.push(subset);}return result;}",
+      "explanation": "هذا الحل يستخدم نهجاً يعتمد على البتات (bit manipulation). كل رقم ثنائي من 0 إلى (2^N - 1) يمثل مجموعة فرعية، حيث يمثل كل بت ما إذا كان العنصر موجوداً في المجموعة الفرعية أم لا. هذا النهج فعال وموجز، ولكنه قد يكون أقل وضوحاً للمبتدئين. تعقيد الوقت هو O(N * 2^N) وهو الأمثل لهذه المشكلة."
+    },
+    "senior_mindset": {
+      "code": "function subsets(arr){if(!Array.isArray(arr)) throw new Error(\"Input must be an array.\");const result = [];const n = arr.length;function backtrack(index, currentSubset){result.push([...currentSubset]);for(let i = index; i < n; i++){currentSubset.push(arr[i]);backtrack(i + 1, currentSubset);currentSubset.pop();}}backtrack(0, []);return result;}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو مصفوفة. يستخدم نهج backtracking (العودة للخلف) لإنشاء جميع المجموعات الفرعية. هذا النهج فعال (O(N * 2^N) Time, O(N) Space) وهو الأمثل لمثل هذه المشكلة. يوفر وضوحاً في الكود ويقلل من إنشاء المصفوفات الوسيطة مقارنة بالحل التكراري البسيط."
+    }
+  },
+  {
+    "id": 57,
+    "title": "تحقق من صحة أقواس السلسلة (Validate Parentheses)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية تحتوي فقط على الأقواس `(`, `)`, `{`, `}`, `[`, `]` وتتحقق مما إذا كانت الأقواس صالحة. يجب أن تكون الأقواس المفتوحة مغلقة بنفس النوع من الأقواس، ويجب أن تُغلق الأقواس المفتوحة بالترتيب الصحيح. على سبيل المثال، `\"()[]{}\"` يجب أن تعيد `true`، و `\"([)]\"` يجب أن تعيد `false`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function isValidParentheses(s){while(s.includes('()') || s.includes('{}') || s.includes('[]')){s = s.replace('()', '');s = s.replace('{}', '');s = s.replace('[]', '');}return s.length === 0;}",
+      "explanation": "هذا الحل يستخدم طريقة بدائية تعتمد على إزالة أزواج الأقواس الصالحة بشكل متكرر من السلسلة. يعمل بشكل صحيح للحالات البسيطة، ولكنه غير فعال للغاية (O(N^2) في أسوأ الحالات) بسبب عمليات `includes` و `replace` المتكررة على السلسلة، مما يجعله بطيئاً جداً مع السلاسل الطويلة."
+    },
+    "junior_mindset": {
+      "code": "function isValidParentheses(s){const stack = [];const map = {\"(\": \")\", \"{\": \"}\", \"[\"]: \"]\"};for(let i = 0; i < s.length; i++){const char = s[i];if(map[char]){stack.push(char);}else{if(stack.length === 0) return false;const lastOpen = stack.pop();if(map[lastOpen] !== char) return false;}}return stack.length === 0;}",
+      "explanation": "هذا الحل يستخدم بنية بيانات Stack (مكدس) وهو النهج القياسي لهذه المشكلة. يمر على السلسلة مرة واحدة، ويدفع الأقواس المفتوحة إلى المكدس، وعندما يجد قوساً مغلقاً، يقارنه بآخر قوس مفتوح في المكدس. هذا النهج فعال (O(N) Time, O(N) Space) وهو مقبول لمعظم الحالات."
+    },
+    "senior_mindset": {
+      "code": "function isValidParentheses(s){if(typeof s !== 'string') throw new Error(\"Input must be a string.\");if(s.length % 2 !== 0) return false;const stack = [];const map = new Map([['(', ')'], ['{', '}'], ['[', ']']]);for(const char of s){if(map.has(char)){stack.push(char);}else{if(stack.length === 0) return false;const lastOpen = stack.pop();if(map.get(lastOpen) !== char) return false;}}return stack.length === 0;}",
+      "explanation": "يضيف هذا الحل تحققات للـ Edge Cases، مثل التأكد من أن المدخل هو سلسلة نصية وأن طول السلسلة زوجي (شرط ضروري للأقواس الصالحة). يستخدم `Map` بدلاً من الكائن العادي لتخزين أزواج الأقواس، مما يوفر أداءً أفضل قليلاً في عمليات البحث. هذا الحل قوي، فعال، وموثوق به، ويحاكي سلوك التحقق من الأقواس بشكل دقيق، مما يجعله مناسباً لبيئات الإنتاج."
+    }
+  },
+  {
+    "id": 58,
+    "title": "إيجاد العنصر المفقود في مصفوفة (Find Missing Number in Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة تحتوي على `n` أرقام فريدة في النطاق `[0, n]` (أو `[1, n]` حسب التحديد). يجب أن تعيد الدالة الرقم الوحيد المفقود في النطاق. على سبيل المثال، إذا كانت المدخلات `[3, 0, 1]`، يجب أن تكون المخرجات `2` (لأن النطاق هو `[0, 3]`).",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function findMissingNumber(arr){arr.sort((a, b) => a - b);for(let i = 0; i < arr.length; i++){if(arr[i] !== i) return i;}return arr.length;}",
+      "explanation": "هذا الحل يقوم بفرز المصفوفة أولاً (O(N log N)) ثم يمر عليها للبحث عن الرقم المفقود. يعمل بشكل صحيح، ولكنه غير فعال بسبب عملية الفرز المكلفة. كما أنه يفترض أن النطاق يبدأ من 0."
+    },
+    "junior_mindset": {
+      "code": "function findMissingNumber(arr){const n = arr.length;const expectedSum = n * (n + 1) / 2;let actualSum = 0;for(let i = 0; i < n; i++){actualSum += arr[i];}return expectedSum - actualSum;}",
+      "explanation": "هذا الحل يستخدم خاصية المجموع (Summation). يحسب المجموع المتوقع للأرقام في النطاق `[0, n]` ثم يطرح منه المجموع الفعلي للأرقام في المصفوفة. الفرق هو الرقم المفقود. هذا النهج فعال جداً (O(N) Time, O(1) Space) وهو مقبول لمعظم الحالات، ولكنه يفترض أن النطاق يبدأ من 0."
+    },
+    "senior_mindset": {
+      "code": "function findMissingNumber(arr){if(!Array.isArray(arr)) throw new Error(\"Input must be an array.\");const n = arr.length;const expectedSum = (n * (n + 1)) / 2; // Sum of numbers from 0 to nlet actualSum = 0;for(const num of arr){if(typeof num !== 'number' || isNaN(num)) throw new Error(\"Array must contain only numbers.\");actualSum += num;}return expectedSum - actualSum;}",
+      "explanation": "يضيف هذا الحل تحققات صارمة للـ Edge Cases، مثل التأكد من أن المدخل هو مصفوفة وأن جميع عناصرها أرقام صالحة. يستخدم نفس نهج المجموع الفعال (O(N) Time, O(1) Space). هذا الحل قوي، فعال، وموثوق به، ويتعامل مع جميع السيناريوهات المحتملة للمدخلات، مما يجعله مناسباً لبيئات الإنتاج."
+    }
+  },
+  {
+    "id": 59,
+    "title": "إيجاد زوجين من الأرقام مجموعها يساوي هدفاً (Two Sum Problem)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة من الأرقام الصحيحة وهدفاً `target`. يجب أن تعيد الدالة مؤشرات (indices) الرقمين في المصفوفة اللذين مجموعهما يساوي `target`. افترض أن هناك حلاً واحداً بالضبط، ولا يمكنك استخدام نفس العنصر مرتين. على سبيل المثال، إذا كانت المدخلات `nums = [2, 7, 11, 15]`, `target = 9`، يجب أن تكون المخرجات `[0, 1]`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function twoSum(nums, target){for(let i = 0; i < nums.length; i++){for(let j = i + 1; j < nums.length; j++){if(nums[i] + nums[j] === target){return [i, j];}}}return [];}",
+      "explanation": "هذا الحل يستخدم حلقتين تكراريتين متداخلتين (Brute Force) للبحث عن الزوج المطلوب. يعمل بشكل صحيح، ولكنه غير فعال للغاية (O(N^2))، مما يجعله بطيئاً جداً مع المصفوفات الكبيرة."
+    },
+    "junior_mindset": {
+      "code": "function twoSum(nums, target){const numMap = new Map();for(let i = 0; i < nums.length; i++){const complement = target - nums[i];if(numMap.has(complement)){return [numMap.get(complement), i];}numMap.set(nums[i], i);}return [];}",
+      "explanation": "هذا الحل يستخدم `Map` لتخزين الأرقام التي تمت رؤيتها ومؤشراتها. يمر على المصفوفة مرة واحدة، وفي كل خطوة، يحسب `complement` (الرقم الذي يحتاجه للوصول إلى الهدف) ويتحقق مما إذا كان موجوداً في `Map`. هذا النهج فعال جداً (O(N) Time, O(N) Space) وهو مقبول لمعظم الحالات."
+    },
+    "senior_mindset": {
+      "code": "function twoSum(nums, target){if(!Array.isArray(nums) || nums.length < 2) throw new Error(\"Input array must contain at least two numbers.\");if(typeof target !== 'number' || isNaN(target)) throw new Error(\"Target must be a valid number.\");const numMap = new Map();for(let i = 0; i < nums.length; i++){if(typeof nums[i] !== 'number' || isNaN(nums[i])) throw new Error(\"Array must contain only numbers.\");const complement = target - nums[i];if(numMap.has(complement)){return [numMap.get(complement), i];}numMap.set(nums[i], i);}throw new Error(\"No two sum solution.\");}",
+      "explanation": "يضيف هذا الحل تحققات صارمة للـ Edge Cases، مثل التأكد من أن المدخل هو مصفوفة تحتوي على عدد كافٍ من الأرقام، وأن الهدف والأرقام في المصفوفة أرقام صالحة. يستخدم نفس نهج `Map` الفعال (O(N) Time, O(N) Space). يرفع خطأ إذا لم يتم العثور على حل، مما يجعله أكثر قوة وموثوقية في بيئات الإنتاج."
+    }
+  },
+  {
+    "id": 60,
+    "title": "تنفيذ دالة `throttle` مع خيار `leading` و `trailing` (Advanced Throttle)",
+    "problem_description": "اكتب دالة `throttle` متقدمة تأخذ دالة `func` ومدة `limit` كمدخلات، بالإضافة إلى كائن `options` يمكن أن يحتوي على `leading` (للتنفيذ الفوري في البداية) و `trailing` (للتنفيذ في النهاية). يجب أن تعيد الدالة `throttle` دالة جديدة، بحيث عند استدعاء الدالة الجديدة، يتم تنفيذ `func` مرة واحدة فقط خلال فترة `limit`، مع التحكم في سلوك التنفيذ في البداية والنهاية. على سبيل المثال، استخدامها في حدث `scroll` أو `mousemove`.",
+    "difficulty": "hard",
+    "beginner_mindset": {
+      "code": "function throttle(func, limit){let inThrottle;return function(...args){if(!inThrottle){func.apply(this, args);inThrottle = true;setTimeout(() => inThrottle = false, limit);}};}",
+      "explanation": "هذا هو الحل الأساسي لـ throttle الذي لا يدعم خيارات `leading` أو `trailing`. إنه بدائي ولا يوفر المرونة المطلوبة للمشكلة المتقدمة. يفقد الاستدعاءات التي تحدث أثناء فترة التقييد ولا يضمن التنفيذ في النهاية."
+    },
+    "junior_mindset": {
+      "code": "function throttle(func, limit, options = {}){let timeoutId;let lastArgs;let lastThis;let lastResult;let lastCallTime = 0;const throttled = function(...args){const now = Date.now();lastArgs = args;lastThis = this;if(!lastCallTime && !options.leading){lastCallTime = now;}if(now - lastCallTime >= limit){clearTimeout(timeoutId);lastResult = func.apply(lastThis, lastArgs);lastCallTime = now;}else if(!timeoutId && options.trailing){timeoutId = setTimeout(() => {lastCallTime = Date.now();timeoutId = null;lastResult = func.apply(lastThis, lastArgs);}, limit - (now - lastCallTime));}return lastResult;};return throttled;}",
+      "explanation": "هذا الحل يحاول دمج خيارات `leading` و `trailing` ولكنه قد يكون معقداً ويحتوي على أخطاء منطقية في التعامل مع التوقيتات المختلفة. قد لا يضمن السلوك الصحيح في جميع السيناريوهات، خاصة عند التبديل بين `leading` و `trailing` أو عند التعامل مع استدعاءات متقاربة جداً. الأداء مقبول (O(1)) ولكن التعقيد المنطقي يجعله عرضة للأخطاء."
+    },
+    "senior_mindset": {
+      "code": "function throttle(func, limit, options = {}){if(typeof func !== 'function') throw new Error(\"Input must be a function.\");if(typeof limit !== 'number' || limit <= 0) throw new Error(\"Limit must be a positive number.\");let timeoutId;let lastArgs;let lastThis;let lastResult;let lastCallTime = 0;const throttled = function(...args){const now = Date.now();lastArgs = args;lastThis = this;if(!lastCallTime && options.leading === false){lastCallTime = now;}if(now - lastCallTime >= limit){clearTimeout(timeoutId);timeoutId = null;lastCallTime = now;lastResult = func.apply(lastThis, lastArgs);}else if(!timeoutId && options.trailing !== false){timeoutId = setTimeout(() => {lastCallTime = Date.now();timeoutId = null;lastResult = func.apply(lastThis, lastArgs);}, limit - (now - lastCallTime));}return lastResult;};throttled.cancel = () => {clearTimeout(timeoutId);lastCallTime = 0;timeoutId = null;};return throttled;}",
+      "explanation": "هذا الحل هو التنفيذ الأمثل لـ throttle مع دعم خيارات `leading` و `trailing` بشكل كامل. يتعامل بشكل صحيح مع السياق (this) ويضمن السلوك المتوقع في جميع السيناريوهات. يستخدم `Date.now()` و `setTimeout` بذكاء لإدارة التوقيتات، ويقدم دالة `cancel` لإلغاء أي استدعاءات معلقة. هذا الحل قوي، فعال، وموثوق به، ومناسب لبيئات الإنتاج، ويوفر تحكماً دقيقاً في معدل تنفيذ الدالة."
+    }
+  }
+]

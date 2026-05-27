@@ -1,0 +1,96 @@
+{
+  "file_id": "frontend_libraries_guide",
+  "title": "معسكر الأدوات والمكتبات الخارقة: أسلحة السينيور السرية",
+  "total_xp": 5000,
+  "description": "الفريم ورك لوحده مش كفاية في المشاريع الكبيرة. هنا هنتعلم الأسلحة والمكتبات اللي بتخليك تدير الداتا، الكاش، الأداء، والأنيميشن زي المحترفين في الشركات العالمية.",
+  "categories": [
+    {
+      "category_id": "state_management",
+      "category_name": "إدارة الحالة المتقدمة (State Management)",
+      "lessons": [
+        {
+          "lesson_id": "state_management_1_1",
+          "title": "Redux Toolkit: وحش إدارة الحالة للشركات الكبيرة",
+          "content": "فاكر زمان لما كنت بتكتب 50 سطر كود عشان تعدل عداد بسيط بـ Redux العادي؟ انسى! Redux Toolkit جه عشان يخلصنا من العذاب ده. بيوفرلك أدوات جاهزة زي `createSlice` و `configureStore` بتخليك تكتب كود أقل بكتير، وأكثر تنظيمًا. ده الحل الأمثل للمشاريع الضخمة اللي فيها داتا كتير ومعقدة. مفيش هزار هنا، هندسة بيور!",
+          "pro_tip": "Redux Toolkit هو الـ Standard في الشركات الكبيرة. لو عايز تبقى سينيور بجد، لازم تكون فاهمه كويس. متخافش من تعقيداته الأولية، هو بيوفر عليك بلاوي على المدى الطويل.",
+          "xp_reward": 350,
+          "code_snippet": "'''javascript\n// store.js\nimport { configureStore, createSlice } from '@reduxjs/toolkit';\n\nconst counterSlice = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    increment: (state) => {\n      state.value += 1;\n    },\n    decrement: (state) => {\n      state.value -= 1;\n    },\n  },\n});\n\nexport const { increment, decrement } = counterSlice.actions;\n\nexport const store = configureStore({\n  reducer: {\n    counter: counterSlice.reducer,\n  },\n});\n\n// component.js (مثال استخدام في React)\nimport React from 'react';\nimport { useSelector, useDispatch } from 'react-redux';\nimport { increment, decrement } from './store';\n\nfunction Counter() {\n  const count = useSelector((state) => state.counter.value);\n  const dispatch = useDispatch();\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => dispatch(increment())}>Increment</button>\n      <button onClick={() => dispatch(decrement())}>Decrement</button>\n    </div>\n  );\n}\n'''"
+        },
+        {
+          "lesson_id": "state_management_1_2",
+          "title": "Zustand: السهل الممتنع والخفيف لإدارة الحالة",
+          "content": "لو Redux Toolkit حسيت إنه تقيل عليك أو مشروعك مش محتاج كل التعقيدات دي، يبقى Zustand هو حبيبك الجديد. مكتبة خفيفة، سريعة، وبتخليك تدير الحالة بمنتهى السهولة. سطرين كود وتلاقي الـ Store بتاعك جاهز وبيشتغل زي الفل. ده اللي بيخلص في ثانية ومبيوجعش الدماغ!",
+          "pro_tip": "Zustand مثالي للمشاريع اللي عايز تنجز فيها بسرعة أو لو بتحب فلسفة الكود النظيف والبسيط. متستهونش بيه، ممكن يعمل شغل وحوش في المشاريع الكبيرة كمان.",
+          "xp_reward": 400,
+          "code_snippet": "'''javascript\n// store.js\nimport { create } from 'zustand';\n\nexport const useCounterStore = create((set) => ({\n  count: 0,\n  increment: () => set((state) => ({ count: state.count + 1 })),\n  decrement: () => set((state) => ({ count: state.count - 1 })),\n}));\n\n// component.js (مثال استخدام في React)\nimport React from 'react';\nimport { useCounterStore } from './store';\n\nfunction Counter() {\n  const { count, increment, decrement } = useCounterStore();\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={increment}>Increment</button>\n      <button onClick={decrement}>Decrement</button>\n    </div>\n  );\n}\n'''"
+        }
+      ]
+    },
+    {
+      "category_id": "data_fetching",
+      "category_name": "ترويض الـ APIs والكاش (Data Fetching)",
+      "lessons": [
+        {
+          "lesson_id": "data_fetching_2_1",
+          "title": "TanStack Query (React Query): الكاش السحري اللي بيقضي على عذاب الـ useEffect",
+          "content": "كم مرة كتبت `useEffect` عشان تجيب داتا من API وتعمل `loading` و `error` و `data`؟ كتير صح؟ TanStack Query (أو React Query زمان) جه عشان يخلصك من الكابوس ده. بيوفرلك الكاش السحري، إعادة جلب البيانات في الخلفية، التحديث التلقائي، وكل ده بكود قليل جداً. ده اللي بيخليك تركز على الـ UI مش على إدارة الـ Fetching.",
+          "pro_tip": "لو لسه بتستخدم `useEffect` عشان تجيب داتا، يبقى فاتك كتير! TanStack Query هيغير طريقة تفكيرك في التعامل مع الـ APIs. استثمر وقتك في تعلمه، هيوفر عليك أضعاف الوقت ده بعدين.",
+          "xp_reward": 450,
+          "code_snippet": "'''javascript\n// App.js\nimport React from 'react';\nimport { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';\n\nconst queryClient = new QueryClient();\n\nfunction Todos() {\n  const { isLoading, error, data } = useQuery({\n    queryKey: ['todos'],\n    queryFn: () =>\n      fetch('https://jsonplaceholder.typicode.com/todos').then((res) =>\n        res.json(),\n      ),\n  });\n\n  if (isLoading) return 'Loading...';\n  if (error) return 'An error has occurred: ' + error.message;\n\n  return (\n    <div>\n      <h1>Todos</h1>\n      {data.map((todo) => (\n        <p key={todo.id}>{todo.title}</p>\n      ))}\n    </div>\n  );\n}\n\nexport default function App() {\n  return (\n    <QueryClientProvider client={queryClient}>\n      <Todos />\n    </QueryClientProvider>\n  );\n}\n'''"
+        },
+        {
+          "lesson_id": "data_fetching_2_2",
+          "title": "الـ Mutations والـ Optimistic Updates: لما تحب تعمل شغل جامد",
+          "content": "مش بس بتجيب داتا، كمان بتعدل عليها! TanStack Query بيوفرلك `useMutation` عشان تبعت داتا للـ Backend وتعدل عليها. والأحلى من كده، الـ Optimistic Updates. يعني إيه؟ يعني لما تعمل تعديل، الـ UI بيتحدث كأن التعديل حصل خلاص، حتى لو الـ Backend لسه مرجعش رد. ده بيخلي تجربة المستخدم سلسة جداً ومفيش أي تأخير. صياعة برمجية على أصولها!",
+          "pro_tip": "الـ Optimistic Updates دي بتفرق معاك جداً في تجربة المستخدم. بس خلي بالك، لازم تكون عامل حسابك لو الـ Backend رجع بـ Error، عشان ترجع الـ UI للحالة الأصلية. هندسة بيور.",
+          "xp_reward": 500,
+          "code_snippet": "'''javascript\n// App.js\nimport React from 'react';\nimport { QueryClient, QueryClientProvider, useMutation, useQueryClient } from '@tanstack/react-query';\n\nconst queryClient = new QueryClient();\n\nfunction AddTodo() {\n  const queryClient = useQueryClient();\n  const mutation = useMutation({\n    mutationFn: (newTodo) => {\n      return fetch('https://jsonplaceholder.typicode.com/todos', {\n        method: 'POST',\n        body: JSON.stringify(newTodo),\n        headers: {\n          'Content-type': 'application/json; charset=UTF-8',\n        },\n      }).then((res) => res.json());\n    },\n    onSuccess: () => {\n      // Invalidate and refetch\n      queryClient.invalidateQueries({ queryKey: ['todos'] });\n    },\n  });\n\n  return (\n    <div>\n      <button\n        onClick={() => {\n          mutation.mutate({\n            id: Date.now(),\n            title: 'New Todo',\n            completed: false,\n            userId: 1,\n          });\n        }}\n      >\n        Add Todo\n      </button>\n      {mutation.isPending ? 'Adding...' : ''}\n      {mutation.isError ? <div>An error occurred: {mutation.error.message}</div> : null}\n      {mutation.isSuccess ? <div>Todo added!</div> : null}\n    </div>\n  );\n}\n\nexport default function App() {\n  return (\n    <QueryClientProvider client={queryClient}>\n      <AddTodo />\n    </QueryClientProvider>\n  );\n}\n'''"
+        }
+      ]
+    },
+    {
+      "category_id": "ui_styling",
+      "category_name": "هندسة الواجهات والـ UI (Styling & Components)",
+      "lessons": [
+        {
+          "lesson_id": "ui_styling_3_1",
+          "title": "Tailwind CSS: فلسفة الـ Utility-First اللي هتغير حياتك",
+          "content": "لو لسه بتكتب CSS من الصفر أو بتستخدم Bootstrap، يبقى فاتك كتير! Tailwind CSS جه عشان يخلصك من كابوس الـ Class Names المعقدة والـ CSS اللي مبيتعدلش. بفلسفة الـ Utility-First، بتكتب الـ Styles بتاعتك مباشرة في الـ HTML كـ Classes صغيرة ومحددة. ده بيخلي الـ Styling أسرع، أسهل في الصيانة، وأكثر مرونة. هتلاقي نفسك بتعمل تصميمات جامدة في وقت قياسي.",
+          "pro_tip": "في الأول ممكن تحس إن الـ HTML بقى زحمة بالـ Classes، بس صدقني، لما تتعود عليها مش هتقدر تستغنى عنها. بتوفر عليك وقت ومجهود كبير جداً، وبتخلي الـ Styling بتاعك Consistent.",
+          "xp_reward": 550,
+          "code_snippet": "'''html\n<div class=\"bg-blue-500 text-white p-4 rounded-lg shadow-lg max-w-sm mx-auto mt-10\">\n  <h1 class=\"text-2xl font-bold mb-2\">أهلاً بك في إيزي كود!</h1>\n  <p class=\"text-lg\">ده مثال بسيط باستخدام Tailwind CSS.</p>\n  <button class=\"mt-4 bg-white text-blue-500 px-4 py-2 rounded hover:bg-gray-100 transition-colors duration-300\">\n    اضغط هنا\n  </button>\n</div>\n'''"
+        },
+        {
+          "lesson_id": "ui_styling_3_2",
+          "title": "Shadcn UI / Material UI: الـ Components الجاهزة اللي بتوفر وقتك",
+          "content": "مش كل مرة هتعمل الـ Button أو الـ Modal من الصفر! مكتبات الـ UI Components زي Shadcn UI أو Material UI بتوفرلك مجموعة كبيرة من الـ Components الجاهزة اللي تقدر تستخدمها مباشرة في مشروعك. ده بيوفر عليك وقت ومجهود خرافي، وبيخلي الـ UI بتاعك شكله احترافي ومتناسق. Shadcn UI بالذات، بيوفرلك الـ Code بتاع الـ Components عشان تعدل عليه براحتك، يعني بتاخد الجاهز وتفصله على مقاسك.",
+          "pro_tip": "استخدم الـ UI Component Libraries بحكمة. متخدش أي Component وخلاص، اختار اللي يناسب تصميم مشروعك واحتياجاته. Shadcn UI بيدي مرونة أكبر عشان تقدر تعدل على الكود مباشرة.",
+          "xp_reward": 600,
+          "code_snippet": "'''typescript\n// مثال على استخدام Button من Material UI (افتراضي)\nimport React from 'react';\nimport Button from '@mui/material/Button';\n\nfunction MyButton() {\n  return <Button variant=\"contained\">اضغط هنا</Button>;\n}\n\nexport default MyButton;\n'''\n\n'''typescript\n// مثال على استخدام Button من Shadcn UI (افتراضي - يتطلب تثبيت)\n// components/ui/button.tsx\n// (هذا الكود يتم توليده بواسطة Shadcn CLI)\n\nimport * as React from \"react\"\nimport { Slot } from \"@radix-ui/react-slot\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst buttonVariants = cva(\n  \"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n        destructive: \"bg-destructive text-destructive-foreground hover:bg-destructive/90\",\n        outline:\n          \"border border-input bg-background hover:bg-accent hover:text-accent-foreground\",\n        secondary: \"bg-secondary text-secondary-foreground hover:bg-secondary/80\",\n        ghost: \"hover:bg-accent hover:text-accent-foreground\",\n        link: \"text-primary underline-offset-4 hover:underline\",\n      },\n      size: {\n        default: \"h-10 px-4 py-2\",\n        sm: \"h-9 rounded-md px-3\",\n        lg: \"h-11 rounded-md px-8\",\n        icon: \"h-10 w-10\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nexport interface ButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof buttonVariants> {\n  asChild?: boolean\n}\n\nconst Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n  ({ className, variant, size, asChild = false, ...props }, ref) => {\n    const Comp = asChild ? Slot : \"button\"\n    return (\n      <Comp\n        className={cn(buttonVariants({ variant, size, className }))}\n        ref={ref}\n        {...props}\n      />\n    )\n  }\n)\nButton.displayName = \"Button\"\n\nexport { Button, buttonVariants }\n'''"
+        }
+      ]
+    },
+    {
+      "category_id": "animations",
+      "category_name": "سحر الحركة والأنيميشن (Animations)",
+      "lessons": [
+        {
+          "lesson_id": "animations_4_1",
+          "title": "Framer Motion: خلي موقعك يرقص حركياً",
+          "content": "عايز تخلي الـ UI بتاعك حيوي وجذاب؟ Framer Motion هي الحل السحري. مكتبة قوية جداً وسهلة الاستخدام عشان تعمل أنيميشن سلس وجذاب. من أول الـ Fade In والـ Slide Up لحد الأنيميشن المعقدة، Framer Motion بيخليك تعمل كل ده بكود قليل جداً. بس خلي بالك، الأوفر في الأنيميشن ممكن يبطأ الأبلكيشن، استخدمها بحكمة يا هندسة!",
+          "pro_tip": "الأنيميشن بتفرق جداً في تجربة المستخدم، بس لازم تكون مدروسة. استخدم Framer Motion عشان تعمل أنيميشن خفيفة وسريعة، ومتنساش تختبر الأداء على أجهزة مختلفة.",
+          "xp_reward": 650,
+          "code_snippet": "'''javascript\n// App.js\nimport React from 'react';\nimport { motion } from 'framer-motion';\n\nfunction AnimatedBox() {\n  return (\n    <motion.div\n      initial={{ opacity: 0, scale: 0.5 }}\n      animate={{ opacity: 1, scale: 1 }}\n      transition={{ duration: 0.5 }}\n      style={{\n        width: 100,\n        height: 100,\n        backgroundColor: 'blue',\n        borderRadius: 10,\n        display: 'flex',\n        justifyContent: 'center',\n        alignItems: 'center',\n        color: 'white',\n        fontSize: '1.5rem',\n        margin: '50px auto',\n      }}\n    >\n      إيزي كود\n    </motion.div>\n  );\n}\n\nexport default AnimatedBox;\n'''"
+        },
+        {
+          "lesson_id": "animations_4_2",
+          "title": "Gestures و Variants: تحكم كامل في تفاعلات المستخدم",
+          "content": "Framer Motion مش بس بيعمل أنيميشن، ده كمان بيخليك تتحكم في تفاعلات المستخدم زي الـ Hover والـ Tap والـ Drag. باستخدام الـ Gestures والـ Variants، تقدر تعمل أنيميشن معقدة بتستجيب لحركة المستخدم بمنتهى السلاسة. يعني موقعك مش بس هيتحرك، ده كمان هيتفاعل مع المستخدم بطريقة ذكية. ده اللي بيخلي الـ UI بتاعك حيوي بجد!",
+          "pro_tip": "الـ Variants بتوفر عليك كتير في تنظيم الأنيميشن المعقدة. قسم الأنيميشن بتاعتك لـ States مختلفة، وخلي Framer Motion يتولى الباقي. ده بيخلي الكود بتاعك نضيف وسهل القراءة.",
+          "xp_reward": 700,
+          "code_snippet": "'''javascript\n// App.js\nimport React from 'react';\nimport { motion } from 'framer-motion';\n\nconst boxVariants = {\n  hover: {\n    scale: 1.1,\n    boxShadow: '0px 0px 8px rgb(255,255,255)',\n    transition: {\n      duration: 0.3,\n      yoyo: Infinity,\n    },\n  },\n  tap: {\n    scale: 0.9,\n    backgroundColor: 'red',\n  },\n};\n\nfunction InteractiveBox() {\n  return (\n    <motion.div\n      variants={boxVariants}\n      whileHover=\"hover\"\n      whileTap=\"tap\"\n      style={{\n        width: 150,\n        height: 150,\n        backgroundColor: 'blue',\n        borderRadius: 15,\n        display: 'flex',\n        justifyContent: 'center',\n        alignItems: 'center',\n        color: 'white',\n        fontSize: '1.5rem',\n        margin: '50px auto',\n        cursor: 'pointer',\n      }}\n    >\n      تفاعل معايا!\n    </motion.div>\n  );\n}\n\nexport default InteractiveBox;\n'''"
+        }
+      ]
+    }
+  ]
+}

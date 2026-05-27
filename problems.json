@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "title": "جمع عددين (Sum Two Numbers)",
+    "problem_description": "اكتب دالة تأخذ عددين صحيحين كمدخلات وتعيد مجموعهما. لا توجد قيود على حجم الأعداد.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function sum(a, b) { let result = a + b; return result; }",
+      "explanation": "هذا الحل مباشر ويستخدم متغيرًا وسيطًا لتخزين النتيجة قبل إرجاعها. لا يوجد تحسين للأداء أو الذاكرة، ولكنه يعمل بشكل صحيح للمدخلات البسيطة."
+    },
+    "junior_mindset": {
+      "code": "function sum(a, b) { return a + b; }",
+      "explanation": "هذا الحل أكثر إيجازًا وفعالية من حيث الكود. يقوم بإرجاع المجموع مباشرة دون الحاجة لمتغير وسيط، مما يقلل من استهلاك الذاكرة قليلاً ويحسن القراءة."
+    },
+    "senior_mindset": {
+      "code": "const sum = (a, b) => { if (typeof a !== 'number' || typeof b !== 'number') { throw new TypeError('Inputs must be numbers.'); } return a + b; };",
+      "explanation": "يستخدم هذا الحل دالة سهمية (arrow function) وهي ميزة حديثة في JavaScript. الأهم من ذلك، أنه يتضمن التحقق من نوع المدخلات (type checking) لضمان أنها أرقام، مما يجعله أكثر قوة وأمانًا ضد الأخطاء غير المتوقعة (Edge Cases). هذا يضمن أن الدالة لن تتعطل إذا تم تمرير قيم غير رقمية."
+    }
+  },
+  {
+    "id": 2,
+    "title": "إيجاد أكبر عدد في مصفوفة (Find Largest Number in Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة من الأعداد الصحيحة كمدخلات وتعيد أكبر عدد فيها. افترض أن المصفوفة لن تكون فارغة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function findLargest(arr) { let max = arr[0]; for (let i = 1; i < arr.length; i++) { if (arr[i] > max) { max = arr[i]; } } return max; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة للمرور على جميع عناصر المصفوفة ومقارنتها بأكبر قيمة تم العثور عليها حتى الآن. فعاليتها الزمنية هي O(n) حيث n هو طول المصفوفة، واستهلاك الذاكرة O(1) ولكنها ليست الأكثر إيجازًا."
+    },
+    "junior_mindset": {
+      "code": "function findLargest(arr) { return Math.max(...arr); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة Math.max مع عامل الانتشار (spread operator) لتمرير عناصر المصفوفة كمعاملات فردية. هذا الحل أكثر إيجازًا ووضوحًا، ويستفيد من وظائف JavaScript المدمجة لتحسين الأداء."
+    },
+    "senior_mindset": {
+      "code": "const findLargest = (arr) => { if (!Array.isArray(arr) || arr.length === 0) { throw new Error('Input must be a non-empty array.'); } return arr.reduce((max, current) => (current > max ? current : max), arr[0]); };",
+      "explanation": "يستخدم هذا الحل الدالة reduce وهي طريقة قوية لمعالجة المصفوفات. يتضمن أيضًا التحقق من أن المدخلات هي مصفوفة وليست فارغة (Edge Cases) لزيادة المتانة. هذا الحل نظيف، فعال، ومحمي ضد المدخلات غير الصالحة."
+    }
+  },
+  {
+    "id": 3,
+    "title": "عكس سلسلة نصية (Reverse a String)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخلات وتعيد السلسلة معكوسة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function reverseString(str) { let reversed = ''; for (let i = str.length - 1; i >= 0; i--) { reversed += str[i]; } return reversed; }",
+      "explanation": "يقوم هذا الحل بإنشاء سلسلة نصية جديدة عن طريق إضافة الأحرف من السلسلة الأصلية بترتيب عكسي. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n) بسبب إنشاء سلسلة جديدة. يمكن أن يكون بطيئًا للسلاسل الطويلة جدًا."
+    },
+    "junior_mindset": {
+      "code": "function reverseString(str) { return str.split('').reverse().join(''); }",
+      "explanation": "يستخدم هذا الحل ثلاث طرق مدمجة في JavaScript: split لتحويل السلسلة إلى مصفوفة من الأحرف، reverse لعكس ترتيب عناصر المصفوفة، و join لإعادة تجميع الأحرف في سلسلة. هذا الحل موجز وفعال."
+    },
+    "senior_mindset": {
+      "code": "const reverseString = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } return [...str].reverse().join(''); };",
+      "explanation": "يستخدم هذا الحل عامل الانتشار (spread operator) لتحويل السلسلة إلى مصفوفة من الأحرف، ثم reverse و join. يتضمن أيضًا التحقق من نوع المدخلات (Edge Cases) لضمان أنها سلسلة نصية، مما يجعله أكثر قوة وأمانًا."
+    }
+  },
+  {
+    "id": 4,
+    "title": "التحقق من كون العدد زوجيًا أو فرديًا (Check Even or Odd)",
+    "problem_description": "اكتب دالة تأخذ عددًا صحيحًا كمدخلات وتعيد 'Even' إذا كان زوجيًا و 'Odd' إذا كان فرديًا.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function checkEvenOrOdd(num) { if (num % 2 === 0) { return 'Even'; } else { return 'Odd'; } }",
+      "explanation": "يستخدم هذا الحل عامل باقي القسمة (%) للتحقق مما إذا كان العدد يقبل القسمة على 2 بدون باقٍ. هذا الحل مباشر وواضح، ولكن لا يوجد به أي تحسينات معقدة."
+    },
+    "junior_mindset": {
+      "code": "function checkEvenOrOdd(num) { return (num % 2 === 0) ? 'Even' : 'Odd'; }",
+      "explanation": "يستخدم هذا الحل عامل التشغيل الثلاثي (ternary operator) لجعل الكود أكثر إيجازًا وقراءة. يؤدي نفس الوظيفة بكفاءة أكبر في سطر واحد."
+    },
+    "senior_mindset": {
+      "code": "const checkEvenOrOdd = (num) => { if (typeof num !== 'number' || !Number.isInteger(num)) { throw new TypeError('Input must be an integer.'); } return (num % 2 === 0) ? 'Even' : 'Odd'; };",
+      "explanation": "يستخدم هذا الحل دالة سهمية ويتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها عدد صحيح. هذا يمنع الأخطاء إذا تم تمرير أرقام عشرية أو أنواع بيانات أخرى، مما يجعله أكثر قوة وموثوقية."
+    }
+  },
+  {
+    "id": 5,
+    "title": "حساب مجموع عناصر مصفوفة (Calculate Array Sum)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة من الأعداد كمدخلات وتعيد مجموع جميع عناصرها.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function calculateSum(arr) { let total = 0; for (let i = 0; i < arr.length; i++) { total += arr[i]; } return total; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة للمرور على جميع عناصر المصفوفة وجمعها في متغير واحد. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(1)."
+    },
+    "junior_mindset": {
+      "code": "function calculateSum(arr) { return arr.reduce((acc, curr) => acc + curr, 0); }",
+      "explanation": "يستخدم هذا الحل الدالة reduce، وهي طريقة مدمجة وفعالة لتقليل المصفوفة إلى قيمة واحدة (في هذه الحالة، المجموع). هذا الحل أكثر إيجازًا ووضوحًا."
+    },
+    "senior_mindset": {
+      "code": "const calculateSum = (arr) => { if (!Array.isArray(arr)) { throw new TypeError('Input must be an array.'); } if (arr.some(isNaN)) { throw new Error('Array must contain only numbers.'); } return arr.reduce((acc, curr) => acc + curr, 0); };",
+      "explanation": "يستخدم هذا الحل الدالة reduce ويتضمن التحقق من أن المدخلات هي مصفوفة وأن جميع عناصرها أرقام (Edge Cases). هذا يضمن أن الدالة لن تتعطل بسبب مدخلات غير صالحة، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 6,
+    "title": "إيجاد أصغر عدد في مصفوفة (Find Smallest Number in Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة من الأعداد الصحيحة كمدخلات وتعيد أصغر عدد فيها. افترض أن المصفوفة لن تكون فارغة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function findSmallest(arr) { let min = arr[0]; for (let i = 1; i < arr.length; i++) { if (arr[i] < min) { min = arr[i]; } } return min; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة للمرور على جميع عناصر المصفوفة ومقارنتها بأصغر قيمة تم العثور عليها حتى الآن. فعاليتها الزمنية هي O(n) واستهلاك الذاكرة O(1)."
+    },
+    "junior_mindset": {
+      "code": "function findSmallest(arr) { return Math.min(...arr); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة Math.min مع عامل الانتشار (spread operator) لتمرير عناصر المصفوفة كمعاملات فردية. هذا الحل أكثر إيجازًا ووضوحًا، ويستفيد من وظائف JavaScript المدمجة لتحسين الأداء."
+    },
+    "senior_mindset": {
+      "code": "const findSmallest = (arr) => { if (!Array.isArray(arr) || arr.length === 0) { throw new Error('Input must be a non-empty array.'); } return arr.reduce((min, current) => (current < min ? current : min), arr[0]); };",
+      "explanation": "يستخدم هذا الحل الدالة reduce وهي طريقة قوية لمعالجة المصفوفات. يتضمن أيضًا التحقق من أن المدخلات هي مصفوفة وليست فارغة (Edge Cases) لزيادة المتانة. هذا الحل نظيف، فعال، ومحمي ضد المدخلات غير الصالحة."
+    }
+  },
+  {
+    "id": 7,
+    "title": "تحويل درجة حرارة من مئوية إلى فهرنهايت (Celsius to Fahrenheit)",
+    "problem_description": "اكتب دالة تأخذ درجة حرارة بالمئوية كمدخلات وتعيدها بالفهرنهايت. الصيغة هي: F = C * 9/5 + 32.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function celsiusToFahrenheit(celsius) { let fahrenheit = (celsius * 9 / 5) + 32; return fahrenheit; }",
+      "explanation": "هذا الحل يطبق الصيغة مباشرة باستخدام متغير وسيط لتخزين النتيجة. بسيط وواضح، لكن لا يوجد به أي تحسينات معقدة."
+    },
+    "junior_mindset": {
+      "code": "function celsiusToFahrenheit(celsius) { return (celsius * 9 / 5) + 32; }",
+      "explanation": "هذا الحل أكثر إيجازًا وفعالية من حيث الكود. يقوم بإرجاع النتيجة مباشرة دون الحاجة لمتغير وسيط، مما يحسن القراءة قليلاً."
+    },
+    "senior_mindset": {
+      "code": "const celsiusToFahrenheit = (celsius) => { if (typeof celsius !== 'number') { throw new TypeError('Input must be a number.'); } return (celsius * 9 / 5) + 32; };",
+      "explanation": "يستخدم هذا الحل دالة سهمية ويتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها رقم. هذا يمنع الأخطاء إذا تم تمرير قيم غير رقمية، مما يجعله أكثر قوة وموثوقية."
+    }
+  },
+  {
+    "id": 8,
+    "title": "التحقق من كون الكلمة متطابقة من الأمام والخلف (Palindrome Check)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخلات وتعيد true إذا كانت الكلمة متطابقة من الأمام والخلف (Palindrome) و false بخلاف ذلك. تجاهل المسافات والأحرف الكبيرة والصغيرة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function isPalindrome(str) { let cleanedStr = str.toLowerCase().replace(/[^a-z0-9]/g, ''); let reversedStr = ''; for (let i = cleanedStr.length - 1; i >= 0; i--) { reversedStr += cleanedStr[i]; } return cleanedStr === reversedStr; }",
+      "explanation": "يقوم هذا الحل بتنظيف السلسلة أولاً (تحويلها إلى أحرف صغيرة وإزالة غير الأبجدية الرقمية)، ثم يعكسها باستخدام حلقة تكرارية ويقارنها بالسلسلة الأصلية النظيفة. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n)."
+    },
+    "junior_mindset": {
+      "code": "function isPalindrome(str) { const cleanedStr = str.toLowerCase().replace(/[^a-z0-9]/g, ''); return cleanedStr === cleanedStr.split('').reverse().join(''); }",
+      "explanation": "يستخدم هذا الحل نفس طريقة التنظيف، ولكنه يستفيد من طرق السلسلة والمصفوفة المدمجة (split, reverse, join) لعكس السلسلة بشكل أكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const isPalindrome = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } const cleanedStr = str.toLowerCase().replace(/[^a-z0-9]/g, ''); if (cleanedStr.length === 0) { return true; } let left = 0; let right = cleanedStr.length - 1; while (left < right) { if (cleanedStr[left] !== cleanedStr[right]) { return false; } left++; right--; } return true; };",
+      "explanation": "بالإضافة إلى التحقق من نوع المدخلات (Edge Cases)، يستخدم هذا الحل طريقة المؤشرين (two-pointer approach) للتحقق من التناظر. هذا يقلل من استهلاك الذاكرة لأنه لا ينشئ سلسلة معكوسة جديدة بالكامل، مما يجعله أكثر كفاءة خاصة للسلاسل الطويلة جدًا."
+    }
+  },
+  {
+    "id": 9,
+    "title": "عد الأحرف المتكررة في سلسلة (Count Character Occurrences)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية وحرفًا كمدخلات، وتعيد عدد مرات تكرار هذا الحرف في السلسلة (مع تجاهل حالة الأحرف).",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function countOccurrences(str, char) { let count = 0; let lowerStr = str.toLowerCase(); let lowerChar = char.toLowerCase(); for (let i = 0; i < lowerStr.length; i++) { if (lowerStr[i] === lowerChar) { count++; } } return count; }",
+      "explanation": "يقوم هذا الحل بتحويل السلسلة والحرف إلى أحرف صغيرة ثم يستخدم حلقة تكرارية بسيطة للمرور على السلسلة ومقارنة كل حرف بالحرف المستهدف. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n) للسلاسل المحولة."
+    },
+    "junior_mindset": {
+      "code": "function countOccurrences(str, char) { const lowerStr = str.toLowerCase(); const lowerChar = char.toLowerCase(); return lowerStr.split(lowerChar).length - 1; }",
+      "explanation": "يستخدم هذا الحل طريقة split المدمجة. بتقسيم السلسلة بالحرف المستهدف، يكون عدد الأجزاء الناتجة أكبر بواحد من عدد مرات تكرار الحرف. هذا الحل موجز وفعال."
+    },
+    "senior_mindset": {
+      "code": "const countOccurrences = (str, char) => { if (typeof str !== 'string' || typeof char !== 'string' || char.length !== 1) { throw new TypeError('Invalid input: str must be a string, char must be a single character string.'); } const lowerStr = str.toLowerCase(); const lowerChar = char.toLowerCase(); return [...lowerStr].filter(c => c === lowerChar).length; };",
+      "explanation": "بالإضافة إلى التحقق الصارم من نوع المدخلات وطول الحرف (Edge Cases)، يستخدم هذا الحل عامل الانتشار لتحويل السلسلة إلى مصفوفة ثم الدالة filter لعد الأحرف المطابقة. هذا الحل نظيف، وظيفي، ومحمي ضد المدخلات غير الصالحة."
+    }
+  },
+  {
+    "id": 10,
+    "title": "إزالة المسافات الزائدة من سلسلة (Trim Whitespace)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخلات وتعيدها بعد إزالة جميع المسافات البيضاء الزائدة من البداية والنهاية.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function trimWhitespace(str) { let start = 0; while (start < str.length && (str[start] === ' ' || str[start] === '\\t' || str[start] === '\\n' || str[start] === '\\r')) { start++; } let end = str.length - 1; while (end >= start && (str[end] === ' ' || str[end] === '\\t' || str[end] === '\\n' || str[end] === '\\r')) { end--; } if (start > end) { return ''; } return str.substring(start, end + 1); }",
+      "explanation": "يستخدم هذا الحل حلقات تكرارية يدوية لتحديد بداية ونهاية السلسلة بعد إزالة المسافات البيضاء. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n) في أسوأ الحالات عند إنشاء سلسلة فرعية جديدة. هذا الحل طويل ومعقد نسبيًا."
+    },
+    "junior_mindset": {
+      "code": "function trimWhitespace(str) { return str.trim(); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة trim() في JavaScript، والتي تزيل المسافات البيضاء من كلا طرفي السلسلة. هذا الحل موجز، واضح، وفعال للغاية، ويستفيد من وظائف اللغة المدمجة."
+    },
+    "senior_mindset": {
+      "code": "const trimWhitespace = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } return str.trim(); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة trim() المدمجة. الأهم من ذلك، أنه يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها سلسلة نصية. هذا يضمن أن الدالة لن تتعطل إذا تم تمرير قيم غير نصية، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 11,
+    "title": "التحقق من وجود عنصر في مصفوفة (Check Element Existence in Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة وعنصرًا كمدخلات، وتعيد true إذا كان العنصر موجودًا في المصفوفة و false بخلاف ذلك.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function containsElement(arr, element) { for (let i = 0; i < arr.length; i++) { if (arr[i] === element) { return true; } } return false; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة للمرور على جميع عناصر المصفوفة ومقارنة كل عنصر بالعنصر المستهدف. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(1)."
+    },
+    "junior_mindset": {
+      "code": "function containsElement(arr, element) { return arr.includes(element); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة includes() في JavaScript، والتي تتحقق من وجود عنصر في المصفوفة. هذا الحل موجز، واضح، وفعال للغاية."
+    },
+    "senior_mindset": {
+      "code": "const containsElement = (arr, element) => { if (!Array.isArray(arr)) { throw new TypeError('Input must be an array.'); } return arr.includes(element); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة includes(). الأهم من ذلك، أنه يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها مصفوفة. هذا يضمن أن الدالة لن تتعطل إذا تم تمرير قيم غير مصفوفة، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 12,
+    "title": "إزالة عنصر من مصفوفة (Remove Element from Array)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة وعنصرًا كمدخلات، وتعيد مصفوفة جديدة بدون هذا العنصر. إذا تكرر العنصر، يجب إزالة جميع تكراراته.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function removeElement(arr, element) { let newArr = []; for (let i = 0; i < arr.length; i++) { if (arr[i] !== element) { newArr.push(arr[i]); } } return newArr; }",
+      "explanation": "يقوم هذا الحل بإنشاء مصفوفة جديدة وإضافة جميع العناصر التي لا تتطابق مع العنصر المستهدف. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n) بسبب إنشاء مصفوفة جديدة."
+    },
+    "junior_mindset": {
+      "code": "function removeElement(arr, element) { return arr.filter(item => item !== element); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة filter()، والتي تقوم بإنشاء مصفوفة جديدة تحتوي على جميع العناصر التي تجتاز الاختبار الذي توفره الدالة. هذا الحل موجز وفعال."
+    },
+    "senior_mindset": {
+      "code": "const removeElement = (arr, element) => { if (!Array.isArray(arr)) { throw new TypeError('Input must be an array.'); } return arr.filter(item => item !== element); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة filter(). يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها مصفوفة، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 13,
+    "title": "دمج مصفوفتين (Merge Two Arrays)",
+    "problem_description": "اكتب دالة تأخذ مصفوفتين كمدخلات وتعيد مصفوفة جديدة تحتوي على جميع عناصر المصفوفتين المدمجة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function mergeArrays(arr1, arr2) { let newArr = []; for (let i = 0; i < arr1.length; i++) { newArr.push(arr1[i]); } for (let i = 0; i < arr2.length; i++) { newArr.push(arr2[i]); } return newArr; }",
+      "explanation": "يقوم هذا الحل بإنشاء مصفوفة جديدة ثم يضيف عناصر المصفوفة الأولى تليها عناصر المصفوفة الثانية باستخدام حلقات تكرارية. فعاليتها الزمنية O(n+m) واستهلاك الذاكرة O(n+m)."
+    },
+    "junior_mindset": {
+      "code": "function mergeArrays(arr1, arr2) { return arr1.concat(arr2); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة concat()، والتي تقوم بدمج مصفوفتين أو أكثر. هذا الحل موجز وفعال."
+    },
+    "senior_mindset": {
+      "code": "const mergeArrays = (arr1, arr2) => { if (!Array.isArray(arr1) || !Array.isArray(arr2)) { throw new TypeError('Inputs must be arrays.'); } return [...arr1, ...arr2]; };",
+      "explanation": "يستخدم هذا الحل عامل الانتشار (spread operator) لدمج المصفوفتين في مصفوفة جديدة. هذا الحل نظيف، وظيفي، ويتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها مصفوفات."
+    }
+  },
+  {
+    "id": 14,
+    "title": "إيجاد طول سلسلة نصية (Get String Length)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخلات وتعيد طولها.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function getStringLength(str) { let length = 0; while (str[length] !== undefined) { length++; } return length; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية يدوية لعد الأحرف في السلسلة حتى يصل إلى نهاية السلسلة. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(1). هذا الحل غير عملي في JavaScript."
+    },
+    "junior_mindset": {
+      "code": "function getStringLength(str) { return str.length; }",
+      "explanation": "يستخدم هذا الحل خاصية length المدمجة في JavaScript للحصول على طول السلسلة. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const getStringLength = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } return str.length; };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية وخاصية length. يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها سلسلة نصية، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 15,
+    "title": "تحويل الحرف الأول من كل كلمة إلى حرف كبير (Capitalize First Letter of Each Word)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية كمدخلات وتعيدها مع تحويل الحرف الأول من كل كلمة إلى حرف كبير.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function capitalizeWords(str) { let words = str.split(' '); let result = []; for (let i = 0; i < words.length; i++) { let word = words[i]; if (word.length > 0) { result.push(word[0].toUpperCase() + word.slice(1).toLowerCase()); } else { result.push(''); } } return result.join(' '); }",
+      "explanation": "يقوم هذا الحل بتقسيم السلسلة إلى كلمات، ثم يمر على كل كلمة ويحول الحرف الأول إلى حرف كبير والباقي إلى أحرف صغيرة. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(n)."
+    },
+    "junior_mindset": {
+      "code": "function capitalizeWords(str) { return str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' '); }",
+      "explanation": "يستخدم هذا الحل الدالة map() على مصفوفة الكلمات لتطبيق التحويل على كل كلمة، مما يجعل الكود أكثر إيجازًا ووضوحًا."
+    },
+    "senior_mindset": {
+      "code": "const capitalizeWords = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } return str.split(' ').map(word => word.length > 0 ? `${word.charAt(0).toUpperCase()}${word.slice(1).toLowerCase()}` : '').join(' '); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية، map()، وقوالب السلاسل النصية (template literals). يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها سلسلة نصية، ويتعامل مع الكلمات الفارغة بشكل صحيح، مما يجعله قويًا ونظيفًا."
+    }
+  },
+  {
+    "id": 16,
+    "title": "إيجاد القيمة المطلقة لعدد (Get Absolute Value)",
+    "problem_description": "اكتب دالة تأخذ عددًا كمدخلات وتعيد قيمته المطلقة.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function getAbsoluteValue(num) { if (num < 0) { return -num; } else { return num; } }",
+      "explanation": "يستخدم هذا الحل شرطًا بسيطًا للتحقق مما إذا كان العدد سالبًا، وإذا كان كذلك، يعيد معكوسه. هذا الحل مباشر وواضح."
+    },
+    "junior_mindset": {
+      "code": "function getAbsoluteValue(num) { return Math.abs(num); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة Math.abs() في JavaScript، والتي تعيد القيمة المطلقة لعدد. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const getAbsoluteValue = (num) => { if (typeof num !== 'number') { throw new TypeError('Input must be a number.'); } return Math.abs(num); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة Math.abs(). يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها رقم، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 17,
+    "title": "تحويل سلسلة إلى عدد صحيح (Convert String to Integer)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية تمثل عددًا صحيحًا كمدخلات وتعيد العدد الصحيح المقابل.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function stringToInteger(str) { let result = 0; let sign = 1; let i = 0; if (str[0] === '-') { sign = -1; i++; } for (; i < str.length; i++) { result = result * 10 + (str.charCodeAt(i) - '0'.charCodeAt(0)); } return result * sign; }",
+      "explanation": "يقوم هذا الحل بتحويل السلسلة يدويًا إلى عدد صحيح عن طريق معالجة كل رقم على حدة. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(1). هذا الحل معقد وغير ضروري في JavaScript."
+    },
+    "junior_mindset": {
+      "code": "function stringToInteger(str) { return parseInt(str); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة parseInt() في JavaScript، والتي تحلل سلسلة نصية وتعيد عددًا صحيحًا. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const stringToInteger = (str) => { if (typeof str !== 'string') { throw new TypeError('Input must be a string.'); } const parsed = parseInt(str, 10); if (isNaN(parsed)) { throw new Error('Invalid integer string.'); } return parsed; };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية و parseInt() مع تحديد الأساس (radix) لضمان التحويل الصحيح. يتضمن التحقق من نوع المدخلات (Edge Cases) والتحقق مما إذا كانت النتيجة عددًا (isNaN)، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 18,
+    "title": "تكرار سلسلة نصية عددًا من المرات (Repeat String)",
+    "problem_description": "اكتب دالة تأخذ سلسلة نصية وعددًا صحيحًا كمدخلات، وتعيد السلسلة مكررة هذا العدد من المرات.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function repeatString(str, num) { let result = ''; for (let i = 0; i < num; i++) { result += str; } return result; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة لإضافة السلسلة إلى متغير النتيجة عددًا من المرات. فعاليتها الزمنية O(n*m) حيث n هو طول السلسلة و m هو عدد مرات التكرار، واستهلاك الذاكرة O(n*m)."
+    },
+    "junior_mindset": {
+      "code": "function repeatString(str, num) { return str.repeat(num); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة repeat() في JavaScript، والتي تنشئ سلسلة جديدة عن طريق تكرار السلسلة الأصلية عددًا محددًا من المرات. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const repeatString = (str, num) => { if (typeof str !== 'string' || typeof num !== 'number' || !Number.isInteger(num) || num < 0) { throw new TypeError('Invalid input: str must be a string, num must be a non-negative integer.'); } return str.repeat(num); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة repeat(). يتضمن التحقق الصارم من نوع المدخلات وأن العدد صحيح وغير سالب (Edge Cases)، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 19,
+    "title": "إيجاد مؤشر أول ظهور لعنصر في مصفوفة (Find Index of Element)",
+    "problem_description": "اكتب دالة تأخذ مصفوفة وعنصرًا كمدخلات، وتعيد مؤشر أول ظهور لهذا العنصر في المصفوفة. إذا لم يكن موجودًا، أعد -1.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function findIndex(arr, element) { for (let i = 0; i < arr.length; i++) { if (arr[i] === element) { return i; } } return -1; }",
+      "explanation": "يستخدم هذا الحل حلقة تكرارية بسيطة للمرور على جميع عناصر المصفوفة ومقارنة كل عنصر بالعنصر المستهدف. فعاليتها الزمنية O(n) واستهلاك الذاكرة O(1)."
+    },
+    "junior_mindset": {
+      "code": "function findIndex(arr, element) { return arr.indexOf(element); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة indexOf() في JavaScript، والتي تعيد مؤشر أول ظهور لعنصر في المصفوفة. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const findIndex = (arr, element) => { if (!Array.isArray(arr)) { throw new TypeError('Input must be an array.'); } return arr.indexOf(element); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة indexOf(). يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها مصفوفة، مما يجعلها قوية وموثوقة."
+    }
+  },
+  {
+    "id": 20,
+    "title": "تحويل عدد إلى سلسلة نصية (Convert Number to String)",
+    "problem_description": "اكتب دالة تأخذ عددًا كمدخلات وتعيد تمثيله كسلسلة نصية.",
+    "difficulty": "easy",
+    "beginner_mindset": {
+      "code": "function numberToString(num) { let str = ''; let isNegative = false; if (num < 0) { isNegative = true; num = -num; } if (num === 0) { return '0'; } while (num > 0) { str = String.fromCharCode(48 + (num % 10)) + str; num = Math.floor(num / 10); } return isNegative ? '-' + str : str; }",
+      "explanation": "يقوم هذا الحل بتحويل العدد يدويًا إلى سلسلة نصية عن طريق استخراج الأرقام واحدًا تلو الآخر. فعاليتها الزمنية O(log N) واستهلاك الذاكرة O(log N). هذا الحل معقد وغير ضروري في JavaScript."
+    },
+    "junior_mindset": {
+      "code": "function numberToString(num) { return String(num); }",
+      "explanation": "يستخدم هذا الحل الدالة المدمجة String() في JavaScript، والتي تحول أي قيمة إلى سلسلة نصية. هذا الحل هو الأكثر إيجازًا وفعالية."
+    },
+    "senior_mindset": {
+      "code": "const numberToString = (num) => { if (typeof num !== 'number') { throw new TypeError('Input must be a number.'); } return String(num); };",
+      "explanation": "يستخدم هذا الحل الدالة السهمية والدالة String(). يتضمن التحقق من نوع المدخلات (Edge Cases) لضمان أنها رقم، مما يجعلها قوية وموثوقة."
+    }
+  }
+]

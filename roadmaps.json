@@ -1,0 +1,132 @@
+{
+  "system_id": "easy_code_career_advisor",
+  "welcome_message": "سند ضهرك يا حوت، صدمة الواقع في التأسيس انتهت! دلوقتي جه وقت اختيار سلاحك اللي هتنزل بيه أرض المعركة وتجمع بيه الثروة. اختار التراك اللي عاجبك وشوف خريطة الكنز بتاعته.",
+  "tracks": [
+    {
+      "track_id": "frontend_react_next",
+      "track_name": "تراك واجهات المستقبل (React & Next.js)",
+      "market_pitch": "التراك ده هيخليك تبني مواقع وتطبيقات إنتربرايز طلقة. فيسبوك، إنستجرام، ونتفليكس قايمين على السلاح ده. هتقدر تعمل بيه Web Apps، وموبايل بـ React Native، وديسكتوب كمان بـ Electron! السوق عطشان للي فاهم ريأكت صح، والرواتب فيه بتعدي السحاب لو بقيت 'نينجا' في الـ Performance والـ SEO. إنت هنا مش مجرد مبرمج، إنت مهندس واجهات بتبني تجربة مستخدم بيستخدمها الملايين.",
+      "companies_using_it": [
+        "Facebook",
+        "Instagram",
+        "Netflix",
+        "Uber",
+        "Airbnb",
+        "Discord"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "concept": "الـ JavaScript اللي بجد (ES6+ & Async)",
+          "why_this_step": "قبل ما تلمس React، لازم تكون وحش في الـ JS. الـ Arrow functions، الـ Destructuring، والـ Promises هي دي عصب الشغل. لو مش فاهم دول، هتغرق في أول Hook.",
+          "json_dependency": "javascript_advanced.json",
+          "buildable_apps": [
+            "Web"
+          ]
+        },
+        {
+          "step_number": 2,
+          "concept": "أساسيات React والـ Virtual DOM",
+          "why_this_step": "هنا هتعرف ليه React سريعة كدة. هتتعلم الـ Components، الـ Props، والـ State، وازاي تقسم موقعك لقطع صغيرة تقدر تعيد استخدامها زي المكعبات.",
+          "json_dependency": "react_core.json",
+          "buildable_apps": [
+            "Web"
+          ]
+        },
+        {
+          "step_number": 3,
+          "concept": "إدارة الحالة المعقدة (State Management)",
+          "why_this_step": "لما الأبلكيشن يكبر منك، مش هينفع تنقل البيانات بالـ Props بس. لازم تتعلم Zustand أو Redux Toolkit عشان تسيطر على بيانات الأبلكيشن كله من مكان واحد زي المعلم.",
+          "json_dependency": "state_management.json",
+          "buildable_apps": [
+            "Web"
+          ]
+        },
+        {
+          "step_number": 4,
+          "concept": "الوحش Next.js (App Router & SSR)",
+          "why_this_step": "ده ليفل الوحش. هتعلم الـ Server-side Rendering عشان موقعك يظهر في جوجل في ثانية (SEO). ده اللي بيفرق المبرمج الهاوي عن السينيور اللي الشركات الكبيرة بتدور عليه.",
+          "json_dependency": "nextjs_pro.json",
+          "buildable_apps": [
+            "Web"
+          ]
+        },
+        {
+          "step_number": 5,
+          "concept": "تأمين التطبيقات والـ API Integration",
+          "why_this_step": "هنا هتربط شغلك بالباك اند بجد. التعامل مع الـ JWT Tokens، الـ Interceptors، وازاي تحمي بيانات المستخدمين وتعمل Login/Register احترافي.",
+          "json_dependency": "frontend_advanced_integration.json",
+          "buildable_apps": [
+            "Web",
+            "Mobile (via React Native)",
+            "Desktop (via Electron)"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "mobile_flutter_dart",
+      "track_name": "تراك عابر المنصات (Flutter & Dart)",
+      "market_pitch": "السلاح السري للشركات عشان بيوفر فلوس ووقت! بكود واحد هترمي أبلكيشن على الأندرويد والآيفون والويب والديسكتوب. لغة Dart مبنية هندسة بيور OOP، ولو فهمتها صح هتبقى وحش الموبايل المطلوب بالاسم في الشركات الكبيرة. الشركات دلوقتي مبقتش عايزة تجيب تيم أندرويد وتيم iOS، بقوا بيجيبوا 'بطل فلاتر' واحد يعمل المهمة كلها، وده معناه إن سعرك في السوق هيبقى غالي ونار.",
+      "companies_using_it": [
+        "Google",
+        "BMW",
+        "Alibaba",
+        "eBay",
+        "Toyota",
+        "Nubank"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "concept": "أساسيات لغة Dart والـ OOP",
+          "why_this_step": "دارت هي المحرك. لازم تفهم Classes، Interfaces، و Mixins. لو تأسيسك في دارت قوي، أي حاجة تانية في فلاتر هتبقى لعب عيال بالنسبة لك.",
+          "json_dependency": "dart_mastery.json",
+          "buildable_apps": [
+            "Mobile",
+            "Web",
+            "Desktop"
+          ]
+        },
+        {
+          "step_number": 2,
+          "concept": "بناء الـ UI السحري (Widgets & Layouts)",
+          "why_this_step": "في فلاتر كل حاجة عبارة عن Widget. هتتعلم ازاي تبني واجهات خرافية بـ Animations ناعمة جداً تخلي المستخدم ميبطلش استخدام الأبلكيشن بتاعك.",
+          "json_dependency": "flutter_ui_essentials.json",
+          "buildable_apps": [
+            "Mobile"
+          ]
+        },
+        {
+          "step_number": 3,
+          "concept": "التحكم في تدفق البيانات (State Management)",
+          "why_this_step": "مش هينفع تستخدم setState في أبلكيشن كبير. لازم تتعلم Provider أو Bloc عشان تفصل الـ Business Logic عن الـ UI، وده اللي بيخلي الكود بتاعك نظيف وقابل للتوسع.",
+          "json_dependency": "flutter_state_pro.json",
+          "buildable_apps": [
+            "Mobile"
+          ]
+        },
+        {
+          "step_number": 4,
+          "concept": "التعامل مع السيرفرات (REST APIs & JSON)",
+          "why_this_step": "الأبلكيشن من غير داتا ملوش لازمة. هتعرف ازاي تستخدم مكتبة Dio وتجيب بيانات من الإنترنت، وتتعامل مع الـ JSON وترسمه في الـ UI بتاعك باحترافية.",
+          "json_dependency": "flutter_networking.json",
+          "buildable_apps": [
+            "Mobile"
+          ]
+        },
+        {
+          "step_number": 5,
+          "concept": "هندسة التطبيقات والـ Native Features",
+          "why_this_step": "المحطة الأخيرة. هتتعلم Clean Architecture، وازاي تتعامل مع الكاميرا والـ GPS والـ Push Notifications. هنا إنت بقيت جاهز ترفع أول 'يونيكورن' ليك على الـ Store.",
+          "json_dependency": "flutter_advanced_architecture.json",
+          "buildable_apps": [
+            "Mobile",
+            "Web",
+            "Desktop"
+          ]
+        }
+      ]
+    }
+  ]
+}

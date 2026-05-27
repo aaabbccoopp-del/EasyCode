@@ -1,0 +1,141 @@
+{
+  "file_id": "angular_vue_dual_bootcamp",
+  "frameworks": [
+    {
+      "framework_id": "angular_bootcamp",
+      "framework_name": "معسكر Angular: نظام الجيش الميري للشركات",
+      "total_xp": 3500,
+      "description": "هنا مفيش هزار. أنجلور مش مجرد مكتبة، ده فريم ورك متكامل ومسلح بالـ TypeScript. الشركات الكبيرة والبنوك بتعشقه عشان نظامه الصارم وعقليته الهندسية البيور.",
+      "chapters": [
+        {
+          "chapter_id": "angular_chapter_1",
+          "chapter_name": "الفصل الأول: أساسيات الجيش الميري والـ Components والـ TypeScript",
+          "lessons": [
+            {
+              "lesson_id": "angular_lesson_1_1",
+              "title": "مقدمة للجيش الميري: Angular CLI و Project Structure",
+              "content": "أنجلور مش بيهزر، أول ما تبدأ معاه هتحس إنك دخلت معسكر تدريب. الـ CLI بتاعه ده هو القائد بتاعك، بيجهزلك كل حاجة عشان تبدأ صح. من أول ما تعمل `ng new project-name`، هتلاقي الدنيا متنظمة، كل حاجة في مكانها، مفيش لعب! ده اللي بيخلي الشركات الكبيرة تعتمد عليه عشان المشاريع الضخمة.",
+              "pro_tip": "نصيحة أخوية: اتعود على الـ CLI من الأول، هو إيدك ورجلك في أنجلور. أي حاجة عايز تعملها، هتلاقيها عنده. ده بيوفر عليك وقت ومجهود كتير جداً.",
+              "xp_reward": 350,
+              "code_snippet": "'''bash\n# إنشاء مشروع أنجلور جديد\nng new my-angular-app\n\n# الدخول لملف المشروع\ncd my-angular-app\n\n# تشغيل السيرفر المحلي\nng serve --open\n'''"
+            },
+            {
+              "lesson_id": "angular_lesson_1_2",
+              "title": "أول Component ليك في Angular: الـ HTML والـ TS والـ CSS",
+              "content": "في أنجلور، كل حاجة Component. الـ Component ده هو الوحدة الأساسية اللي بتبني بيها واجهة المستخدم. هتلاقي كل Component عبارة عن 3 ملفات أساسية: ملف الـ HTML (الـ Template بتاعك)، ملف الـ TypeScript (الـ Logic بتاعك)، وملف الـ CSS (الـ Styling بتاعك). كل واحد عارف شغله ومحدش بيتدخل في شغل التاني، نظام يا معلم!",
+              "pro_tip": "فكر في الـ Components كـ 'قطع ليجو'. كل قطعة ليها وظيفة محددة، ولما تجمعهم مع بعض، بتعمل حاجة أكبر وأعقد. ده بيخلي الكود بتاعك منظم وسهل الصيانة.",
+              "xp_reward": 400,
+              "code_snippet": "'''typescript\n// app.component.ts\nimport { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css']\n})\nexport class AppComponent {\n  title = 'مرحباً بك في إيزي كود!';\n}\n'''\n\n'''html\n<!-- app.component.html -->\n<h1>{{ title }}</h1>\n<p>ده أول Component ليك في أنجلور!</p>\n'''"
+            },
+            {
+              "lesson_id": "angular_lesson_1_3",
+              "title": "الـ TypeScript: قوة أنجلور الخفية",
+              "content": "الـ TypeScript ده هو العضلات اللي أنجلور بيعتمد عليها. مش مجرد JavaScript، ده JavaScript بس بـ 'ستيرويدز'! بيخلي الكود بتاعك أقوى، وأكثر أماناً، وبيساعدك تكتشف الأخطاء قبل ما تحصل. يعني مفيش صدمة واقع لما الكود يضرب في وشك وقت الـ Runtime. هندسة بيور يا جدع!",
+              "pro_tip": "متخافش من الـ TypeScript، هو في الأول ممكن يبان معقد، بس صدقني، هيوفر عليك بلاوي. هيخليك تكتب كود نضيف ومفهوم، وهتكتشف أخطاء كتير بدري بدري.",
+              "xp_reward": 450,
+              "code_snippet": "'''typescript\n// مثال على TypeScript في Angular\ninterface User {\n  id: number;\n  name: string;\n  email?: string; // اختياري\n}\n\nfunction greetUser(user: User): string {\n  return `أهلاً يا ${user.name}!`;\n}\n\nconst newUser: User = { id: 1, name: 'أحمد' };\nconsole.log(greetUser(newUser));\n'''"
+            }
+          ]
+        },
+        {
+          "chapter_id": "angular_chapter_2",
+          "chapter_name": "الفصل الثاني: الـ Services والـ Dependency Injection وكابوس الـ RxJS المبسط",
+          "lessons": [
+            {
+              "lesson_id": "angular_lesson_2_1",
+              "title": "الـ Services وحقن الاعتمادية (Dependency Injection)",
+              "content": "لما يكون عندك Logic عايز تستخدمه في أكتر من Component، هنا بيجي دور الـ Services. الـ Service ده كلاس عادي، بس أنجلور بيعرف يتعامل معاه بطريقة سحرية اسمها 'حقن الاعتمادية' (Dependency Injection). يعني بدل ما تعمل `new` من الـ Service كل مرة، أنجلور بيقوم بالواجب ده عنك، وبيضمنلك إن كل Component ياخد نفس الـ Instance لو محتاج.",
+              "pro_tip": "الـ Dependency Injection ده من أقوى مفاهيم أنجلور. بيخلي الكود بتاعك سهل الاختبار، وسهل التوسع. افهمها كويس عشان هتستخدمها كتير.",
+              "xp_reward": 500,
+              "code_snippet": "'''typescript\n// user.service.ts\nimport { Injectable } from '@angular/core';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class UserService {\n  getUsers(): string[] {\n    return ['أحمد', 'محمد', 'علي'];\n  }\n}\n\n// app.component.ts\nimport { Component } from '@angular/core';\nimport { UserService } from './user.service';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css']\n})\nexport class AppComponent {\n  users: string[];\n\n  constructor(private userService: UserService) {\n    this.users = this.userService.getUsers();\n  }\n}\n'''"
+            },
+            {
+              "lesson_id": "angular_lesson_2_2",
+              "title": "الـ Two-way Binding السحري والـ Directives",
+              "content": "الـ Two-way Binding ده سحر أنجلور اللي بيخلي الداتا في الـ Component والـ Template تتكلم مع بعضها في نفس الوقت. يعني لو غيرت حاجة في الـ Input، هتتغير في الـ Component والعكس. أما الـ Directives، دي تعليمات خاصة بتضيفها للـ HTML عشان تغير سلوكه أو شكله. زي `*ngIf` و `*ngFor` اللي بيتحكموا في ظهور العناصر وتكرارها.",
+              "pro_tip": "الـ Two-way Binding سهل جداً في الاستخدام، بس خلي بالك متكترش منه في الأماكن اللي مش محتاجة عشان متعملش مشاكل في الـ Performance. الـ Directives بقى، دي أدواتك السحرية للتحكم في الـ DOM.",
+              "xp_reward": 550,
+              "code_snippet": "'''html\n<!-- Two-way Binding -->\n<input [(ngModel)]=\"name\">\n<p>أهلاً يا {{ name }}!</p>\n\n<!-- *ngIf Directive -->\n<button (click)=\"show = !show\">Toggle</button>\n<p *ngIf=\"show\">أنا ظاهر دلوقتي!</p>\n\n<!-- *ngFor Directive -->\n<ul>\n  <li *ngFor=\"let item of items\">{{ item }}</li>\n</ul>\n'''\n\n'''typescript\n// app.component.ts\nimport { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css']\n})\nexport class AppComponent {\n  name = 'إيزي كود';\n  show = true;\n  items = ['تفاح', 'برتقال', 'موز'];\n}\n'''"
+            },
+            {
+              "lesson_id": "angular_lesson_2_3",
+              "title": "RxJS: مش كابوس زي ما فاكرين! (أساسيات الـ Observables)",
+              "content": "كتير بيخافوا من الـ RxJS، بس هو في الحقيقة أداة قوية جداً للتعامل مع الأحداث غير المتزامنة (Asynchronous Events) زي طلبات الـ API أو تفاعلات المستخدم. الـ Observables دي زي 'تيار بيانات' تقدر تشترك فيه وتستقبل التحديثات أول بأول. أنجلور بيستخدمها كتير تحت الكواليس، ففهمك ليها هيخليك أنجلور ديفلوبر جامد.",
+              "pro_tip": "ركز على مفهوم الـ Observable والـ Subscribe. دول أهم حاجتين في الـ RxJS عشان تبدأ. متدخلش في التفاصيل المعقدة في الأول، بس افهم إزاي تستقبل البيانات وتتعامل معاها.",
+              "xp_reward": 600,
+              "code_snippet": "'''typescript\n// مثال بسيط على Observable في Angular\nimport { Component, OnInit } from '@angular/core';\nimport { Observable, of } from 'rxjs';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css']\n})\nexport class AppComponent implements OnInit {\n  message$: Observable<string> = of('أهلاً بك في عالم الـ Observables!');\n\n  ngOnInit() {\n    this.message$.subscribe(data => {\n      console.log(data); // هيطبع: أهلاً بك في عالم الـ Observables!\n    });\n  }\n}\n'''"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "framework_id": "vue_bootcamp",
+      "framework_name": "معسكر Vue.js: السهل الممتنع وحبيب الملايين",
+      "total_xp": 3000,
+      "description": "عايز فريم ورك خفيف، سريع، تنجز بيه مشاريعك من غير تعقيد؟ فيو أخد أحسن ما في ريأكت وأحسن ما في أنجلور وعملك كوكتيل سحري هيخليك تطير.",
+      "chapters": [
+        {
+          "chapter_id": "vue_chapter_1",
+          "chapter_name": "الفصل الأول: السهل الممتنع والـ Directives والـ Reactivity",
+          "lessons": [
+            {
+              "lesson_id": "vue_lesson_1_1",
+              "title": "Vue.js: حبيب الملايين (مقدمة سريعة)",
+              "content": "لو زهقت من تعقيدات الفريم وركس التانية، فيو جاي ينقذك! سهل تتعلمه، سريع في الأداء، وخفيف على المتصفح. بيجمع بين صياعة ريأكت وتنظيم أنجلور. هتلاقي نفسك بتعمل حاجات جامدة في وقت قليل جداً. ده الفريم ورك اللي بيخلص في ثانية!",
+              "pro_tip": "Vue مثالي للمشاريع الصغيرة والمتوسطة، وممكن يكبر معاك للمشاريع الكبيرة كمان. ابدأ بيه لو عايز تشوف نتائج سريعة وتتعلم بسهولة.",
+              "xp_reward": 350,
+              "code_snippet": "'''html\n<!-- index.html -->\n<div id=\"app\">\n  <h1>{{ message }}</h1>\n</div>\n\n<script src=\"https://unpkg.com/vue@3/dist/vue.global.js\"></script>\n<script>\n  const { createApp } = Vue\n\n  createApp({\n    data() {\n      return {\n        message: 'أهلاً بك في Vue.js!'\n      }\n    }\n  }).mount('#app')\n</script>\n'''"
+            },
+            {
+              "lesson_id": "vue_lesson_1_2",
+              "title": "الـ Directives: سحر Vue في الـ HTML",
+              "content": "الـ Directives في Vue دي زي الأوامر السحرية اللي بتديها للـ HTML بتاعك. بتبدأ بـ `v-` وبتخليك تتحكم في العناصر بسهولة. عايز تعرض حاجة أو تخفيها؟ `v-if`. عايز تعمل Loop على قائمة؟ `v-for`. عايز تربط بيانات الـ Input بالـ Component؟ `v-model`. سحر يا جدع!",
+              "pro_tip": "الـ Directives هي مفتاحك للتحكم في الـ DOM في Vue. افهم كل واحدة بتعمل إيه وإمتى تستخدمها، هتلاقي نفسك بتكتب كود أقل وبتعمل حاجات أكتر.",
+              "xp_reward": 400,
+              "code_snippet": "'''html\n<div id=\"app\">\n  <p v-if=\"isVisible\">أنا ظاهر دلوقتي!</p>\n  <button @click=\"toggleVisibility\">Toggle</button>\n\n  <ul>\n    <li v-for=\"item in items\" :key=\"item.id\">{{ item.name }}</li>\n  </ul>\n\n  <input v-model=\"message\">\n  <p>رسالتك: {{ message }}</p>\n</div>\n\n<script>\n  const { createApp } = Vue\n\n  createApp({\n    data() {\n      return {\n        isVisible: true,\n        items: [\n          { id: 1, name: 'تفاح' },\n          { id: 2, name: 'برتقال' },\n          { id: 3, name: 'موز' }\n        ],\n        message: ''\n      }\n    },\n    methods: {\n      toggleVisibility() {\n        this.isVisible = !this.isVisible;\n      }\n    }\n  }).mount('#app')\n</script>\n'''"
+            },
+            {
+              "lesson_id": "vue_lesson_1_3",
+              "title": "الـ Reactivity: لما الداتا تتغير، الـ UI يتغير لوحده!",
+              "content": "أحلى حاجة في Vue هي الـ Reactivity. يعني إيه؟ يعني لما الداتا بتاعتك تتغير في الـ JavaScript، الـ UI (واجهة المستخدم) بتتغير لوحدها أوتوماتيك من غير ما تحتاج تعمل أي حاجة. ده بيوفر عليك مجهود كبير جداً وبيخلي الكود بتاعك نضيف وسهل القراءة. الـ Reactivity دي هي اللي بتخلي Vue حبيب الملايين.",
+              "pro_tip": "افهم كويس إزاي Vue بيتعامل مع الـ Reactivity. لما تعرف إمتى الداتا بتكون Reactive وإمتى لأ، هتقدر تتجنب مشاكل كتير وتكتب كود فعال.",
+              "xp_reward": 450,
+              "code_snippet": "'''html\n<div id=\"app\">\n  <p>العداد: {{ count }}</p>\n  <button @click=\"increment\">زود</button>\n</div>\n\n<script>\n  const { createApp, ref } = Vue\n\n  createApp({\n    setup() {\n      const count = ref(0);\n\n      function increment() {\n        count.value++;\n      }\n\n      return {\n        count,\n        increment\n      }\n    }\n  }).mount('#app')\n</script>\n'''"
+            }
+          ]
+        },
+        {
+          "chapter_id": "vue_chapter_2",
+          "chapter_name": "الفصل الثاني: الـ Composition API والـ Components وتمرير الداتا",
+          "lessons": [
+            {
+              "lesson_id": "vue_lesson_2_1",
+              "title": "أول Component ليك في Vue (Options API)",
+              "content": "زي أنجلور، Vue بيعتمد على الـ Components عشان تبني واجهة المستخدم. في الـ Options API، كل Component عبارة عن Object بتحدد فيه الـ data والـ methods والـ computed properties بتاعته. سهل جداً ومفهوم، ومثالي للمشاريع الصغيرة والمتوسطة.",
+              "pro_tip": "ابدأ بالـ Options API عشان تفهم الأساسيات، وبعدين ممكن تنتقل للـ Composition API لما تحتاج مرونة أكتر في المشاريع الكبيرة.",
+              "xp_reward": 500,
+              "code_snippet": "'''html\n<div id=\"app\">\n  <my-button></my-button>\n</div>\n\n<script>\n  const { createApp } = Vue\n\n  const MyButton = {\n    template: `\n      <button @click=\"handleClick\">{{ text }}</button>\n    `,\n    data() {\n      return {\n        text: 'اضغط هنا!'\n      }\n    },\n    methods: {\n      handleClick() {\n        alert('تم الضغط على الزر!');\n      }\n    }\n  }\n\n  createApp({\n    components: {\n      MyButton\n    }\n  }).mount('#app')\n</script>\n'''"
+            },
+            {
+              "lesson_id": "vue_lesson_2_2",
+              "title": "الـ Composition API: المستقبل وصل!",
+              "content": "الـ Composition API ده هو المستقبل بتاع Vue. بيخليك تكتب الكود بتاعك بطريقة منظمة أكتر، خصوصاً في الـ Components الكبيرة والمعقدة. بدل ما توزع الـ Logic بتاعك على الـ data والـ methods والـ computed، بتجمع كل حاجة ليها علاقة ببعضها في مكان واحد. ده بيخلي الكود بتاعك أسهل في القراءة والصيانة.",
+              "pro_tip": "الـ Composition API بيحتاج شوية وقت عشان تتعود عليه، بس لما تفهمه، هتلاقي نفسك بتكتب كود أقوى وأكثر مرونة. استخدمه في المشاريع الجديدة أو لما تحتاج تعمل Refactor لكود قديم.",
+              "xp_reward": 550,
+              "code_snippet": "'''html\n<div id=\"app\">\n  <p>العداد: {{ count }}</p>\n  <button @click=\"increment\">زود</button>\n</div>\n\n<script>\n  const { createApp, ref } = Vue\n\n  createApp({\n    setup() {\n      const count = ref(0);\n\n      function increment() {\n        count.value++;\n      }\n\n      return {\n        count,\n        increment\n      }\n    }\n  }).mount('#app')\n</script>\n'''"
+            },
+            {
+              "lesson_id": "vue_lesson_2_3",
+              "title": "تمرير الداتا بين الـ Components (Props و Emits)",
+              "content": "الـ Components مش بتشتغل لوحدها، لازم تتكلم مع بعضها. عشان تمرر داتا من Parent Component لـ Child Component، بتستخدم الـ `Props`. وعشان الـ Child Component يبعت داتا أو حدث للـ Parent، بيستخدم الـ `Emits`. ده بيخلي الـ Components بتاعتك مستقلة وقابلة لإعادة الاستخدام.",
+              "pro_tip": "افهم كويس مبدأ الـ 'Data Down, Events Up'. ده هيخليك تبني Components قوية ومنظمة. متخافش من كتر الـ Props والـ Emits، ده طبيعي في أي مشروع كبير.",
+              "xp_reward": 600,
+              "code_snippet": "'''html\n<div id=\"app\">\n  <parent-component></parent-component>\n</div>\n\n<script>\n  const { createApp, ref } = Vue\n\n  const ChildComponent = {\n    props: ['message'],\n    emits: ['child-event'],\n    template: `\n      <div>\n        <p>رسالة من الأب: {{ message }}</p>\n        <button @click=\"emitEvent\">ابعت حدث للأب</button>\n      </div>\n    `,\n    setup(props, { emit }) {\n      const emitEvent = () => {\n        emit('child-event', 'أهلاً يا أب!');\n      };\n      return { emitEvent };\n    }\n  };\n\n  const ParentComponent = {\n    components: { ChildComponent },\n    template: `\n      <div>\n        <h2>أنا الأب</h2>\n        <child-component :message=\"parentMessage\" @child-event=\"handleChildEvent\"></child-component>\n        <p v-if=\"childData\">رسالة من الابن: {{ childData }}</p>\n      </div>\n    `,\n    setup() {\n      const parentMessage = ref('كيف حالك يا ابني؟');\n      const childData = ref(null);\n\n      const handleChildEvent = (data) => {\n        childData.value = data;\n      };\n\n      return {\n        parentMessage,\n        childData,\n        handleChildEvent\n      };\n    }\n  };\n\n  createApp({\n    components: {\n      ParentComponent\n    }\n  }).mount('#app')\n</script>\n'''"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

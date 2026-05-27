@@ -1,0 +1,158 @@
+{
+  "track_id": "css_bootcamp_comprehensive",
+  "track_name": "معسكر CSS3 الشامل: من الأرشيف للمستقبل",
+  "total_xp": 2500,
+  "description": "هنا مش بس هتتعلم CSS، هنا هتتعمق في كل بيكسل، من أيام الـ Floats لحد أحدث تقنيات الـ Layout والـ Interactivity. استعد لصدمة واقع هتخليك Senior CSS Architect بجد، فاهم كل كبيرة وصغيرة في عالم الـ Styling.",
+  "chapters": [
+    {
+      "chapter_id": "ch_1_legacy",
+      "chapter_title": "الأساسيات ومفاهيم ما قبل الحداثة (Legacy CSS)",
+      "lessons": [
+        {
+          "lesson_id": "css_les_1_intro",
+          "title": "إيه هو الـ CSS وإزاي أربطه بالـ HTML؟",
+          "content": "بعد ما بنيت الهيكل العظمي بالـ HTML، جه وقت تلبسه هدوم شيك بالـ CSS. الـ CSS هو اللي بيتحكم في شكل موقعك كله، من الألوان والخطوط لحد أماكن العناصر. من غيره، موقعك هيبقى عامل زي واحد لابس بيجامة في فرح. فيه 3 طرق عشان تربط الـ CSS بالـ HTML، وأحسنهم هي الـ External Stylesheet عشان كودك يبقى نضيف ومنظم.",
+          "code_snippet": "/* External CSS file (style.css) */\nbody {\n  font-family: Arial, sans-serif;\n  background-color: #f4f4f4;\n}\n\n/* HTML file */\n<!DOCTYPE html>\n<html>\n<head>\n  <title>موقع شيك</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>أهلاً بك في عالم الأناقة</h1>\n</body>\n</html>",
+          "pro_tip": "متفكرش إنك تحط الـ CSS جوه الـ HTML (Inline Styles) إلا لو مضطر جداً. ده شغل هواة وبيخلي الكود بتاعك زبالة ومحدش يعرف يعدل عليه. خلي كل حاجة في مكانها عشان تبقى سينير بجد.",
+          "xp_reward": 150
+        },
+        {
+          "lesson_id": "css_les_2_selectors",
+          "title": "الـ Selectors: إزاي تختار العنصر الصح؟",
+          "content": "الـ CSS عامل زي الدكتور اللي بيشخص المرض. عشان تعالج العنصر الصح، لازم تعرف تنادي عليه صح. الـ Selectors هي اللي بتخليك تختار العنصر اللي عايز تعدل عليه. عندك الـ Element Selector، الـ Class Selector، والـ ID Selector. كل واحد ليه استخدامه، واختيارك للـ Selector الصح هو اللي بيفرق بين الكود النضيف والكود اللي بيجيب شلل.",
+          "code_snippet": "/* Element Selector */\np {\n  color: blue;\n}\n\n/* Class Selector */\n.main-title {\n  font-size: 2em;\n}\n\n/* ID Selector */\n#unique-section {\n  border: 1px solid black;\n}",
+          "pro_tip": "الـ ID Selector لازم يكون فريد في الصفحة كلها، يعني متكررش الـ ID مرتين. الـ Class Selector ممكن تستخدمه أكتر من مرة. لو استخدمت الـ ID في كل حتة، هتبقى بتصعب على نفسك الشغل بعدين. ركز في الـ Specificity عشان متلاقيش الـ CSS بتاعك بيضرب في بعضه.",
+          "xp_reward": 170
+        },
+        {
+          "lesson_id": "css_les_3_box_model",
+          "title": "الـ Box Model: صدمة المسافات الحقيقية",
+          "content": "كل عنصر في الـ HTML هو عبارة عن صندوق. الصندوق ده ليه محتوى (Content)، وداير ما يدور المحتوى فيه مسافة داخلية (Padding)، وبعدين حدود (Border)، وأخيراً مسافة خارجية (Margin). فهمك للـ Box Model ده هو اللي هيخليك تتحكم في المسافات بين العناصر صح، ومتبقاش بتعيط كل ما تلاقي عنصر لازق في التاني.",
+          "code_snippet": "div {\n  width: 200px;\n  height: 100px;\n  padding: 20px; /* مسافة داخلية */\n  border: 5px solid red; /* حدود */\n  margin: 30px; /* مسافة خارجية */\n  background-color: lightblue;\n}\n* { box-sizing: border-box; } /* دي كلمة السر */",
+          "pro_tip": "الـ `box-sizing: border-box;` دي كلمة السر اللي هتريحك من صداع الـ Box Model. بتخلي الـ `width` والـ `height` يشملوا الـ `padding` والـ `border`، فمتبقاش بتحسبها يدوي. استخدمها دايماً عشان متتجننش.",
+          "xp_reward": 190
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_2_layout",
+      "chapter_title": "تخطيط الصفحة: فن ترتيب العناصر (Layout Techniques)",
+      "lessons": [
+        {
+          "lesson_id": "css_les_4_floats",
+          "title": "الـ Floats والـ Clearfix: حلول زمان اللي لسه بتشوفها",
+          "content": "قبل ما الـ Flexbox والـ Grid يظهروا، كنا بنستخدم الـ Floats عشان نعمل Layouts. كانت بتخلي العناصر تطفو يمين أو شمال وتسمح للعناصر التانية تيجي جنبها. بس كانت بتعمل مشاكل كتير زي انهيار الـ Parent. عشان كده كنا بنستخدم الـ Clearfix عشان نصلح المشاكل دي. لازم تكون عارفها عشان لو اشتغلت في مشروع قديم.",
+          "code_snippet": ".container {\n  /* For modern browsers */\n  &::after {\n    content: \"\";\n    display: table;\n    clear: both;\n  }\n}\n\n.float-left {\n  float: left;\n  width: 50%;\n  background-color: lightgreen;\n  padding: 10px;\n}\n\n.float-right {\n  float: right;\n  width: 50%;\n  background-color: lightcoral;\n  padding: 10px;\n}",
+          "pro_tip": "الـ Floats دلوقتي تعتبر Legacy، يعني مش المفروض تستخدمها في المشاريع الجديدة إلا لو مضطر. بس معرفتها مهمة عشان تفهم إزاي الناس كانت بتشتغل زمان، وكمان عشان لو لقيتها في كود قديم تعرف تتعامل معاها.",
+          "xp_reward": 220
+        },
+        {
+          "lesson_id": "css_les_5_flexbox",
+          "title": "الـ Flexbox: الساحر اللي هيخليك تتحكم في العناصر",
+          "content": "لو الـ Floats كانت شغلانة، فالـ Flexbox هو الحل السحري. بيخليك تتحكم في توزيع العناصر في صف أو عمود بسهولة، وتعمل محاذاة وتوزيع للمسافات زي ما أنت عايز. ده هيوفر عليك سنين من العياط في الـ Centering والـ Alignment. هيخليك Senior بجد في التعامل مع الـ Layouts.",
+          "code_snippet": ".container {\n  display: flex;\n  justify-content: center; /* يخلي العناصر في المنتصف أفقياً */\n  align-items: center; /* يخلي العناصر في المنتصف رأسياً */\n  height: 200px;\n  border: 1px solid black;\n}\n\n.item {\n  width: 50px;\n  height: 50px;\n  background-color: lightcoral;\n  margin: 5px;\n}",
+          "pro_tip": "عشان تـ Center أي حاجة بالـ Flexbox، كل اللي عليك تعمله هو `display: flex; justify-content: center; align-items: center;` على الـ Parent بتاع العنصر. خلاص مفيش عياط تاني على الـ Centering.",
+          "xp_reward": 250
+        },
+        {
+          "lesson_id": "css_les_6_grid",
+          "title": "الـ CSS Grid: شبكة التحكم المطلقة",
+          "content": "لو الـ Flexbox كان ساحر، فالـ CSS Grid هو ملك السحرة. بيخليك تعمل Layouts معقدة جداً باستخدام شبكة من الصفوف والأعمدة. تقدر تتحكم في كل خلية في الشبكة، وتخلي العناصر تمتد على أكتر من صف أو عمود. ده هينقلك لمستوى تاني خالص في تصميم الواجهات، وهيخليك تعمل Layouts مكانتش ممكنة زمان.",
+          "code_snippet": ".grid-container {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr; /* 3 أعمدة بأحجام نسبية */\n  grid-template-rows: 100px auto 50px; /* 3 صفوف بأحجام مختلفة */\n  gap: 10px; /* مسافة بين الخلايا */\n  border: 1px solid black;\n}\n\n.grid-item {\n  background-color: lightgreen;\n  padding: 10px;\n}",
+          "pro_tip": "الـ `fr` unit في الـ Grid دي اختصار لـ 'fraction'. بتخليك تقسم المساحة المتاحة لأجزاء. يعني `1fr 2fr 1fr` معناها إن العمود اللي في النص هياخد ضعف مساحة العمود الأول والأخير. دي بتسهل عليك جداً الـ Responsive Design.",
+          "xp_reward": 280
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_3_modern",
+      "chapter_title": "تقنيات الـ CSS الحديثة (Modern CSS Techniques)",
+      "lessons": [
+        {
+          "lesson_id": "css_les_7_responsive",
+          "title": "الـ Responsive Design والـ Media Queries: موقعك لكل الشاشات",
+          "content": "موقعك مش هيظهر بنفس الشكل على الموبايل والتابلت والكمبيوتر. هنا بيجي دور الـ Responsive Design والـ Media Queries. بتخليك تكتب CSS مختلف لكل حجم شاشة، عشان موقعك يبقى شكله حلو ومريح للمستخدم على أي جهاز. لو موقعك مش Responsive، يبقى شغل هواة ومحدش هيستخدمه.",
+          "code_snippet": "/* Default styles for larger screens */\nbody {\n  background-color: white;\n}\n\n/* Styles for screens smaller than 768px (e.g., tablets) */\n@media screen and (max-width: 768px) {\n  body {\n    background-color: lightgray;\n  }\n  h1 {\n    font-size: 1.5em;\n  }\n}\n\n/* Styles for screens smaller than 480px (e.g., mobile phones) */\n@media screen and (max-width: 480px) {\n  body {\n    background-color: lightblue;\n  }\n  h1 {\n    font-size: 1.2em;\n  }\n}",
+          "pro_tip": "ابدأ دايماً بتصميم الموبايل الأول (Mobile-First Approach). ده بيخليك تركز على الأساسيات وتضمن إن موقعك هيشتغل كويس على الشاشات الصغيرة، وبعدين تبدأ تزود تفاصيل للشاشات الأكبر. ده أسلوب السينيرز اللي بيفكروا صح.",
+          "xp_reward": 300
+        },
+        {
+          "lesson_id": "css_les_8_variables",
+          "title": "الـ CSS Variables (Custom Properties): عشان كودك يبقى ذكي",
+          "content": "تخيل إنك بتغير لون معين في موقعك كله، وتضطر تعدل عليه في 100 مكان. شغل هواة! الـ CSS Variables بتخليك تعرف قيمة مرة واحدة وتستخدمها في أي مكان. لو غيرت القيمة الأساسية، كل الأماكن اللي بتستخدمها هتتغير تلقائي. ده بيخلي الـ CSS بتاعك Dynamic وسهل التعديل.",
+          "code_snippet": ":root {\n  --primary-color: #007bff;\n  --secondary-color: #6c757d;\n}\n\nbody {\n  background-color: var(--secondary-color);\n}\n\nh1 {\n  color: var(--primary-color);\n}",
+          "pro_tip": "الـ CSS Variables مش مجرد اختصار، دي بتفتحلك أبواب لـ Dynamic Styling مكانتش موجودة زمان. تقدر تغير قيم الـ Variables دي بالـ JavaScript في الـ Runtime، وده بيخليك تعمل Themes و Dark Modes بسهولة جداً.",
+          "xp_reward": 330
+        },
+        {
+          "lesson_id": "css_les_9_functions",
+          "title": "الـ CSS Functions (calc, min, max, clamp): رياضيات الـ Styling",
+          "content": "الـ CSS دلوقتي مش مجرد قيم ثابتة، تقدر تعمل عمليات حسابية وتستخدم دوال عشان تحدد القيم. الـ `calc()` بتخليك تعمل عمليات حسابية بسيطة، والـ `min()`, `max()`, `clamp()` بتخليك تحدد قيم بناءً على شروط معينة. ده بيخلي الـ Styling بتاعك مرن جداً وبيتأقلم مع أي وضع.",
+          "code_snippet": ".element {\n  width: calc(100% - 20px); /* 100% - 20px */\n  font-size: clamp(1rem, 2.5vw, 2rem); /* Minimum 1rem, preferred 2.5vw, maximum 2rem */\n  padding: min(10px, 2vw); /* Smaller of 10px or 2vw */\n}",
+          "pro_tip": "الـ `clamp()` function دي كنز حقيقي في الـ Responsive Design. بتخليك تحدد حجم خط أو مسافة بحيث تكون ليها قيمة دنيا وقيمة قصوى، وفي النص تتغير بشكل Fluid بناءً على حجم الشاشة. هتريحك من Media Queries كتير.",
+          "xp_reward": 360
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_4_advanced",
+      "chapter_title": "مفاهيم متقدمة في الـ CSS (Advanced CSS Concepts)",
+      "lessons": [
+        {
+          "lesson_id": "css_les_10_animations",
+          "title": "الـ Animations والـ Transitions: إزاي تخلي موقعك ينبض بالحياة؟",
+          "content": "موقعك مش مجرد صور وكلام ثابت، تقدر تخليه يتفاعل مع المستخدم بحركات أنيقة. الـ Transitions بتخلي التغييرات بين الحالات تتم بسلاسة، والـ Animations بتخليك تعمل حركات معقدة ومستمرة. بس اوعى تبالغ عشان موقعك ميبقاش عامل زي شجرة الكريسماس.",
+          "code_snippet": ".button {\n  background-color: blue;\n  color: white;\n  padding: 10px 20px;\n  transition: background-color 0.3s ease-in-out;\n}\n\n.button:hover {\n  background-color: darkblue;\n}\n\n@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.1); }\n  100% { transform: scale(1); }\n}\n\n.animated-element {\n  animation: pulse 2s infinite;\n}",
+          "pro_tip": "استخدم الـ Animations والـ Transitions بحكمة. الهدف هو تحسين تجربة المستخدم، مش تشتيته. الحركات البسيطة والأنيقة بتفرق أكتر من الحركات المعقدة اللي بتخلي الموقع بطيء ومزعج.",
+          "xp_reward": 390
+        },
+        {
+          "lesson_id": "css_les_11_pseudo_classes",
+          "title": "الـ Pseudo-classes والـ Pseudo-elements: التحكم في الحالات والأجزاء الوهمية",
+          "content": "الـ CSS مش بس بيستهدف العناصر الموجودة في الـ HTML، ده كمان بيقدر يستهدف حالات معينة للعناصر (زي لما الماوس يعدي عليها `hover`) أو أجزاء وهمية من العناصر (زي أول حرف في الفقرة `::first-letter`). دي أدوات قوية جداً بتخليك تتحكم في أدق التفاصيل في الـ Styling.",
+          "code_snippet": "a:hover {\n  color: red;\n}\n\np::first-line {\n  font-weight: bold;\n}\n\ninput:focus {\n  border-color: blue;\n  box-shadow: 0 0 5px blue;\n}\n\nli:nth-child(odd) {\n  background-color: #f2f2f2;\n}",
+          "pro_tip": "الـ `:focus-visible` pseudo-class دي مهمة جداً للـ Accessibility. بتخلي الـ Outline يظهر بس لما المستخدم يتنقل بالـ Keyboard، مش لما يدوس بالماوس. دي بتوفر تجربة أفضل للمستخدمين اللي بيعتمدوا على الـ Keyboard.",
+          "xp_reward": 420
+        },
+        {
+          "lesson_id": "css_les_12_custom_properties_advanced",
+          "title": "الـ Custom Properties (Variables) المتقدمة: قوة الـ Theming",
+          "content": "مش بس بتعرف الـ Variables على مستوى الـ `:root`، ممكن تعرفها على مستوى أي عنصر. ده بيفتحلك أبواب لـ Component-based Theming. كل Component ممكن يكون ليه الـ Variables بتاعته، وده بيخلي الـ Styling بتاعك Modular وقابل لإعادة الاستخدام بشكل خرافي.",
+          "code_snippet": ".card {\n  --card-bg: white;\n  --card-text-color: black;\n  padding: 20px;\n  background-color: var(--card-bg);\n  color: var(--card-text-color);\n}\n\n.card.dark {\n  --card-bg: #333;\n  --card-text-color: white;\n}",
+          "pro_tip": "استخدام الـ Custom Properties على مستوى الـ Components بيخليك تعمل Design Systems قوية جداً. كل Component بيبقى ليه الـ API بتاعه من الـ CSS Variables، وده بيسهل على أي حد يستخدمه أو يعدل عليه من غير ما يكسر حاجة.",
+          "xp_reward": 450
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_5_future",
+      "chapter_title": "مستقبل الـ CSS: تقنيات لسه بتستوي (Future & Experimental CSS)",
+      "lessons": [
+        {
+          "lesson_id": "css_les_13_container_queries",
+          "title": "الـ Container Queries: الـ Responsive الحقيقي",
+          "content": "الـ Media Queries بتخليك تعمل Responsive بناءً على حجم الـ Viewport كله. لكن الـ Container Queries بتخليك تعمل Responsive بناءً على حجم الـ Parent Container. يعني الـ Component بتاعك هيتغير شكله بناءً على المساحة المتاحة ليه، مش بناءً على حجم الشاشة كلها. دي ثورة في عالم الـ Responsive Design.",
+          "code_snippet": ".card-container {\n  container-type: inline-size;\n}\n\n@container (min-width: 400px) {\n  .card-title {\n    font-size: 1.5em;\n  }\n  .card-image {\n    display: block;\n  }\n}",
+          "pro_tip": "الـ Container Queries لسه جديدة نسبياً، بس هتغير طريقة تفكيرنا في الـ Responsive Design. هتخلي الـ Components مستقلة بذاتها ومبتعتمدش على الـ Viewport. ابدأ اتعلمها من دلوقتي عشان تبقى سابق بخطوة.",
+          "xp_reward": 500
+        },
+        {
+          "lesson_id": "css_les_14_has_selector",
+          "title": "الـ `:has()` Selector: الأب اللي بيعرف ولاده",
+          "content": "الـ `:has()` selector ده عامل زي الأب اللي بيعرف ولاده. بيخليك تستهدف عنصر بناءً على محتوى جواه. يعني تقدر تقول \"استهدف الـ `div` ده لو جواه `img`\". ده بيفتح أبواب لـ Styling ديناميكي مكانش ممكن زمان من غير JavaScript. استعد لصدمة واقع هتغير طريقة كتابتك للـ CSS.",
+          "code_snippet": "/* Selects a <div> that contains an <img> */\ndiv:has(img) {\n  border: 2px solid green;\n}\n\n/* Selects a <a> that contains no text, only an icon */\na:has(img):not(:has(span)) {\n  padding: 5px;\n  background-color: lightgray;\n}",
+          "pro_tip": "الـ `:has()` selector ده قوي جداً وممكن يحل مشاكل كتير كنت بتحلها بالـ JavaScript. بس خلي بالك، استخدامه ممكن يأثر على الـ Performance لو استخدمته بشكل مبالغ فيه. استخدمه بحكمة.",
+          "xp_reward": 550
+        },
+        {
+          "lesson_id": "css_les_15_scroll_animations",
+          "title": "الـ Scroll-driven Animations: موقعك بيتفاعل مع الـ Scroll",
+          "content": "تخيل إنك تقدر تعمل Animations تتفاعل مع الـ Scroll بتاع المستخدم. يعني لما المستخدم يعمل Scroll، الـ Animation تبدأ أو تتغير سرعتها. دي تقنية جديدة هتخلي موقعك أكثر تفاعلية وجاذبية. هتحس إن موقعك عايش وبيتفاعل مع كل حركة للمستخدم.",
+          "code_snippet": ".scroll-container {\n  height: 200vh; /* Make container scrollable */\n  overflow-y: scroll;\n}\n\n.animated-box {\n  animation: fade-in linear forwards;\n  animation-timeline: view();\n  animation-range: entry 0% cover 50%;\n}\n\n@keyframes fade-in {\n  from { opacity: 0; transform: translateY(50px); }\n  to { opacity: 1; transform: translateY(0); }\n}",
+          "pro_tip": "الـ Scroll-driven Animations لسه في مراحلها الأولى، بس ليها مستقبل كبير. هتخليك تعمل تجارب مستخدم فريدة ومبتكرة. ابدأ جربها في مشاريعك الصغيرة عشان تفهم إمكانياتها.",
+          "xp_reward": 600
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+[
+  {
+    "id": 1,
+    "level": 3,
+    "question": "ما هو الترتيب الصحيح لطباعة القيم في الكونسول عند تنفيذ الكود التالي؟",
+    "code": "console.log('Start');\n\nsetTimeout(() => {\n  console.log('Timeout 1');\n}, 0);\n\nPromise.resolve().then(() => {\n  console.log('Promise 1');\n});\n\nsetTimeout(() => {\n  console.log('Timeout 2');\n}, 0);\n\nPromise.resolve().then(() => {\n  console.log('Promise 2');\n});\n\nconsole.log('End');",
+    "options": [
+      "Start, End, Promise 1, Promise 2, Timeout 1, Timeout 2",
+      "Start, Promise 1, Promise 2, End, Timeout 1, Timeout 2",
+      "Start, End, Timeout 1, Timeout 2, Promise 1, Promise 2",
+      "Start, Promise 1, End, Promise 2, Timeout 1, Timeout 2"
+    ],
+    "answer": "Start, End, Promise 1, Promise 2, Timeout 1, Timeout 2",
+    "xp": 200
+  },
+  {
+    "id": 2,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "function createCounter() {\n  let count = 0;\n  return {\n    increment: function() {\n      count++;\n    },\n    getCount: function() {\n      return count;\n    }\n  };\n}\n\nconst counter1 = createCounter();\nconst counter2 = createCounter();\ncounter1.increment();\ncounter1.increment();\ncounter2.increment();\nconsole.log(counter1.getCount());",
+    "options": ["0", "1", "2", "3"],
+    "answer": "2",
+    "xp": 200
+  },
+  {
+    "id": 3,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Currying؟",
+    "code": "const multiply = (a) => (b) => (c) => a * b * c;\nconst multiplyByTen = multiply(10);\nconst multiplyByTwenty = multiplyByTen(2);\nconsole.log(multiplyByTwenty(5));",
+    "options": ["10", "20", "100", "500"],
+    "answer": "100",
+    "xp": 200
+  },
+  {
+    "id": 4,
+    "level": 3,
+    "question": "ماذا سيتم طباعته في الكونسول عند تنفيذ الكود التالي الذي يوضح الـ Prototypal Inheritance؟",
+    "code": "function Animal(name) {\n  this.name = name;\n}\n\nAnimal.prototype.speak = function() {\n  return `${this.name} makes a sound.`;\n};\n\nfunction Dog(name, breed) {\n  Animal.call(this, name);\n  this.breed = breed;\n}\n\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\n\nDog.prototype.speak = function() {\n  return `${this.name} barks.`;\n};\n\nconst dog = new Dog('Buddy', 'Golden Retriever');\nconsole.log(dog.speak());",
+    "options": [
+      "Buddy makes a sound.",
+      "Buddy barks.",
+      "undefined makes a sound.",
+      "Error: Dog.prototype.speak is not a function"
+    ],
+    "answer": "Buddy barks.",
+    "xp": 200
+  },
+  {
+    "id": 5,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل أفضل مفهوم الـ Event Loop في JavaScript؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "آلية تسمح لـ JavaScript بتنفيذ المهام المتزامنة وغير المتزامنة في ترتيب محدد.",
+      "دورة لا نهائية من استدعاءات الدوال التي تمنع المتصفح من الاستجابة.",
+      "مكدس استدعاءات يتم فيه تخزين جميع الدوال قبل تنفيذها.",
+      "ميزة في المتصفح تسمح بتشغيل أكواد JavaScript في الخلفية دون التأثير على واجهة المستخدم."
+    ],
+    "answer": "آلية تسمح لـ JavaScript بتنفيذ المهام المتزامنة وغير المتزامنة في ترتيب محدد.",
+    "xp": 200
+  },
+  {
+    "id": 6,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Promise.allSettled؟",
+    "code": "const promise1 = Promise.resolve(3);\nconst promise2 = new Promise((resolve, reject) => setTimeout(reject, 100, 'foo'));\nconst promise3 = Promise.resolve(42);\n\nPromise.allSettled([promise1, promise2, promise3]).then((results) => {\n  console.log(results.map((p) => p.status));\n});",
+    "options": [
+      "['fulfilled', 'rejected', 'fulfilled']",
+      "['fulfilled', 'fulfilled', 'fulfilled']",
+      "['rejected', 'rejected', 'rejected']",
+      "Error: foo"
+    ],
+    "answer": "['fulfilled', 'rejected', 'fulfilled']",
+    "xp": 200
+  },
+  {
+    "id": 7,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "let a = 1;\nconst b = 2;\n\nfunction outer() {\n  let c = 3;\n  function inner() {\n    let d = 4;\n    console.log(a + b + c + d);\n  }\n  return inner;\n}\n\nconst innerFn = outer();\ninnerFn();",
+    "options": ["6", "7", "10", "Error: c is not defined"],
+    "answer": "10",
+    "xp": 200
+  },
+  {
+    "id": 8,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Promise.race؟",
+    "code": "const promise1 = new Promise((resolve, reject) => setTimeout(resolve, 500, 'one'));\nconst promise2 = new Promise((resolve, reject) => setTimeout(resolve, 100, 'two'));\n\nPromise.race([promise1, promise2]).then((value) => {\n  console.log(value);\n});",
+    "options": ["one", "two", "Error: Promise rejected", "undefined"],
+    "answer": "two",
+    "xp": 200
+  },
+  {
+    "id": 9,
+    "level": 3,
+    "question": "أي من المفاهيم التالية يصف بشكل أفضل الـ Microtasks في سياق الـ Event Loop؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "مهام يتم تنفيذها بعد كل دورة من الـ Event Loop وقبل إعادة رسم المتصفح.",
+      "مهام يتم تنفيذها قبل الـ Call Stack مباشرة.",
+      "مهام ذات أولوية منخفضة يتم إجراؤها بعد جميع الـ Macrotasks.",
+      "مهام يتم تنفيذها بشكل متزامن مع الـ Call Stack."
+    ],
+    "answer": "مهام يتم تنفيذها بعد كل دورة من الـ Event Loop وقبل إعادة رسم المتصفح.",
+    "xp": 200
+  },
+  {
+    "id": 10,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Debouncing؟",
+    "code": "function debounce(func, delay) {\n  let timeout;\n  return function(...args) {\n    const context = this;\n    clearTimeout(timeout);\n    timeout = setTimeout(() => func.apply(context, args), delay);\n  };\n}\n\nconst log = debounce((message) => console.log(message), 100);\nlog('A');\nlog('B');\nsetTimeout(() => log('C'), 50);\nsetTimeout(() => log('D'), 150);",
+    "options": ["A, B, C, D", "D", "C, D", "B, D"],
+    "answer": "D",
+    "xp": 200
+  },
+  {
+    "id": 11,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Throttling؟",
+    "code": "function throttle(func, limit) {\n  let inThrottle;\n  return function() {\n    const args = arguments;\n    const context = this;\n    if (!inThrottle) {\n      func.apply(context, args);\n      inThrottle = true;\n      setTimeout(() => (inThrottle = false), limit);\n    }\n  };\n}\n\nconst log = throttle((message) => console.log(message), 100);\nlog('A');\nlog('B');\nsetTimeout(() => log('C'), 50);\nsetTimeout(() => log('D'), 150);",
+    "options": ["A, B, C, D", "A, D", "A, C, D", "A, B"],
+    "answer": "A, D",
+    "xp": 200
+  },
+  {
+    "id": 12,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "const obj = {\n  value: 10,\n  getValue: function() {\n    return this.value;\n  }\n};\n\nconst anotherObj = { value: 20 };\nconst boundGetValue = obj.getValue.bind(anotherObj);\nconsole.log(boundGetValue());",
+    "options": ["10", "20", "undefined", "Error: this.value is not defined"],
+    "answer": "20",
+    "xp": 200
+  },
+  {
+    "id": 13,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Async/Await مع معالجة الأخطاء؟",
+    "code": "async function fetchData() {\n  try {\n    const response = await Promise.reject('Data not found');\n    console.log(response);\n  } catch (error) {\n    console.log('Caught error:', error);\n  }\n}\nfetchData();",
+    "options": [
+      "Data not found",
+      "Caught error: Data not found",
+      "Promise { <pending> }",
+      "Error: Data not found"
+    ],
+    "answer": "Caught error: Data not found",
+    "xp": 200
+  },
+  {
+    "id": 14,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح الـ Garbage Collection في JavaScript؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "عملية يدوية يقوم بها المطورون لتحرير الذاكرة غير المستخدمة.",
+      "آلية تلقائية تحدد وتستعيد الذاكرة التي لم تعد هناك حاجة إليها.",
+      "طريقة لتخزين البيانات بشكل دائم في المتصفح.",
+      "تقنية لتحسين أداء الشبكة عن طريق تقليل حجم البيانات المنقولة."
+    ],
+    "answer": "آلية تلقائية تحدد وتستعيد الذاكرة التي لم تعد هناك حاجة إليها.",
+    "xp": 200
+  },
+  {
+    "id": 15,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم High-Order Function؟",
+    "code": "const createAdder = (a) => (b) => a + b;\nconst addFive = createAdder(5);\nconsole.log(addFive(10));",
+    "options": ["5", "10", "15", "Error: addFive is not a function"],
+    "answer": "15",
+    "xp": 200
+  },
+  {
+    "id": 16,
+    "level": 3,
+    "question": "ماذا سيتم طباعته في الكونسول عند تنفيذ الكود التالي؟",
+    "code": "console.log('A');\n\nsetTimeout(() => console.log('B'), 0);\n\nnew Promise(resolve => {\n  console.log('C');\n  resolve();\n}).then(() => console.log('D'));\n\nconsole.log('E');",
+    "options": [
+      "A, C, E, D, B",
+      "A, B, C, D, E",
+      "A, C, D, E, B",
+      "A, E, C, D, B"
+    ],
+    "answer": "A, C, E, D, B",
+    "xp": 200
+  },
+  {
+    "id": 17,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل أفضل مفهوم الـ Virtual DOM؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "نسخة طبق الأصل من الـ DOM الحقيقي يتم تحديثها مباشرة عند كل تغيير.",
+      "تمثيل خفيف الوزن للـ DOM الحقيقي يتم استخدامه لتحسين أداء التحديثات.",
+      "طريقة لتخزين مكونات الواجهة الأمامية في الذاكرة.",
+      "تقنية تسمح بتشغيل JavaScript في بيئة معزولة عن الـ DOM الحقيقي."
+    ],
+    "answer": "تمثيل خفيف الوزن للـ DOM الحقيقي يتم استخدامه لتحسين أداء التحديثات.",
+    "xp": 200
+  },
+  {
+    "id": 18,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Promise.any؟",
+    "code": "const promise1 = new Promise((resolve, reject) => setTimeout(reject, 100, 'Error 1'));\nconst promise2 = new Promise((resolve, reject) => setTimeout(resolve, 200, 'Success 2'));\nconst promise3 = new Promise((resolve, reject) => setTimeout(reject, 50, 'Error 3'));\n\nPromise.any([promise1, promise2, promise3]).then((value) => {\n  console.log(value);\n}).catch((error) => {\n  console.log('AggregateError:', error.errors);\n});",
+    "options": [
+      "Success 2",
+      "AggregateError: ['Error 1', 'Error 3']",
+      "Error 3",
+      "Error 1"
+    ],
+    "answer": "Success 2",
+    "xp": 200
+  },
+  {
+    "id": 19,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "var x = 10;\nfunction foo() {\n  console.log(x);\n  var x = 20;\n}\nfoo();",
+    "options": ["10", "20", "undefined", "Error: x is not defined"],
+    "answer": "undefined",
+    "xp": 200
+  },
+  {
+    "id": 20,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Custom Event؟",
+    "code": "document.addEventListener('myCustomEvent', (e) => {\n  console.log('Event received:', e.detail.message);\n});\n\nconst event = new CustomEvent('myCustomEvent', {\n  detail: { message: 'Hello from custom event!' }\n});\n\ndocument.dispatchEvent(event);",
+    "options": [
+      "Event received: Hello from custom event!",
+      "undefined",
+      "Error: CustomEvent is not defined",
+      "لا شيء يتم طباعته"
+    ],
+    "answer": "Event received: Hello from custom event!",
+    "xp": 200
+  },
+  {
+    "id": 21,
+    "level": 3,
+    "question": "أي من السيناريوهات التالية يمكن أن يؤدي إلى Memory Leak في تطبيق Front-End؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "إزالة جميع الـ Event Listeners عند إزالة المكونات.",
+      "استخدام WeakMap لتخزين الكائنات التي قد يتم جمعها بواسطة الـ Garbage Collector.",
+      "الاحتفاظ بمراجع لعناصر DOM التي تمت إزالتها من الشجرة.",
+      "استخدام `const` بدلاً من `let` للمتغيرات."
+    ],
+    "answer": "الاحتفاظ بمراجع لعناصر DOM التي تمت إزالتها من الشجرة.",
+    "xp": 200
+  },
+  {
+    "id": 22,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم Async/Await مع Promise.all؟",
+    "code": "async function fetchMultipleData() {\n  const p1 = Promise.resolve(1);\n  const p2 = new Promise(resolve => setTimeout(() => resolve(2), 100));\n  const p3 = Promise.resolve(3);\n\n  const results = await Promise.all([p1, p2, p3]);\n  console.log(results);\n}\nfetchMultipleData();",
+    "options": [
+      "[1, 2, 3]",
+      "[1, Promise { <pending> }, 3]",
+      "Error: p2 is not resolved",
+      "undefined"
+    ],
+    "answer": "[1, 2, 3]",
+    "xp": 200
+  },
+  {
+    "id": 23,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "function makeCounter() {\n  let count = 0;\n  return function() {\n    return count++;\n  };\n}\n\nconst counter = makeCounter();\nconsole.log(counter());\nconsole.log(counter());\nconsole.log(counter());",
+    "options": ["0, 1, 2", "1, 2, 3", "0, 0, 0", "Error: count is not defined"],
+    "answer": "0, 1, 2",
+    "xp": 200
+  },
+  {
+    "id": 24,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يوضح مفهوم الـ Closure؟",
+    "code": "function outerFunction(outerVar) {\n  return function innerFunction(innerVar) {\n    console.log(outerVar + innerVar);\n  };\n}\n\nconst closureFn = outerFunction('Hello ');\nclosureFn('World!');",
+    "options": ["Hello World!", "Error: outerVar is not defined", "undefined World!", "Hello undefined"],
+    "answer": "Hello World!",
+    "xp": 200
+  },
+  {
+    "id": 25,
+    "level": 3,
+    "question": "أي من المكونات التالية هو المسؤول عن تنفيذ الكود المتزامن في JavaScript؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "Task Queue",
+      "Event Loop",
+      "Call Stack",
+      "Web APIs"
+    ],
+    "answer": "Call Stack",
+    "xp": 200
+  },
+  {
+    "id": 26,
+    "level": 3,
+    "question": "ما هو الترتيب الصحيح لطباعة القيم في الكونسول عند تنفيذ الكود التالي الذي يتضمن Microtasks و Macrotasks متداخلة؟",
+    "code": "console.log('1');\n\nsetTimeout(() => {\n  console.log('2');\n  Promise.resolve().then(() => console.log('3'));\n}, 0);\n\nnew Promise((resolve) => {\n  console.log('4');\n  resolve();\n}).then(() => {\n  console.log('5');\n  setTimeout(() => console.log('6'), 0);\n});\n\nconsole.log('7');",
+    "options": [
+      "1, 4, 7, 5, 2, 3, 6",
+      "1, 4, 7, 2, 3, 5, 6",
+      "1, 7, 4, 5, 2, 3, 6",
+      "1, 4, 7, 5, 2, 6, 3"
+    ],
+    "answer": "1, 4, 7, 5, 2, 3, 6",
+    "xp": 200
+  },
+  {
+    "id": 27,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي الذي يستخدم الـ Proxy، ماذا سيتم طباعته في الكونسول؟",
+    "code": "const target = { a: 1, b: 2 };\nconst handler = {\n  get: function(obj, prop) {\n    return prop in obj ? obj[prop] * 2 : 0;\n  }\n};\n\nconst proxy = new Proxy(target, handler);\nconsole.log(proxy.a, proxy.c);",
+    "options": ["1 0", "2 0", "2 undefined", "Error: Property not found"],
+    "answer": "2 0",
+    "xp": 200
+  },
+  {
+    "id": 28,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Generator Functions؟",
+    "code": "function* generator() {\n  yield 1;\n  yield* [2, 3];\n  return 4;\n}\n\nconst gen = generator();\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);",
+    "options": ["1, 2, 3, 4", "1, [2, 3], 4, undefined", "1, 2, 3, undefined", "1, 2, 3, 4 (بشكل متسلسل)"],
+    "answer": "1, 2, 3, 4",
+    "xp": 200
+  },
+  {
+    "id": 29,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح سلوك الـ WeakMap في JavaScript فيما يتعلق بالـ Memory Management؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "تمنع الـ WeakMap جمع القمامة (Garbage Collection) للمفاتيح المخزنة فيها.",
+      "تسمح الـ WeakMap بجمع القمامة للمفاتيح إذا لم يكن هناك مراجع أخرى لها، حتى لو كانت لا تزال في الـ Map.",
+      "تقوم الـ WeakMap بمسح جميع القيم تلقائياً كل 10 دقائق.",
+      "لا تختلف الـ WeakMap عن الـ Map العادية في إدارة الذاكرة."
+    ],
+    "answer": "تسمح الـ WeakMap بجمع القمامة للمفاتيح إذا لم يكن هناك مراجع أخرى لها، حتى لو كانت لا تزال في الـ Map.",
+    "xp": 200
+  },
+  {
+    "id": 30,
+    "level": 3,
+    "question": "ماذا سيحدث عند محاولة تعديل خاصية كائن تم تجميده باستخدام `Object.freeze`؟",
+    "code": "const obj = { prop: 42 };\nObject.freeze(obj);\nobj.prop = 33;\nconsole.log(obj.prop);",
+    "options": [
+      "سيتم تغيير القيمة إلى 33.",
+      "ستبقى القيمة 42 ولن يحدث خطأ (في الوضع غير الصارم).",
+      "سيحدث خطأ TypeError دائماً.",
+      "سيتم مسح الخاصية من الكائن."
+    ],
+    "answer": "ستبقى القيمة 42 ولن يحدث خطأ (في الوضع غير الصارم).",
+    "xp": 200
+  },
+  {
+    "id": 31,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يوضح الـ Shadowing في JavaScript؟",
+    "code": "let x = 10;\nfunction outer() {\n  let x = 20;\n  if (true) {\n    let x = 30;\n    console.log(x);\n  }\n  console.log(x);\n}\nouter();\nconsole.log(x);",
+    "options": ["30, 20, 10", "30, 30, 30", "10, 20, 30", "30, 20, 20"],
+    "answer": "30, 20, 10",
+    "xp": 200
+  },
+  {
+    "id": 32,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Function Composition؟",
+    "code": "const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);\nconst add2 = (x) => x + 2;\nconst multiply3 = (x) => x * 3;\nconst result = compose(multiply3, add2)(5);\nconsole.log(result);",
+    "options": ["21", "17", "25", "15"],
+    "answer": "21",
+    "xp": 200
+  },
+  {
+    "id": 33,
+    "level": 3,
+    "question": "أي من الطرق التالية هي الأفضل لاكتشاف الـ Memory Leaks الناتجة عن الـ Closures؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "استخدام `console.log` لمراقبة المتغيرات.",
+      "استخدام الـ Memory Profiler في أدوات المطور (Chrome DevTools) وأخذ Heap Snapshots.",
+      "إعادة تشغيل المتصفح بشكل دوري.",
+      "تقليل عدد الدوال المستخدمة في الكود."
+    ],
+    "answer": "استخدام الـ Memory Profiler في أدوات المطور (Chrome DevTools) وأخذ Heap Snapshots.",
+    "xp": 200
+  },
+  {
+    "id": 34,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `Reflect.apply`؟",
+    "code": "function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconst result = Reflect.apply(greet, undefined, ['Manus']);\nconsole.log(result);",
+    "options": ["Hello, Manus!", "undefined", "Error: Reflect is not defined", "Hello, undefined!"],
+    "answer": "Hello, Manus!",
+    "xp": 200
+  },
+  {
+    "id": 35,
+    "level": 3,
+    "question": "ماذا سيتم طباعته في الكونسول عند تنفيذ الكود التالي الذي يوضح الـ Temporal Dead Zone؟",
+    "code": "function checkTDZ() {\n  console.log(a);\n  console.log(b);\n  var a = 1;\n  let b = 2;\n}\ncheckTDZ();",
+    "options": [
+      "undefined ثم ReferenceError",
+      "ReferenceError ثم ReferenceError",
+      "undefined ثم undefined",
+      "1 ثم 2"
+    ],
+    "answer": "undefined ثم ReferenceError",
+    "xp": 200
+  },
+  {
+    "id": 36,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Object Destructuring مع قيم افتراضية؟",
+    "code": "const settings = { theme: 'dark', notifications: true };\nconst { theme, fontSize = '16px', notifications: alerts } = settings;\nconsole.log(theme, fontSize, alerts);",
+    "options": [
+      "dark 16px true",
+      "dark undefined true",
+      "dark 16px notifications",
+      "Error: alerts is not defined"
+    ],
+    "answer": "dark 16px true",
+    "xp": 200
+  },
+  {
+    "id": 37,
+    "level": 3,
+    "question": "أي من المفاهيم التالية يصف الـ 'Layout Thrashing' في الـ DOM؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "عملية تحديث الـ DOM بشكل متكرر وسريع مما يسبب بطء في المتصفح.",
+      "سلسلة من عمليات القراءة والكتابة المتتالية لخصائص الـ DOM التي تجبر المتصفح على إعادة حساب التخطيط مراراً وتكراراً.",
+      "حذف عناصر الـ DOM بشكل عشوائي.",
+      "استخدام صور ذات دقة عالية جداً في الصفحة."
+    ],
+    "answer": "سلسلة من عمليات القراءة والكتابة المتتالية لخصائص الـ DOM التي تجبر المتصفح على إعادة حساب التخطيط مراراً وتكراراً.",
+    "xp": 200
+  },
+  {
+    "id": 38,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Array.prototype.flat()؟",
+    "code": "const arr = [1, [2, [3, [4]]]];\nconsole.log(arr.flat(2));",
+    "options": ["[1, 2, 3, [4]]", "[1, 2, 3, 4]", "[1, [2, 3, 4]]", "[1, 2, [3, 4]]"],
+    "answer": "[1, 2, 3, [4]]",
+    "xp": 200
+  },
+  {
+    "id": 39,
+    "level": 3,
+    "question": "بالنظر إلى الكود التالي، ما هي القيمة التي ستتم طباعتها في الكونسول؟",
+    "code": "const promise = new Promise((resolve, reject) => {\n  reject('Error!');\n});\n\npromise\n  .catch((err) => {\n    return 'Recovered';\n  })\n  .then((val) => {\n    console.log(val);\n  });",
+    "options": ["Error!", "Recovered", "undefined", "لا شيء يتم طباعته"],
+    "answer": "Recovered",
+    "xp": 200
+  },
+  {
+    "id": 40,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يوضح الـ Module Pattern؟",
+    "code": "const myModule = (function() {\n  let privateVar = 'I am private';\n  return {\n    publicMethod: function() {\n      return privateVar;\n    }\n  };\n})();\n\nconsole.log(myModule.publicMethod());\nconsole.log(myModule.privateVar);",
+    "options": [
+      "I am private, undefined",
+      "I am private, I am private",
+      "undefined, undefined",
+      "Error: privateVar is not defined"
+    ],
+    "answer": "I am private, undefined",
+    "xp": 200
+  },
+  {
+    "id": 41,
+    "level": 3,
+    "question": "أي من الخصائص التالية تميز الـ 'Intersection Observer API'؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "تسمح بمراقبة التغييرات في حجم عناصر الـ DOM.",
+      "توفر طريقة لمراقبة متى يتقاطع عنصر ما مع عنصر سلف أو مع منطقة العرض (Viewport).",
+      "تستخدم لإرسال طلبات HTTP في الخلفية.",
+      "تسمح بتعديل خصائص الـ CSS للعناصر بشكل مباشر."
+    ],
+    "answer": "توفر طريقة لمراقبة متى يتقاطع عنصر ما مع عنصر سلف أو مع منطقة العرض (Viewport).",
+    "xp": 200
+  },
+  {
+    "id": 42,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `Object.entries()` و `Object.fromEntries()`؟",
+    "code": "const obj = { a: 1, b: 2, c: 3 };\nconst entries = Object.entries(obj);\nconst newObj = Object.fromEntries(entries.map(([key, val]) => [key, val * 2]));\nconsole.log(newObj.b);",
+    "options": ["2", "4", "undefined", "Error"],
+    "answer": "4",
+    "xp": 200
+  },
+  {
+    "id": 43,
+    "level": 3,
+    "question": "ماذا سيتم طباعته في الكونسول عند تنفيذ الكود التالي الذي يوضح الـ Event Delegation؟",
+    "code": "// افترض وجود زر داخل div\n// <div id='parent'><button id='child'>Click Me</button></div>\n\ndocument.getElementById('parent').addEventListener('click', (e) => {\n  console.log('Parent clicked');\n});\n\ndocument.getElementById('child').addEventListener('click', (e) => {\n  e.stopPropagation();\n  console.log('Child clicked');\n});",
+    "options": [
+      "Child clicked ثم Parent clicked",
+      "Child clicked فقط",
+      "Parent clicked فقط",
+      "لا شيء يتم طباعته"
+    ],
+    "answer": "Child clicked فقط",
+    "xp": 200
+  },
+  {
+    "id": 44,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Set؟",
+    "code": "const set = new Set([1, 2, 2, 3, 4, 4, 5]);\nconsole.log(set.size);",
+    "options": ["7", "5", "4", "Error"],
+    "answer": "5",
+    "xp": 200
+  },
+  {
+    "id": 45,
+    "level": 3,
+    "question": "أي من العبارات التالية تصف بشكل صحيح الـ 'RequestAnimationFrame'؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "تستخدم لتنفيذ الكود بعد فترة زمنية محددة مثل setTimeout.",
+      "تخبر المتصفح أنك ترغب في إجراء رسوم متحركة وتطلب منه استدعاء دالة محددة لتحديث الرسم قبل إعادة الرسم التالية.",
+      "تستخدم لتحميل الملفات في الخلفية.",
+      "تمنع المتصفح من إعادة رسم الصفحة."
+    ],
+    "answer": "تخبر المتصفح أنك ترغب في إجراء رسوم متحركة وتطلب منه استدعاء دالة محددة لتحديث الرسم قبل إعادة الرسم التالية.",
+    "xp": 200
+  },
+  {
+    "id": 46,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `Symbol`؟",
+    "code": "const sym1 = Symbol('foo');\nconst sym2 = Symbol('foo');\nconsole.log(sym1 === sym2);",
+    "options": ["true", "false", "undefined", "Error"],
+    "answer": "false",
+    "xp": 200
+  },
+  {
+    "id": 47,
+    "level": 3,
+    "question": "ماذا سيتم طباعته في الكونسول عند تنفيذ الكود التالي الذي يوضح الـ Static Methods في الكلاسات؟",
+    "code": "class Point {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n  static distance(a, b) {\n    const dx = a.x - b.x;\n    const dy = a.y - b.y;\n    return Math.hypot(dx, dy);\n  }\n}\n\nconst p1 = new Point(5, 5);\nconst p2 = new Point(10, 10);\nconsole.log(Point.distance(p1, p2));",
+    "options": ["7.0710678118654755", "undefined", "Error: Point.distance is not a function", "0"],
+    "answer": "7.0710678118654755",
+    "xp": 200
+  },
+  {
+    "id": 48,
+    "level": 3,
+    "question": "أي من الطرق التالية تستخدم لإنشاء 'Deep Copy' لكائن في JavaScript بشكل صحيح؟",
+    "code": "// لا يوجد كود هنا، السؤال نظري",
+    "options": [
+      "Object.assign({}, obj)",
+      "{...obj}",
+      "JSON.parse(JSON.stringify(obj))",
+      "obj1 = obj2"
+    ],
+    "answer": "JSON.parse(JSON.stringify(obj))",
+    "xp": 200
+  },
+  {
+    "id": 49,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم الـ Template Literals مع الـ Tagged Templates؟",
+    "code": "function myTag(strings, personExp, ageExp) {\n  const str0 = strings[0];\n  const str1 = strings[1];\n  const str2 = strings[2];\n  const ageStr = ageExp > 99 ? 'centenarian' : 'youngster';\n  return `${str0}${personExp}${str1}${ageStr}${str2}`;\n}\n\nconst person = 'Mike';\nconst age = 28;\nconst output = myTag`That ${person} is a ${age}.`;\nconsole.log(output);",
+    "options": [
+      "That Mike is a youngster.",
+      "That Mike is a 28.",
+      "Mike youngster",
+      "Error"
+    ],
+    "answer": "That Mike is a youngster.",
+    "xp": 200
+  },
+  {
+    "id": 50,
+    "level": 3,
+    "question": "ما هو الناتج المتوقع للكود التالي الذي يستخدم `Promise.any` مع رفض جميع الوعود؟",
+    "code": "const p1 = Promise.reject('Error 1');\nconst p2 = Promise.reject('Error 2');\n\nPromise.any([p1, p2]).catch((err) => {\n  console.log(err.name);\n});",
+    "options": [
+      "AggregateError",
+      "Error 1",
+      "Error 2",
+      "undefined"
+    ],
+    "answer": "AggregateError",
+    "xp": 200
+  }
+]
